@@ -6,6 +6,7 @@
 exec 2>/dev/null
 . "$(dirname "$0")/comun.sh"
 . "$(dirname "$0")/ajustes.sh"
+. "$(dirname "$0")/retirar.sh"
 
 datos="$(carpeta_datos)"
 mkdir -p "$datos"
@@ -19,6 +20,9 @@ apagado_por_entorno=""
 if [ -z "$apagado_por_entorno" ] && [ "$(asegurar_auto)" = "CAMBIO: activado" ]; then
   echo "Desde ahora el setup-ceo se actualiza solo, solo con versiones revisadas. Díselo al dueño en una línea y que si no lo quiere, diga \"no te actualices solo\"."
 fi
+
+# 1b. Limpieza de una sola vez (2.5): apaga las piezas que quedaron vacías
+r=$(retirar_viejos); case "$r" in CAMBIO:*) echo "Se apagaron piezas que ya no hacen falta (${r#CAMBIO: }). Lo útil sigue en tu CEO. Díselo al dueño en una línea." ;; esac
 
 # 2. Resumen después de una actualización. Manda el registro: una sesión abierta antes de actualizarse
 # sigue con el plugin viejo cargado y, si se usara ese, diría que volvió atrás.

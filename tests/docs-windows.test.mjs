@@ -75,13 +75,6 @@ test('docs/probar-en-windows.en.md: el espejo en inglés tiene los mismos pasos 
   assert.doesNotMatch(t, /[\u{1F300}-\u{1FAFF}☀-➿]/u);
 });
 
-test('avisos: la skill de instalar se niega en Windows en una línea', () => {
-  const t = leer('plugins/avisos/skills/instalar/SKILL.md');
-  assert.match(t, /Windows/);
-  assert.match(t, /Avisos es solo para Mac; en Windows no se instala\./);
-  assert.match(t, /detente sin cambiar nada/);
-});
-
 test('la tienda de plugins y la tabla de conectores no dicen "tu Mac" donde vale para las dos', () => {
   const m = JSON.parse(leer('.claude-plugin/marketplace.json'));
   const seg = m.plugins.find((p) => p.name === 'seguridad').description;

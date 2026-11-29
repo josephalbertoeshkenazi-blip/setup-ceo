@@ -1,7 +1,7 @@
 {
   "name": "sugerencias",
   "version": "2.4.1",
-  "description": "Comando sugerir-mejora: redacta una idea de mejora genérica y la manda como issue solo con tu sí.",
+  "description": "Ya no hace falta: se apaga solo al actualizar. Lo útil pasó a tu CEO.",
   "author": { "name": "Joseph Eshkenazi" },
   "license": "MIT",
   "keywords": ["setup-ceo"]

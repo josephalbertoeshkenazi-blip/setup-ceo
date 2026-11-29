@@ -2,7 +2,7 @@
 # Funciones compartidas por probar-instalacion.sh, probar-actualizacion.sh y probar-fuente-oficial.sh.
 # Se usa con "source"; no se corre solo. Compatible con bash 3.2 y Git Bash.
 
-PLUGINS_BASE="ceo-base adaptar complementos seguridad actualizaciones sugerencias"
+PLUGINS_BASE="ceo-base adaptar complementos seguridad actualizaciones"
 MERCADO="setup-ceo"
 CABECERA="# Forma de trabajar (setup-ceo, capa base)"
 

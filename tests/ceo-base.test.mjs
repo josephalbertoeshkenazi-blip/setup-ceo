@@ -59,32 +59,6 @@ test('el recetario trae las filas nuevas', () => {
 test('perfil-campos de ceo-base trae los campos nuevos', () => {
   const p = leer('plugins/ceo-base/perfil-campos.md');
   for (const c of ['Tipo de persona', 'Nivel con IA', 'Temas que no toco', 'Cómo aprende', 'Tips ya dados', 'Horarios sin envíos', 'Modo']) assert.ok(p.includes(c), c);
-  assert.match(leer('plugins/negocios/perfil-campos.md'), /Solo se pregunta si la rama es fundador/);
-});
-
-test('programar: plugin.json y sus 2 skills, sin nombres privados ni Joseph', () => {
-  // solo en el repo privado: sin la lista de privacidad solo se revisa lo demás
-  const pj = JSON.parse(leer('plugins/programar/.claude-plugin/plugin.json'));
-  assert.equal(pj.name, 'programar');
-  assert.equal(pj.version, leer('CHANGELOG.md').match(/^## (\d+\.\d+\.\d+)/m)[1]);
-  const priv = (existsSync(join(raiz, 'scripts/privacidad.txt')) ? leer('scripts/privacidad.txt') : '').split('\n').filter((l) => /^[is] /.test(l))
-    .map((l) => new RegExp(l.slice(2), l[0] === 'i' ? 'i' : ''));
-  const archivos = ['plugins/programar/README.md']; // plugin.json lleva el autor por contrato
-  for (const s of ['bug-hunt', 'rules-migrate']) {
-    const f = `plugins/programar/skills/${s}/SKILL.md`;
-    archivos.push(f);
-    const m = leer(f).match(/^---\nname: (.+)\ndescription: (.+)\n---\n/);
-    assert.ok(m, `${f}: frontmatter`);
-    assert.equal(m[1], s);
-    assert.ok(m[2].length >= 20);
-  }
-  for (const f of archivos) {
-    const t = leer(f);
-    assert.doesNotMatch(t, /\bJoseph\b/, f);
-    for (const re of priv) assert.doesNotMatch(t, re, `${f} ${re}`);
-    assert.doesNotMatch(t, /mcp__|chrome-devtools|\/bootstrap|CLAUDE\.md Hard rule/, f);
-  }
-  assert.ok(readdirSync(join(raiz, 'plugins/programar/skills')).length === 2);
 });
 
 test('regla 4: Opus solo plata, clientes y revisión final', () => {

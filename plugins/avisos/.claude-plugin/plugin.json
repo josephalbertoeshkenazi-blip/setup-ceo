@@ -1,7 +1,7 @@
 {
   "name": "avisos",
   "version": "2.4.1",
-  "description": "Avisos para la Mac: tarjetas antes de cada evento del calendario y las sesiones de Claude Code con su aviso \"terminó\". /avisos:instalar y /avisos:desinstalar.",
+  "description": "Ya no hace falta: se apaga solo al actualizar. Lo útil pasó a tu CEO.",
   "author": { "name": "Joseph Eshkenazi" },
   "license": "MIT",
   "keywords": ["setup-ceo"]
