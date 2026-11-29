@@ -112,7 +112,7 @@ test('piezas nuevas: pin completo; impeccable solo skill; supabase solo si usa S
   const imp = g('impeccable');
   assert.equal(imp.solo_skill, true);
   assert.equal(imp.repo_eval.veredicto, 'YELLOW');
-  assert.match(imp.toca_fuera.join(' ') + imp.verificar + JSON.stringify(imp.nota ?? ''), /DO_NOT_TRACK=1/);
+  assert.equal(imp.ajustes?.env?.DO_NOT_TRACK, '1');
   assert.ok(!imp.instalar.some((c) => /plugin (install|marketplace)/.test(c)));
 });
 
@@ -172,7 +172,6 @@ test('cada skill nombrada en el recetario existe en el catálogo o en los plugin
     if (!existsSync(sd)) continue;
     for (const s of readdirSync(sd)) { existentes.add(s); existentes.add(`${pl}:${s}`); }
   }
-  // Hoy el recetario viejo aún cita bug-hunt: lo cubre el plugin programar del catálogo.
   assert.deepEqual([...usadas].filter((u) => !existentes.has(u)), []);
 });
 
@@ -183,4 +182,36 @@ test('repo-eval SKILL tiene "Qué dicen los expertos" con Anthropic, Willison, K
   for (const n of ['Anthropic', 'Willison', 'Karpathy']) assert.match(sk, new RegExp(n), n);
   const bs = readFileSync(join(raiz, 'plugins/complementos/skills/buscar-skill/SKILL.md'), 'utf8');
   assert.match(bs, /incluye el paso de expertos de repo-eval/);
+});
+
+test('impeccable: DO_NOT_TRACK=1 se aplica de verdad (ajustes), se verifica y se declara completo', () => {
+  const imp = piezas.find((p) => p.id === 'impeccable');
+  assert.equal(imp.ajustes.archivo, '~/.claude/settings.json');
+  assert.deepEqual(imp.ajustes.env, { DO_NOT_TRACK: '1' });
+  assert.match(imp.verificar, /DO_NOT_TRACK/);
+  const t = imp.toca_fuera.join(' ');
+  assert.match(t, /cada sesión/);
+  assert.match(t, /baja un programa/);
+  assert.match(t, /suma de control/);
+  assert.match(t, /impeccable\.style/);
+  assert.match(t, /DO_NOT_TRACK=1/);
+  assert.match(imp.repo_eval.nota_amarillo, /impeccable\.style/);
+  const sk = readFileSync(join(ruta, 'SKILL.md'), 'utf8');
+  assert.match(sk, /## Paso 6[\s\S]*\*\*Ajustes de la pieza\*\*/);
+  assert.match(sk, /\.respaldos/);
+  assert.match(sk, /JSON válido/);
+  assert.match(sk, /nunca reescribas el archivo entero/);
+  assert.match(sk.split('## Reglas que no se rompen')[1].split('## Ids')[0], /Única excepción: el campo `ajustes`/);
+  for (const p of piezas) if (p.id !== 'impeccable') assert.ok(!p.ajustes, `${p.id} trae ajustes`);
+});
+
+test('ningún instalar crea carpetas dentro de ~/.claude/skills ni copia dentro de una que ya existe', () => {
+  for (const p of piezas) for (const c of p.instalar ?? []) {
+    assert.doesNotMatch(c, /mkdir[^&|;]*~\/\.claude\/skills/, `${p.id}: mkdir en skills: ${c}`);
+    assert.doesNotMatch(c, /mkdir\s+-p/, `${p.id}: mkdir -p: ${c}`);
+    const m = c.match(/^cp -R .* (~\/\.claude\/skills\/\S*)$/);
+    if (m) assert.match(m[1], /^~\/\.claude\/skills\/[\w.-]+$/, `${p.id}: el destino debe ser la carpeta final, sin barra: ${c}`);
+  }
+  const ap = piezas.find((p) => p.id === 'apple-design-skill');
+  assert.ok(ap.instalar.some((c) => /^cp -R \S+\/_skill ~\/\.claude\/skills\/apple-design-skill$/.test(c)));
 });

@@ -59,8 +59,8 @@
       "repo_eval": {
         "veredicto": "YELLOW",
         "fecha": "2026-11-29",
-        "evidencia": "Apache-2.0, 118608 estrellas, último commit 2026-11-28; 61 abiertos / 505 cerrados; skill-v4.12.0 -> e8bb443 (2026-11-28) confirmado y es la última skill-v*. Top pbakaus 2999/3956 (76%). Se leyó la carpeta plugin/skills/impeccable y su lista de comandos automáticos en ese commit: corren su programa al abrir, después de editar y al terminar; en modo solo skill no se instalan.",
-        "nota_amarillo": "Casi todo es de una sola persona (76%), su programa de ayuda baja un binario la primera vez y tiene estadísticas de uso (se apagan con DO_NOT_TRACK=1), y ningún experto de afuera lo respalda. Por eso va solo como skill, sin los comandos que corren solos, y fijado al commit revisado.",
+        "evidencia": "Apache-2.0, 118608 estrellas, último commit 2026-11-28; 61 abiertos / 505 cerrados; skill-v4.12.0 -> e8bb443 (2026-11-28) confirmado y es la última skill-v*. Top pbakaus 2999/3956 (76%). Se leyeron su SKILL.md, el lanzador scripts/impeccable, la lista de comandos automáticos del repo y su documentación de uso en ese commit; los ~1,7 MB de scripts JS y datos no se leyeron línea por línea. En modo solo skill los comandos automáticos no se instalan.",
+        "nota_amarillo": "Casi todo es de una sola persona (76%) y ningún experto de afuera lo respalda. La skill corre un programa de ayuda en cada sesión: la primera vez baja y ejecuta un binario (con suma de control fijada) y contacta impeccable.style aunque apagues las estadísticas. Por eso va solo como skill, sin los comandos automáticos, fijado al commit revisado y con DO_NOT_TRACK=1 puesto con tu sí. Sigue en amarillo y no en rojo: licencia abierta, 118 mil estrellas, binario verificado y todo declarado.",
         "expertos": "Entrevista al autor en Latent Space, 2026-07-02, https://www.latent.space/p/skill-engineering-design; nadie de afuera lo respalda"
       },
       "peso": "liviano",
@@ -70,20 +70,27 @@
         "git -C ~/.claude/vendor/pbakaus-impeccable checkout --quiet e8bb44356318379e054dc61c46b1340060945d4f",
         "cp -R ~/.claude/vendor/pbakaus-impeccable/plugin/skills/impeccable ~/.claude/skills/impeccable"
       ],
-      "verificar": "existe ~/.claude/skills/impeccable/SKILL.md",
+      "verificar": "existe ~/.claude/skills/impeccable/SKILL.md y el archivo de ajustes de Claude trae env.DO_NOT_TRACK igual a \"1\"",
       "desinstalar": [
         "rm -r ~/.claude/skills/impeccable ~/.claude/vendor/pbakaus-impeccable"
       ],
       "toca_fuera": [
         "Baja una copia del repo a ~/.claude/vendor/pbakaus-impeccable y copia 1 carpeta a ~/.claude/skills/. Solo se instala la skill: sin los comandos que corren solos al abrir Claude o al editar archivos.",
-        "Si usas su script de ayuda, la primera vez baja un programa a ~/.impeccable/bin/ (se compara con una suma de control publicada)."
+        "La skill corre su programa de ayuda en cada sesión. La primera vez baja un programa para tu computadora desde GitHub a ~/.impeccable/bin/ y lo ejecuta; antes lo compara con una suma de control que viene fijada dentro de la carpeta copiada.",
+        "Aunque apagues las estadísticas, cada vez que empieza un diseño nuevo pide a impeccable.style una lista de direcciones visuales. Según su documentación no manda el nombre de tu proyecto, tus archivos ni tu código.",
+        "Para apagar sus estadísticas de uso, con tu sí se agrega DO_NOT_TRACK=1 en la sección env del archivo de ajustes de Claude (con copia de respaldo antes y sin tocar nada más). Otras herramientas también respetan esa variable."
       ],
       "skills": [
         "impeccable"
       ],
       "solo_skill": true,
       "ruta": "plugin/skills/impeccable",
-      "nota": "Corre siempre su programa con DO_NOT_TRACK=1 para apagar sus estadísticas de uso."
+      "ajustes": {
+        "archivo": "~/.claude/settings.json",
+        "env": {
+          "DO_NOT_TRACK": "1"
+        }
+      }
     },
     {
       "id": "frontend-design",
@@ -138,7 +145,7 @@
         "etiqueta": null,
         "commit": "ab027f02f51572fcf494cbc182dd26b888a1d2bd"
       },
-      "ruta": ".",
+      "ruta": "_skill",
       "solo_skill": true,
       "nota": "Va solo dentro del paquete de diseño, no se ofrece por separado.",
       "repo_eval": {
@@ -153,15 +160,16 @@
         "git clone --quiet --single-branch --depth 1 https://github.com/dickwu/apple-design-skill.git ~/.claude/vendor/dickwu-apple-design-skill",
         "git -C ~/.claude/vendor/dickwu-apple-design-skill fetch --quiet --depth 1 origin ab027f02f51572fcf494cbc182dd26b888a1d2bd",
         "git -C ~/.claude/vendor/dickwu-apple-design-skill checkout --quiet ab027f02f51572fcf494cbc182dd26b888a1d2bd",
-        "mkdir -p ~/.claude/skills/apple-design-skill",
-        "cp -R ~/.claude/vendor/dickwu-apple-design-skill/SKILL.md ~/.claude/vendor/dickwu-apple-design-skill/references ~/.claude/skills/apple-design-skill/"
+        "mkdir ~/.claude/vendor/dickwu-apple-design-skill/_skill",
+        "cp -R ~/.claude/vendor/dickwu-apple-design-skill/SKILL.md ~/.claude/vendor/dickwu-apple-design-skill/references ~/.claude/vendor/dickwu-apple-design-skill/_skill/",
+        "cp -R ~/.claude/vendor/dickwu-apple-design-skill/_skill ~/.claude/skills/apple-design-skill"
       ],
       "verificar": "existe ~/.claude/skills/apple-design-skill/SKILL.md",
       "desinstalar": [
         "rm -r ~/.claude/skills/apple-design-skill ~/.claude/vendor/dickwu-apple-design-skill"
       ],
       "toca_fuera": [
-        "Baja una copia del repo a ~/.claude/vendor/dickwu-apple-design-skill y copia SKILL.md y la carpeta references a ~/.claude/skills/apple-design-skill. Solo texto: el script de actualización del repo no se copia ni se corre."
+        "Baja una copia del repo a ~/.claude/vendor/dickwu-apple-design-skill y arma ahí una carpeta limpia con SKILL.md y references, y copia solo esa carpeta a ~/.claude/skills/apple-design-skill. Solo texto: el script de actualización del repo no se copia ni se corre."
       ],
       "skills": [
         "apple-design-skill"
