@@ -152,5 +152,4 @@ test('cada skill nombrada en el recetario existe en el catálogo o en los plugin
   }
   // Hoy el recetario viejo aún cita bug-hunt: lo cubre el plugin programar del catálogo.
   assert.deepEqual([...usadas].filter((u) => !existentes.has(u)), []);
-  assert.ok(usadas.has('claude-video-vision:watch-video'));
 });

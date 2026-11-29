@@ -1,7 +1,7 @@
 {
   "name": "ceo-base",
   "version": "2.4.1",
-  "description": "La forma de trabajar del CEO: entender antes de hacer, delegar a cabezas, memoria, nada sale a terceros sin envíalo.",
+  "description": "Cómo trabaja tu CEO: entender, investigar, hacerlo por ti y pedir tu sí antes de mandar algo.",
   "author": { "name": "Joseph Eshkenazi" },
   "license": "MIT",
   "keywords": ["setup-ceo"]

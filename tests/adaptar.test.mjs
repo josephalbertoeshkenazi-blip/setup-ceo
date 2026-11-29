@@ -699,13 +699,6 @@ describe('2.4.1: al final se proponen cabezas y nada se crea sin el sí', () => 
     assert.match(t, /~\/\.claude\/agents\/gerente-/);
   });
 
-  test('nueva-cabeza respeta el modelo que le pasan y no repregunta lo que la entrevista ya dio', () => {
-    const nc = readFileSync(join(raiz, 'plugins/ceo-base/skills/nueva-cabeza/SKILL.md'), 'utf8');
-    assert.match(nc, /Si el pedido trae `modelo: sonnet`/);
-    assert.match(nc, /Nunca una cabeza por proyecto/);
-    assert.match(nc, /viene de `\/adaptar:adaptar-a-mi`[^\n]*no preguntes/);
-  });
-
   test('la actualización no corre la entrevista ni crea cabezas sola', () => {
     const aviso = readFileSync(join(raiz, 'plugins/actualizaciones/scripts/revisar-novedades.sh'), 'utf8');
     const nov = readFileSync(join(raiz, 'plugins/actualizaciones/skills/novedades/SKILL.md'), 'utf8');

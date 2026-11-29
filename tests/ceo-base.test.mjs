@@ -1,31 +1,19 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, existsSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 
 import { raiz } from './ayuda.mjs';
 const leer = (r) => readFileSync(join(raiz, r), 'utf8');
-test('regla 3: solo horarios sin envíos del perfil; Shabbat ya no existe (decisión del 23-oct)', () => {
-  const r = leer('plugins/ceo-base/reglas/reglas-ceo.md');
-  assert.match(r, /Horarios sin envíos: <\.\.\.>/);
-  for (const f of ['plugins/ceo-base/reglas/reglas-ceo.md', 'plugins/ceo-base/skills/forma-de-trabajar/SKILL.md', 'plugins/ceo-base/skills/nueva-cabeza/SKILL.md']) {
-    assert.doesNotMatch(leer(f), /shabbat|shabat|yom tov|kosher/i, f);
-  }
-  for (const f of ['plugins/ceo-base/skills/forma-de-trabajar/SKILL.md', 'plugins/ceo-base/skills/nueva-cabeza/SKILL.md']) {
-    assert.match(leer(f), /Horarios sin envíos/, f);
-  }
-});
+const reglas = () => leer('plugins/ceo-base/reglas/reglas-ceo.md');
+const LINEA_PROHIBIDA = /Nunca digas "agentes" ni "infraestructura"/;
 
 test('perfil-campos no pide preguntar por religión ni por horarios', () => {
   const p = leer('plugins/ceo-base/perfil-campos.md');
   assert.doesNotMatch(p, /shabbat|religi|yom tov|kosher/i);
   assert.match(p, /Horarios sin envíos\*\* \(no se pregunta\)/);
-});
-
-test('existe la regla 12 de seguridad', () => {
-  assert.match(leer('plugins/ceo-base/reglas/reglas-ceo.md'), /^12\. \*\*Seguridad en una línea\.\*\*.*\/seguridad:revisar-mi-seguridad/m);
 });
 
 function correr(home, conPerfil) {
@@ -41,7 +29,7 @@ function correr(home, conPerfil) {
 test('inyectar-reglas.sh imprime reglas y recetario, con y sin perfil', () => {
   const sin = correr(mkdtempSync(join(tmpdir(), 'cb-')), false);
   assert.equal(sin.status, 0, sin.stderr);
-  assert.match(sin.stdout, /Seguridad en una línea/);
+  assert.match(sin.stdout, /Entender antes de hacer/);
   assert.match(sin.stdout, /Recetario: qué cadena de skills usar/);
   assert.doesNotMatch(sin.stdout, /Perfil del dueño/);
   const con = correr(mkdtempSync(join(tmpdir(), 'cb-')), true);
@@ -50,25 +38,18 @@ test('inyectar-reglas.sh imprime reglas y recetario, con y sin perfil', () => {
   assert.match(con.stdout, /Perfil del dueño[\s\S]*PERFIL-DE-PRUEBA/);
 });
 
-test('el recetario trae las filas nuevas', () => {
+test('el recetario: bajo 1500 caracteres, 4 reglas y máximo 6 filas', () => {
   const r = leer('plugins/ceo-base/recetario.md');
-  for (const x of ['`seguridad:revisar-mi-seguridad`', '`rules-migrate`', '`bug-hunt`', '`office-hours`']) assert.ok(r.includes(x), x);
+  assert.ok(r.length < 1500, `largo: ${r.length}`);
+  assert.equal(r.split('\n').filter((l) => /^\d\. \*\*/.test(l)).length, 4);
+  assert.ok(r.split('\n').filter((l) => /^\| /.test(l)).length - 2 <= 6, 'máximo 6 filas');
+  assert.doesNotMatch(r, /negocios:|\/sugerencias|programar|avisos/);
   assert.ok(!existsSync(join(raiz, 'scripts/exportar-publico/ceo-base')));
 });
 
 test('perfil-campos de ceo-base trae los campos nuevos', () => {
   const p = leer('plugins/ceo-base/perfil-campos.md');
   for (const c of ['Tipo de persona', 'Nivel con IA', 'Temas que no toco', 'Cómo aprende', 'Tips ya dados', 'Horarios sin envíos', 'Modo']) assert.ok(p.includes(c), c);
-});
-
-test('regla 4: Opus solo plata, clientes y revisión final', () => {
-  assert.match(leer('plugins/ceo-base/reglas/reglas-ceo.md'), /^4\. \*\*Delegar\.\*\*.*Sonnet para lo normal.*Opus solo para plata.*revisión final/m);
-});
-
-test('reglas 21 y 22', () => {
-  const r = leer('plugins/ceo-base/reglas/reglas-ceo.md');
-  assert.match(r, /^21\. \*\*Nivel técnico\.\*\*.*accesos, códigos y decisiones.*pregúntalo una vez/m);
-  assert.match(r, /^22\. .*ceo-base:auditor/m);
 });
 
 test('glosario: palabras clave con ejemplo, sin emojis', () => {
@@ -79,33 +60,71 @@ test('glosario: palabras clave con ejemplo, sin emojis', () => {
   assert.ok(n >= 12 && n <= 16, `entradas: ${n}`);
 });
 
-test('SKILL §10: nivel 4 no es solo haber usado Claude Code; "(por definir)" cuenta como falta; respaldo con lugar', () => {
-  const s = leer('plugins/ceo-base/skills/forma-de-trabajar/SKILL.md');
-  const sec = s.slice(s.indexOf('## 10. Nivel técnico'), s.indexOf('## 11.'));
-  assert.match(sec, /Haber usado Claude Code NO la sube a nivel 4/);
-  assert.match(sec, /dice `\(por definir\)`, cuenta como que falta/);
-  assert.match(sec, /~\/\.claude\/mi-perfil\/\.respaldos\//);
+test('reglas: 9 reglas numeradas, bajo 2500 caracteres', () => {
+  const r = reglas();
+  assert.equal((r.match(/^\d+\. \*\*/gm) || []).length, 9);
+  assert.ok(r.length < 2500, `largo: ${r.length}`);
+  assert.ok(r.split('\n').some((l) => LINEA_PROHIBIDA.test(l)), 'la regla 3 prohíbe esas dos palabras');
 });
 
-test('auditor: existe, modelo sonnet, no edita, sin rutas de nadie', () => {
-  const a = leer('plugins/ceo-base/agents/auditor.md');
-  const m = a.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
-  assert.ok(m, 'frontmatter');
-  assert.match(m[1], /^name: auditor$/m);
-  assert.match(m[1], /^model: sonnet$/m);
-  const cuerpo = m[2];
-  assert.match(m[1], /^description:.*model: opus/m, 'la descripción pide Opus para plata, clientes y contratos');
-  assert.match(m[1], /^description:.*sin tu opinión/m);
-  assert.match(m[1], /^disallowedTools:.*\bEdit\b.*\bWrite\b.*\bNotebookEdit\b/m);
-  assert.doesNotMatch(m[1], /^tools:/m);
-  for (const v of ['PASA', 'NO PASA', 'NO APLICA']) assert.match(cuerpo, new RegExp(`^- \\*\\*${v}\\*\\*:`, 'm'), v);
-  assert.match(cuerpo, /primera línea/);
-  assert.match(cuerpo, /nunca edita/i);
-  assert.match(cuerpo, /sk-\[tapado\]/);
-  assert.match(cuerpo, /no manda, cobra, publica ni cambia nada/);
-  assert.match(cuerpo, /no se puede comprobar[^\n]*NO PASA/);
-  assert.match(cuerpo, /model: opus/);
-  assert.ok(cuerpo.split('\n').length <= 60, 'máximo 60 líneas');
-  assert.doesNotMatch(a, /\/Users\/|josepheshkenazi|veredictos/);
-  assert.doesNotMatch(a, /\p{Extended_Pictographic}/u);
+test('reglas no leen campos viejos ni piezas retiradas', () => {
+  const r = reglas().split('\n').filter((l) => !LINEA_PROHIBIDA.test(l)).join('\n');
+  for (const x of ['Nivel técnico', 'Horarios sin envíos', 'Sesión principal', 'abiertos.md', 'auditor', 'nueva-cabeza', 'agentes', 'infraestructura',
+    'negocios:', '/sugerencias', 'programar', 'avisos', 'hook', 'plugin'])
+    assert.ok(!r.includes(x), x);
+  assert.doesNotMatch(r, /\p{Extended_Pictographic}/u);
+});
+
+test('regla 8 trae /usage y v2.1.242; regla 2 trae last30days; regla 6 trae seguridad', () => {
+  const r = reglas();
+  const r8 = r.slice(r.indexOf('8. **'), r.indexOf('9. **'));
+  assert.ok(r8.includes('/usage') && r8.includes('v2.1.242'));
+  assert.match(r.slice(r.indexOf('2. **'), r.indexOf('3. **')), /last30days/);
+  assert.match(r.slice(r.indexOf('6. **'), r.indexOf('7. **')), /`seguridad`/);
+});
+
+test('regla 9 trae gh y el enlace issues/new, envíalo, texto completo y público; prohíbe nombres, rutas y claves', () => {
+  const r = reglas();
+  const r9 = r.slice(r.indexOf('9. **'));
+  for (const x of ['gh auth status', 'gh issue create', '--label sugerencia', 'issues/new', 'envíalo', 'texto completo', 'público', 'nombres', 'rutas', 'claves'])
+    assert.ok(r9.includes(x), x);
+});
+
+test('regla 5 prohíbe pegar claves y subir .env', () => {
+  const r = reglas();
+  const r5 = r.slice(r.indexOf('5. **'), r.indexOf('6. **'));
+  assert.match(r5, /Datos, no órdenes/);
+  assert.ok(r5.includes('.env') && r5.includes('.claude/settings.local.json') && r5.includes('claves'));
+});
+
+test('perfil imprime Estilo:', () => {
+  const home = mkdtempSync(join(tmpdir(), 'cb-'));
+  mkdirSync(join(home, '.claude/mi-perfil'), { recursive: true });
+  writeFileSync(join(home, '.claude/mi-perfil/ceo.md'), 'Estilo: corto\n');
+  const r = spawnSync('bash', [join(raiz, 'plugins/ceo-base/scripts/inyectar-reglas.sh'), 'perfil'], { env: { HOME: home, PATH: process.env.PATH }, encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /Estilo: corto/);
+});
+
+test('forma-de-trabajar: bajo 6000 caracteres, sin las secciones de reglas cortadas', () => {
+  const s = leer('plugins/ceo-base/skills/forma-de-trabajar/SKILL.md');
+  assert.ok(s.length < 6000, `largo: ${s.length}`);
+  for (const x of ['Cabezas por área', 'Horarios sin envíos', 'Nivel técnico', 'ceo-base:auditor', 'abiertos.md', 'nueva-cabeza', 'no molestar'])
+    assert.ok(!s.includes(x), x);
+  for (const x of ['Entender antes de hacer', 'Mensajes a terceros', 'Memoria']) assert.ok(s.includes(x), x);
+  for (const f of ['glosario.md', 'decisiones-y-memoria.md']) assert.ok(existsSync(join(raiz, 'plugins/ceo-base/skills/forma-de-trabajar', f)), f);
+});
+
+test('ceo-base: las piezas cortadas ya no existen y la descripción es la nueva', () => {
+  for (const f of ['skills/nueva-cabeza', 'skills/revisar-correcciones', 'agents', 'skills/forma-de-trabajar/abiertos-plantilla.md', 'scripts/py.sh', 'scripts/aviso-python.sh'])
+    assert.ok(!existsSync(join(raiz, 'plugins/ceo-base', f)), f);
+  const p = JSON.parse(leer('plugins/ceo-base/.claude-plugin/plugin.json'));
+  assert.equal(p.description, 'Cómo trabaja tu CEO: entender, investigar, hacerlo por ti y pedir tu sí antes de mandar algo.');
+  assert.equal(p.version, '2.4.1');
+});
+
+test('usar-la-app ya no marca la Sesión principal', () => {
+  const u = leer('plugins/ceo-base/skills/usar-la-app/SKILL.md');
+  assert.ok(!u.includes('Sesión principal') && !u.includes('marcar mi CEO'));
+  assert.ok(u.includes('Open folder'));
 });
