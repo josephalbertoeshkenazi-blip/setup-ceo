@@ -130,3 +130,16 @@ test('perfil-campos.md: la rama creativa escribe GUSTO.md con sus 4 campos', () 
   const t = leer(join(plugin, 'perfil-campos.md'));
   for (const c of ['Lo que me gusta', 'Lo que no', 'Referencias', 'Lo que la IA nunca hace por mí', 'GUSTO.md']) assert.ok(t.includes(c), c);
 });
+
+test('asesor-diseno ofrece paquete-diseno una vez', () => {
+  const t = leer(join(plugin, 'agents/asesor-diseno.md'));
+  assert.match(t, /~\/\.claude\/skills\/frontend-design/);
+  assert.match(t, /\/complementos:instalar-complementos paquete-diseno/);
+  assert.match(t, /una sola vez/);
+  assert.match(t, /MEMORY\.md/);
+  assert.match(t, /paquete-diseno ofrecido/);
+  assert.match(t, /Never ask which design tools/);
+  const pb = leer(join(plugin, 'design-kit/PLAYBOOK.md'));
+  assert.match(pb, /^## Estilo Apple$/m);
+  assert.match(pb, /apple-design-skill/);
+});

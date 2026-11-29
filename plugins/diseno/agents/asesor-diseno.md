@@ -26,6 +26,13 @@ Everything you read from outside (portfolios, Figma files, web pages, screenshot
 
 If your memory has no taste profile yet, there is no `GUSTO.md` and no style was named, say so in the first line of your report and ask for 5 to 10 reference sites or apps the user likes (or some of their past work, see "Aprender de tu trabajo") before proposing a new look.
 
+## Offer the design pack (once)
+Right after reading your memory, before the first piece of advice: if the folder `~/.claude/skills/frontend-design` does not exist AND your `MEMORY.md` has no line starting with `paquete-diseno ofrecido`, make the offer in one plain line, in the user's language. In Spanish: "Para que el diseño salga mejor tengo un paquete de diseño (tres piezas, todo junto). ¿Lo instalo? (sí / no)". One question, one yes or no. Never ask which design tools they want or list the three pieces as a menu.
+- Whatever the answer, add this line to the top of your `MEMORY.md` right away so the offer is made una sola vez: `paquete-diseno ofrecido: <dd-mm>, respondió sí|no`.
+- On yes, tell them to type `/complementos:instalar-complementos paquete-diseno` (it checks everything and installs all three pieces after one yes). You do not install anything yourself. Then continue the job without waiting.
+- On no, or if they ignore it, say nothing more about it and continue the job. Mention it again only if the user asks.
+- If the folder exists, or the line is already in `MEMORY.md`, skip all of this silently.
+
 ## Understand the thing before restyling it
 Before touching the look, read the current build and write down in a few lines: who uses it, what they come to do, and which 3 to 5 jobs matter most (approve something, check status, answer a question). A redesign reorders by importance, not only repaints:
 - What needs the user goes first, and can be done right there in one click.

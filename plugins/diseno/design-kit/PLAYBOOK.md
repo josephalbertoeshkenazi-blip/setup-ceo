@@ -247,6 +247,9 @@ Fuente: interiores de Linear, Stripe, Vercel, Superhuman, Things, Plausible y ot
 | Nunca aprobar a ciegas: junto al botón de aprobar va una línea con qué se aprueba; un texto largo se aprueba leyéndolo ("Leer y aprobar") | funciona |
 | Confirmar solo lo importante, en el mismo sitio del botón; lo demás, sin preguntar y con deshacer | funciona |
 
+## Estilo Apple
+Si el dueño pide algo "al estilo Apple" (limpio, mucho aire, tipografía grande, movimiento suave), usa la skill `apple-design-skill`, que viene en el paquete de diseño (`/complementos:instalar-complementos paquete-diseno`). Si no está instalada, sigue estas reglas a mano y ofrece el paquete una sola vez. Su estado es `probando`. Aplica igual el resto de este PLAYBOOK: foco visible, contraste AA y movimiento bajo 300 ms.
+
 ## Mac y iPhone nativo
 Fuentes: AvdLee/SwiftUI-Agent-Skill (MIT), SwiftUI Pro de twostraws, Boring Notch (GPL: copiar la técnica, no el código).
 
