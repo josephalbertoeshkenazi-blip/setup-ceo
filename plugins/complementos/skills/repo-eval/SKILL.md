@@ -45,6 +45,12 @@ Use `curl` against `api.github.com` — no auth needed for public repos (60 req/
    - PyPI: `WebFetch https://pypi.org/pypi/<name>/json` → last release, version count.
 8. **Alternatives** — `WebSearch "alternatives to <repo-name> <primary-language>"` — pick top 2–3 with one-line tradeoffs.
 9. **Stack fit** — Check the user's profile (~/.claude/mi-perfil/) for their stack. Flag fit or mismatch explicitly.
+10. **Qué dicen los expertos** — `WebSearch` for what credible people said about this repo in the last 12 months. Look at: Anthropic's Claude Code team (Boris Cherny, Cat Wu, the Anthropic docs and blog), Simon Willison, Andrej Karpathy, swyx, Theo, and other well-known AI voices. At most about 3 searches per repo.
+    - Every claim needs a source URL and a date. No source, no claim.
+    - Silence counts as data: if nobody credible says anything, write `silencio (revisado: <where you looked>)`.
+    - Flag it when the person speaking is the author, works with the author, or is the vendor of the thing itself (a vendor's blog about its own repo is a fact about the repo, not an endorsement).
+    - If X/Twitter can't be read, say so: unverified is not the same as disproven.
+    - Reviews on aggregator or "awesome" sites don't count as experts.
 
 ## Verdict rubric
 
@@ -69,6 +75,8 @@ Use `curl` against `api.github.com` — no auth needed for public repos (60 req/
 - Sensible issue ratio.
 - Permissive or project-compatible license.
 
+**Popularity experts don't back up** (many stars, and nobody credible talking about it, or numbers that had to be corrected, like an unrigorous benchmark or a saving that third parties measured much lower) pushes the verdict from YELLOW toward RED. Stars alone never justify GREEN. Silence from experts on a small or new repo is only a note; silence on a hugely starred one is a warning.
+
 ## Output format
 
 ```
@@ -88,6 +96,9 @@ Use `curl` against `api.github.com` — no auth needed for public repos (60 req/
 - <concrete concern #1>
 - <concrete concern #2>
 (omit section if no risks)
+
+### Qué dicen los expertos
+<max 3 lines: who said what, with URL and date; or `silencio (revisado: ...)`; say if the speaker is the author or works with them, and if X/Twitter couldn't be read>
 
 ### Fit
 <1–2 sentences on how it slots into the user's stack, or why it doesn't>
