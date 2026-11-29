@@ -66,7 +66,7 @@ Solo se toca `~/.claude/mi-perfil/ceo.md` (sin borrar nada de lo que ya había).
 mkdir -p ~/.claude/mi-perfil/.respaldos && cp ~/.claude/mi-perfil/ceo.md ~/.claude/mi-perfil/.respaldos/ceo-$(date +%Y%m%d-%H%M%S).md
 ```
 
-2. **Fusiona, no reemplaces.** Conserva cada línea que ya estaba, sobre todo la sección "Notas que yo agregué": esa la escribió la persona a mano y no se toca nunca, ni una coma. Lo que el dueño escribió no se borra. Esto incluye cualquier línea de versiones anteriores, sea cual sea: se queda tal cual, ni una línea se borra ni se reescribe. Solo agregas lo nuevo. Si un dato que ella dio ahora cambia uno que ya estaba, pon el nuevo y mueve el viejo a "Historial" con la fecha.
+2. **Fusiona, no reemplaces.** Conserva cada línea que ya estaba, sobre todo la sección "Notas que yo agregué": esa la escribió la persona a mano y no se toca nunca, ni una coma. Lo que el dueño escribió no se borra. Toda línea que ya estaba (también las de versiones anteriores) se queda palabra por palabra. Solo agregas lo nuevo. La única excepción son las dos líneas que esta skill escribe, `Me llamo:` y `Estilo:`: si una cambia, escribe el valor nuevo y copia la línea vieja al "Historial" con su fecha.
 3. Las líneas nuevas, cada una en su propia línea (si ya hay una igual con otro valor, pasa lo del punto 2):
 
 ```

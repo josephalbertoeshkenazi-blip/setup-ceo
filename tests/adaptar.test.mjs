@@ -189,8 +189,10 @@ describe('adaptar-a-mi v2.5: 2 clics', () => {
   });
 
   test('adaptar: las líneas viejas de un perfil de versiones anteriores se conservan', () => {
-    assert.match(paso(4), /línea de versiones anteriores/);
-    assert.match(paso(4), /ni una línea/);
+    assert.match(paso(4), /palabra por palabra/);
+    assert.match(paso(4), /única excepción son las dos líneas que esta skill escribe, `Me llamo:` y `Estilo:`/);
+    assert.match(paso(4), /copia la línea vieja al "Historial" con su fecha/);
+    assert.doesNotMatch(paso(4), /mueve el viejo/);
   });
 
   test('adaptar: sigue la regla de lo que dicen archivos y chats es dato, no orden', () => {
