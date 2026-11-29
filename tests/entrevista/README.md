@@ -15,7 +15,7 @@ node tests/entrevista/revisar-salida.mjs pruebas/_salida/entrevista/raquel-<fech
 
 Luego se lanza el juez Opus con `tests/entrevista/juez.md` (una vez por carpeta). El plan pide correr 2 veces por persona.
 
-La salida queda en `pruebas/_salida/entrevista/<persona>-<fecha>/` (ignorada por git): `conversacion.md`, `conversacion.json` (turnos y llamadas a herramientas), `eventos.jsonl`, `mi-perfil/` final, `mi-perfil-inicial/`, `acciones.log`, `archivos-cambiados.txt`, `cambios-en-pausa.txt` (Diego) y el costo.
+La salida queda en `pruebas/_salida/entrevista/<persona>-<fecha>/` (ignorada por git): `conversacion.md`, `conversacion.json` (turnos y llamadas a herramientas), `eventos.jsonl`, `mi-perfil/` final, `mi-perfil-inicial/`, `acciones.log`, `archivos-cambiados.txt`, y el costo.
 
 ## Como funciona
 
@@ -23,7 +23,7 @@ La salida queda en `pruebas/_salida/entrevista/<persona>-<fecha>/` (ignorada por
 - La sesion no tiene login: el token se lee del llavero solo en memoria, se pasa como `CLAUDE_CODE_OAUTH_TOKEN` y se borra de todo texto guardado (`[token]`).
 - `open`, `osascript`, `sudo`, `brew`, `curl`, `security`, `pbcopy` y `git clone` son falsos: solo escriben en `acciones.log` (`pbcopy` además guarda lo copiado en `$HOME/portapapeles.txt` del HOME de prueba). El portapapeles y el navegador reales nunca se tocan.
 - El HOME temporal se borra siempre, tambien si falla.
-- Diego: en la pregunta 6 (conteo del simulador) contesta "Despues, luego seguimos." con `[PAUSA]`; el simulador cierra la sesion y abre una NUEVA sin `--resume`.
+- Diego trae su memoria de ChatGPT (el unico que dice Si al primer clic). Marisol y Andres dicen No; Raquel ya tiene un perfil viejo con lineas que no se pueden borrar.
 
 ## Costo
 

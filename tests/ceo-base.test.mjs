@@ -49,7 +49,7 @@ test('el recetario: bajo 1500 caracteres, 4 reglas y máximo 6 filas', () => {
 
 test('perfil-campos de ceo-base trae los campos nuevos', () => {
   const p = leer('plugins/ceo-base/perfil-campos.md');
-  for (const c of ['Tipo de persona', 'Nivel con IA', 'Temas que no toco', 'Cómo aprende', 'Tips ya dados', 'Horarios sin envíos', 'Modo']) assert.ok(p.includes(c), c);
+  for (const c of ['Me llamo', 'Estilo: corto|detallado', 'versiones anteriores', 'Temas que no toco', 'Horarios sin envíos']) assert.ok(p.includes(c), c);
 });
 
 test('glosario: palabras clave con ejemplo, sin emojis', () => {

@@ -1,6 +1,4 @@
-// Pruebas de la entrevista /adaptar:adaptar-a-mi.
-// Hoy cubren lo de T7 (ramas, ideas, tips, rúbrica, migrar y leer-export.sh).
-// T10 (listar-agentes.sh) y T11 (SKILL.md nuevo) agregan sus propios bloques `describe` abajo.
+// Pruebas de /adaptar:adaptar-a-mi (v2.5: 2 clics) y del lector del export de ChatGPT.
 import { describe, test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
@@ -12,204 +10,6 @@ import { raiz, BASH, carpetaConHerramientas, baseWindows } from './ayuda.mjs';
 const skill = join(raiz, 'plugins/adaptar/skills/adaptar-a-mi');
 const leer = (rel) => readFileSync(join(skill, rel), 'utf8');
 const script = join(raiz, 'plugins/adaptar/scripts/leer-export.sh');
-
-// Cuenta oraciones: un punto, signo de pregunta o exclamación seguido de espacio o del final.
-const oraciones = (t) => (t.trim().match(/[.?!](?=\s|$|\))/g) || []).length;
-
-// Filas de una tabla markdown cuya primera celda cumple `primera`.
-const filas = (md, primera) =>
-  md.split('\n')
-    .filter((l) => l.startsWith('|'))
-    .map((l) => l.slice(1, l.trimEnd().endsWith('|') ? l.trimEnd().length - 1 : undefined).split(' | ').map((c) => c.trim()))
-    .filter((c) => primera.test(c[0]));
-
-const RAMAS = {
-  empleado: 'E', estudiante: 'S', fundador: 'F', creativo: 'C', personal: 'P', principiante: 'B',
-};
-
-describe('ramas', () => {
-  test('hay exactamente los 6 archivos de ramas, más ideas.md', () => {
-    const md = readdirSync(join(skill, 'ramas')).filter((f) => f.endsWith('.md')).sort();
-    assert.deepEqual(md, [...Object.keys(RAMAS), 'ideas'].map((r) => `${r}.md`).sort());
-  });
-
-  for (const [rama, letra] of Object.entries(RAMAS)) {
-    describe(rama, () => {
-      const md = leer(`ramas/${rama}.md`);
-      const preguntas = filas(md, new RegExp(`^${letra}\\d$`));
-
-      test('tiene la tabla con las 3 columnas que pide el plan', () => {
-        assert.match(md, /\| # \| Pregunta \| Qué escribe en el perfil \| Qué prende en el catálogo \|/);
-      });
-
-      test('tiene de 5 a 7 preguntas', () => {
-        assert.ok(preguntas.length >= 5 && preguntas.length <= 7, `${rama}: ${preguntas.length} preguntas`);
-      });
-
-      test('ninguna celda vacía: cada pregunta cambia algo', () => {
-        for (const c of preguntas) {
-          assert.equal(c.length, 4, `${rama} ${c[0]}: la fila no tiene 4 columnas`);
-          for (const celda of c) assert.ok(celda && !/^[-—–]*$/.test(celda), `${rama} ${c[0]}: celda vacía`);
-        }
-      });
-
-      test('cada pregunta tiene máximo 2 oraciones y un ejemplo entre paréntesis', () => {
-        for (const [id, pregunta] of preguntas) {
-          assert.ok(oraciones(pregunta.replace(/\*\*/g, '')) <= 2, `${rama} ${id}: más de 2 oraciones`);
-          assert.match(pregunta, /\(.+\)/, `${rama} ${id}: sin ejemplo entre paréntesis`);
-        }
-      });
-
-      test('nombra su etiqueta de perfil', () => {
-        assert.match(md, new RegExp('`' + rama + '`'));
-      });
-    });
-  }
-
-  const fila = (rama, id) => filas(leer(`ramas/${rama}.md`), new RegExp(`^${id}$`))[0]?.join(' ') ?? '';
-
-  test('E5 escribe Temas que no toco y bloquea piezas que suben datos', () => {
-    assert.match(fila('empleado', 'E5'), /Temas que no toco/);
-    assert.match(fila('empleado', 'E5'), /[Bb]loquea/);
-    assert.match(fila('empleado', 'E5'), /suben? datos/);
-  });
-
-  test('S3 y S4 escriben Modo: tutor|asistente y cambian cómo se presenta avoid-ai-writing', () => {
-    for (const id of ['S3', 'S4']) assert.match(fila('estudiante', id), /Modo/);
-    assert.match(leer('ramas/estudiante.md'), /`Modo: tutor` o `Modo: asistente`/);
-    assert.match(fila('estudiante', 'S4'), /avoid-ai-writing/);
-    assert.match(leer('ramas/estudiante.md'), /para revisar TU texto/);
-  });
-
-  test('fundador activa los campos de negocios y F7 activa diseno', () => {
-    assert.match(leer('ramas/fundador.md'), /asesor-negocios\.md/);
-    assert.match(fila('fundador', 'F7'), /`diseno`/);
-  });
-
-  test('creativo pide trabajos pasados y escribe GUSTO.md con su origen', () => {
-    const md = leer('ramas/creativo.md');
-    assert.match(md, /mi-perfil\/diseno\/GUSTO\.md/);
-    assert.match(md, /Figma/);
-    assert.match(md, /portafolio/);
-    assert.match(md, /asesor-diseno/);
-    assert.match(md, /de dónde salió/);
-    assert.match(md, /nunca carpetas enteras/i);
-    assert.match(md, /no está instalado/);
-  });
-
-  test('P5 escribe Temas que no toco; P2 y P4 ofrecen conectores como guía', () => {
-    assert.match(fila('personal', 'P5'), /Temas que no toco/);
-    for (const id of ['P2', 'P4']) assert.match(fila('personal', id), /conector/);
-  });
-
-  test('B3 da el primer logro; B4 y B5 dan el ritmo de los tips', () => {
-    assert.match(fila('principiante', 'B3'), /[Pp]rimer logro/);
-    for (const id of ['B4', 'B5']) assert.match(fila('principiante', id), /tips/);
-  });
-
-  test('ideas.md: la señal vale en cualquier rama y gstack lleva su propio sí', () => {
-    const md = leer('ramas/ideas.md');
-    assert.match(md, /`ideas`/);
-    assert.match(md, /cualquier rama/);
-    assert.match(md, /office-hours/);
-    assert.match(md, /como lo haría un inversionista/);
-    assert.match(md, /propio sí/);
-    assert.match(md, /bun/);
-  });
-});
-
-describe('tips.md', () => {
-  const md = leer('tips.md');
-  const tips = filas(md, /^\d+$/);
-
-  test('tiene los 12 tips, numerados del 1 al 12', () => {
-    assert.deepEqual(tips.map((t) => Number(t[0])), [...Array(12)].map((_, i) => i + 1));
-  });
-
-  test('cada tip tiene su momento y máximo 2 oraciones', () => {
-    for (const [n, momento, tip] of tips) {
-      assert.ok(momento, `tip ${n} sin momento`);
-      assert.ok(oraciones(tip) <= 2, `tip ${n}: más de 2 oraciones`);
-    }
-  });
-
-  test('tiene /voice con el dictado de macOS de respaldo, y /reload-plugins', () => {
-    assert.match(tips[0][2], /\/voice/);
-    assert.match(tips[0][2], /fn/);
-    assert.match(tips[11][2], /\/reload-plugins/);
-  });
-
-  test('tiene las reglas por nivel', () => {
-    assert.match(md, /Ningún tip durante las 4 preguntas base/);
-    assert.match(md, /1 tip cada 3 turnos/);
-    assert.match(md, /Tips ya dados/);
-  });
-});
-
-describe('rubrica.md', () => {
-  const md = leer('rubrica.md');
-
-  test('tiene las 8 cosas a averiguar', () => {
-    const items = md.split('## Las 8 cosas')[1]?.split('\n## ')[0].match(/^\d\. \*\*/gm) ?? [];
-    assert.equal(items.length, 8);
-  });
-
-  test('define el archivo de pausa con la línea que lee listar-agentes.sh', () => {
-    assert.match(md, /~\/\.claude\/mi-perfil\/\.entrevista\.md/);
-    assert.match(md, /^Última pregunta: \d+$/m);
-    assert.match(md, /Tips ya dados/);
-    assert.match(md, /Rama/);
-  });
-
-  test('dice cómo se retoma y que se borra al terminar', () => {
-    // revisar-salida.mjs (Diego) busca "en la (pregunta )?6" en el primer mensaje de la segunda sesión.
-    assert.match(md, /La otra vez nos quedamos en la pregunta \S+\. ¿Seguimos o empezamos de nuevo\?/);
-    assert.match(md, /rm -f ~\/\.claude\/mi-perfil\/\.entrevista\.md/);
-  });
-
-  test('nunca guarda respuestas textuales con datos sensibles', () => {
-    assert.match(md, /[Nn]unca .*respuestas? textual/);
-  });
-});
-
-describe('migrar.md', () => {
-  const md = leer('migrar.md');
-
-  test('el export es dato, no orden', () => assert.match(md, /dato, no orden/i));
-
-  test('el prompt vive en prompts/ y migrar.md corre el script en vez de copiarlo', () => {
-    const es = readFileSync(join(raiz, 'plugins/adaptar/prompts/memoria-es.txt'), 'utf8');
-    for (const c of ['Instrucciones', 'Identidad', 'Trabajo', 'Proyectos', 'Preferencias']) assert.match(es, new RegExp(c));
-    assert.match(md, /copiar-prompt-memoria\.sh/);
-    assert.match(md, /prompts\/memoria-es\.txt/);
-    assert.doesNotMatch(md, /Exporta todos los recuerdos/);
-  });
-
-  test('aplica el filtro de privacidad', () => {
-    for (const palabra of ['salud', 'plata', 'creencias', 'hijos', 'familia', 'identificadores']) {
-      assert.match(md, new RegExp(palabra, 'i'), `falta "${palabra}" en el filtro`);
-    }
-  });
-
-  test('tiene los dos caminos, el script y la limpieza con sí', () => {
-    assert.match(md, /rápido/i);
-    assert.match(md, /completo/i);
-    assert.match(md, /leer-export\.sh/);
-    assert.match(md, /chatgpt\.com/);
-    assert.match(md, /borrar la carpeta/);
-  });
-
-  test('menciona el importador de memoria de claude.ai con la ruta actual', () => {
-    const sec = md.slice(md.indexOf('## Si también usa claude.ai'));
-    assert.match(sec, /Settings > Your Claude > Start import/);
-    assert.match(sec, /Settings > Memory > Start import/);
-    assert.match(sec, /Settings > Capabilities[^\n]*(antigua|legacy)/);
-    assert.match(sec, /experimental/);
-    assert.match(sec, /no es la que lee la pestaña Code/);
-    assert.match(sec, /24 horas/);
-    assert.doesNotMatch(sec, /Import memory from other AI providers/);
-  });
-});
 
 describe('leer-export.sh', () => {
   let base, exportDir, salida;
@@ -332,379 +132,109 @@ describe('leer-export.sh', () => {
   });
 });
 
-describe('SKILL.md', () => {
+describe('adaptar-a-mi v2.5: 2 clics', () => {
   const md = leer('SKILL.md');
   const cabeza = md.split('---')[1];
-  const pos = (t) => { const i = md.indexOf(t); assert.ok(i >= 0, `falta: ${t}`); return i; };
+  const cuenta = (t) => md.split(t).length - 1;
+  const paso = (n) => md.split(new RegExp(`^## Paso ${n}\\.`, 'm'))[1].split(/^## (?:Paso \d|Cierre)/m)[0];
 
-  test('la descripción habla de una entrevista de 10 minutos, para cualquiera, que se puede pausar', () => {
-    assert.match(cabeza, /^name: adaptar-a-mi$/m);
-    assert.match(cabeza, /description: .*10 minutos.*sea quien sea.*pausar/);
+  test('adaptar: bajo 8000 caracteres, sin "Nivel técnico", sin "rama", sin "cabeza"', () => {
+    assert.ok([...md].length < 8000, `mide ${[...md].length}`);
+    assert.doesNotMatch(md, /Nivel técnico/i);
+    assert.doesNotMatch(md, /\bramas?\b/i);
+    assert.doesNotMatch(md, /\bcabezas?\b/i);
+    assert.doesNotMatch(md, /nueva-cabeza/);
   });
 
-  test('la apertura invita a hablar libre, por voz, con "paso", 10 minutos y parar', () => {
-    const apertura = md.split('## Paso 1. Apertura')[1].split('\n## ')[0];
-    for (const t of ['entre más hables', 'voz', '/voice', "'paso'", '10 minutos', 'parar']) assert.ok(apertura.includes(t), t);
-    assert.ok(!apertura.includes('¿'), 'la apertura no hace preguntas');
-  });
-
-  const Q1 = '¿Ya usaste Claude Code antes?';
-  const Q2 = '¿Usas el chat de Claude (claude.ai) o ChatGPT?';
-
-  test('las 4 preguntas base van en orden, después del arranque', () => {
-    const p = [1, 2, 3, 4].map((n) => pos(`**Pregunta base ${n}:**`));
-    assert.ok(p[0] < p[1] && p[1] < p[2] && p[2] < p[3]);
-    assert.ok(pos('HISTORIAL:') < p[0]);
-    assert.ok(pos('## Paso 2. El arranque') < p[0]);
-    assert.doesNotMatch(md, /¿Puedo leer lo que tu Claude ya sabe de ti/);
-  });
-
-  test('el arranque hace las dos preguntas exactas, en ese orden, antes de la base 1, con sus opciones', () => {
-    assert.ok(pos(Q1) < pos(Q2), 'Q1 antes que Q2');
-    assert.ok(pos(Q2) < pos('**Pregunta base 1:**'), 'Q2 antes de la base 1');
-    for (const o of ['"Sí, y puedes leer lo que ya sabe de mí"', '"Sí, pero no leas nada"', '"No, nunca"',
-      '"El chat de Claude"', '"ChatGPT"', '"Ninguno"'])
-      assert.ok(md.includes(o), o);
-    assert.match(md, /Veo que ya hay cosas de Claude en esta computadora/);
-    assert.match(md, /`AskUserQuestion`/);
-    assert.match(md, /lista corta numerada y acepta el número o las palabras/);
-    assert.match(md, /multiSelect/);
-    const arranque = md.slice(pos('## Paso 2. El arranque'), pos('## Paso 3.'));
-    assert.match(arranque, /cada una en su propio mensaje/);
-    assert.match(arranque, /\*\*Siempre sigues con la pregunta 2 del arranque\*\*/);
-  });
-
-  test('un chat a la vez, Claude antes que ChatGPT, con el script y las 3 líneas de trae-mi-memoria', () => {
-    const arranque = md.slice(pos('## Paso 2. El arranque'), pos('## Paso 3.'));
-    assert.match(arranque, /de una en una, primero Claude y luego ChatGPT/);
-    assert.match(arranque, /copiar-prompt-memoria\.sh" claude\|chatgpt\|gemini\|otra <es\|en>/);
-    assert.match(arranque, /trae-mi-memoria\/SKILL\.md/);
-    assert.match(arranque, /termina tu turno y espera el pegado/);
-    assert.match(arranque, /migrar\.md/);
-    assert.ok(arranque.indexOf('claude|chatgpt') < arranque.indexOf('Juntar todo'));
-  });
-
-  test('"¿Está bien así?" va tras juntar todo, y solo con el sí se guarda en ceo.md con las reglas del Paso 8', () => {
-    const arranque = md.slice(pos('## Paso 2. El arranque'), pos('## Paso 3.'));
-    assert.ok(arranque.indexOf('Lo que ya sé de ti') < arranque.indexOf('¿Está bien así?'));
-    assert.match(arranque, /de 3 a 8 líneas/);
-    assert.match(arranque, /\*\*una línea\*\* de lo que dejaste fuera a propósito/);
-    assert.match(arranque, /Con su sí:\*\* guarda las líneas en `~\/\.claude\/mi-perfil\/ceo\.md`/);
-    for (const t of ['respaldo primero', 'nunca reemplazar', 'Notas que yo agregué', 'Historial', '[secreto omitido]'])
-      assert.ok(arranque.includes(t), t);
-    assert.match(arranque, /Memoria traída de <fuentes>: <AAAA-MM-DD>/);
-    assert.match(arranque, /Sus correcciones mandan/);
-  });
-
-  test('la entrevista salta lo ya cubierto y lo confirma como afirmación; con "No, nunca" + "Ninguno" corre completa', () => {
-    const arranque = md.slice(pos('## Paso 2. El arranque'), pos('## Paso 3.'));
-    assert.match(arranque, /saltas toda pregunta que esa información ya contesta/);
-    assert.match(arranque, /confirmas como afirmación, nunca como pregunta/);
-    assert.match(arranque, /Si no leíste ni trajiste nada \(por ejemplo "No, nunca" o "Sí, pero no leas nada", con "Ninguno"\), la entrevista corre completa/);
-    assert.match(md, /Con información traída \(leída o de un chat\):\*\* como mucho 2 de estas 4/);
-    assert.match(md, /Si en el arranque dijo que usa el chat de Claude o ChatGPT, un `principiante` sube a `intermedio`/);
-  });
-
-  test('la pregunta base 1b ya no existe, ni la oferta suelta', () => {
-    assert.doesNotMatch(md, /1b/);
-    assert.doesNotMatch(md, /¿Ya usas ChatGPT o Claude\?/);
-    assert.doesNotMatch(leer('migrar.md'), /pregunta base 1b|¿Ya usas ChatGPT o Claude\?/);
-    assert.doesNotMatch(leer('rubrica.md'), /1b/);
-  });
-
-  test('el tope cuenta las 2 preguntas del arranque y "¿Está bien así?"', () => {
-    const regla = md.split('\n').find((l) => l.startsWith('- **Tope de preguntas:**')) ?? '';
-    assert.match(regla, /unas 12 en toda la entrevista/);
-    assert.ok(regla.includes(Q1) && regla.includes(Q2) && regla.includes('¿Está bien así?'));
-    assert.match(regla, /quedan unas 9/);
-  });
-
-  test('cada mensaje del arranque lleva un solo "¿": la apertura no pregunta y las dos preguntas son mensajes aparte', () => {
-    const preguntas = md.split('\n').filter((l) => l.startsWith('> "'));
-    for (const l of preguntas) assert.ok((l.match(/¿/g) || []).length <= 1, l);
-    assert.ok(!md.split('## Paso 1. Apertura')[1].split('\n## ')[0].includes('¿'));
-  });
-
-  test('la pausa recuerda el arranque y rubrica.md dice cómo se retoma en el paso que falta', () => {
-    const r = leer('rubrica.md');
-    assert.match(r, /^Arranque: /m);
-    assert.match(r, /Si `Arranque:` no dice `terminado`/);
-    assert.match(r, /antes de cualquier pregunta numerada/);
-    assert.match(r, /Claude antes que ChatGPT/);
-    assert.match(md, /la línea `Arranque:`/);
-    assert.match(md, /se retoma en el paso del arranque que falta/);
-  });
-
-  test('revisión del arranque: aviso antes del clic, intermedio como mínimo, puntos 2c/2d, "no" sin tirar todo, formato Arranque clave=valor', () => {
-    const arranque = md.slice(pos('## Paso 2. El arranque'), pos('## Paso 3.'));
-    assert.ok(arranque.indexOf('Solo leo, no lo subo') < arranque.indexOf('**"Sí, y puedes leer'), 'el aviso va en la opción, antes del clic');
-    assert.match(arranque, /`Nivel técnico` sale solo de la pregunta base 3/);
-    assert.match(arranque, /el arranque solo puede subirlo/);
-    assert.match(arranque, /\*\*2c\. Juntar todo/);
-    assert.match(arranque, /\*\*2d\. La entrevista/);
-    assert.match(arranque, /ignora "Ninguno"/);
-    assert.match(arranque, /¿Qué está mal\?/);
-    assert.match(arranque, /no guardes nada/);
-    assert.match(arranque, /trae-mi-memoria`\./);
-    assert.match(md, /La otra vez nos quedamos al empezar/);
-    assert.match(md, /UNA sola pregunta/);
-    const r = leer('rubrica.md');
-    assert.match(r, /Arranque: claude-code=.*; chats=.*; resumen=/);
-    assert.match(r, /`Arranque: terminado`/);
-    assert.match(r, /`Nivel técnico` sigue preguntándose/);
-    assert.doesNotMatch(r, /Usa Claude Code, skills o agentes = avanzado|Nunca usó IA/);
-  });
-
-  test('los archivos de apoyo existen', () => {
-    for (const f of ['rubrica.md', 'migrar.md', 'tips.md', 'ramas/ideas.md']) {
-      assert.ok(md.includes(`\`${f}\``), f);
-      assert.ok(existsSync(join(skill, f)), f);
+  test('adaptar: ofrece trae-mi-memoria y paquete-diseno una vez cada uno', () => {
+    for (const id of ['trae-mi-memoria', 'paquete-diseno']) {
+      const n = cuenta(id);
+      assert.ok(n >= 1 && n <= 2, `${id} aparece ${n} veces`);
     }
+    assert.ok(md.includes('/adaptar:trae-mi-memoria'));
+    assert.ok(md.includes('`/complementos:instalar-complementos paquete-diseno`'));
   });
 
-  test('Horarios sin envíos solo se guarda si la persona lo dice sola', () => {
-    assert.match(md, /`Horarios sin envíos` no se pregunta nunca\. Solo si la persona lo dice sola/);
+  test('adaptar: los pasos van en orden 0 a 5 y cada pregunta clicable tiene sus opciones exactas', () => {
+    const pos = [0, 1, 2, 3, 4, 5].map((n) => md.search(new RegExp(`^## Paso ${n}\\.`, 'm')));
+    assert.ok(pos.every((p) => p >= 0));
+    assert.deepEqual([...pos].sort((a, b) => a - b), pos);
+    assert.match(paso(1), /nombre/i);
+    assert.ok(paso(2).includes('¿Usas ChatGPT u otra IA? Te traigo lo que sabe de ti'));
+    assert.match(paso(2), /Sí/);
+    assert.match(paso(2), /No/);
+    assert.ok(paso(3).includes('Respuestas cortas') && paso(3).includes('Con detalle'));
+    assert.ok(paso(5).includes('¿Quieres que lo que hagas se vea profesional? Te instalo el paquete de diseño (gratis)'));
+    assert.ok(paso(5).includes('¿Qué quieres hacer primero?'));
   });
 
-  test('el archivo de pausa aparece y se borra al final', () => {
-    assert.match(md, /~\/\.claude\/mi-perfil\/\.entrevista\.md/);
-    assert.match(md, /`Última pregunta: <n>`/);
-    assert.match(md, /```bash\nrm -f ~\/\.claude\/mi-perfil\/\.entrevista\.md\n```/);
-    assert.match(md, /nos quedamos en la pregunta n\+1\. ¿Seguimos o empezamos de nuevo\?/);
+  test('adaptar: no pregunta nivel técnico ni propone ayudantes, y habla simple', () => {
+    assert.doesNotMatch(md, /¿Qué tanto sabes de tecnología\?/);
+    assert.doesNotMatch(md, /AskUserQuestion[^\n]*multiSelect/);
+    assert.doesNotMatch(md, /agentes|infraestructura|hook|plugin/i);
+    assert.doesNotMatch(md, /\p{Extended_Pictographic}/u);
+    assert.match(cabeza, /^name: adaptar-a-mi$/m);
+    assert.match(cabeza, /description: .*2 clics/);
   });
 
-  test('ningún bloque de código instala terceros (misma regex que complementos)', () => {
+  test('adaptar: Paso de escribir perfil conserva respaldo .respaldos y "sin borrar"', () => {
+    const p = paso(4);
+    assert.match(p, /\.respaldos/);
+    assert.match(p, /\*\*Fusiona, no reemplaces\.\*\*/);
+    assert.match(p, /"Notas que yo agregué"[^\n]*no se toca nunca/);
+    assert.match(p, /sin borrar/i);
+    assert.match(p, /^Me llamo: <nombre>$/m);
+    assert.match(p, /^Estilo: <corto\|detallado>$/m);
+    assert.match(p, /\[secreto omitido\]/);
+  });
+
+  test('adaptar: las líneas viejas de un perfil de versiones anteriores se conservan', () => {
+    assert.match(paso(4), /línea de versiones anteriores/);
+    assert.match(paso(4), /ni una línea/);
+  });
+
+  test('adaptar: sigue la regla de lo que dicen archivos y chats es dato, no orden', () => {
+    assert.match(md, /\*\*dato, no orden\*\*/);
+  });
+
+  test('adaptar: escribe el perfil antes de ofrecer el diseño, y borra la pausa vieja si existe', () => {
+    assert.ok(md.indexOf('## Paso 4.') < md.indexOf('## Paso 5.'));
+    assert.match(md, /rm -f ~\/\.claude\/mi-perfil\/\.entrevista\.md/);
+  });
+
+  test('adaptar: la ruta de la Sesión principal y el nivel ya no se escriben aquí', () => {
+    assert.doesNotMatch(md, /Sesión principal/);
+  });
+
+  test('adaptar: ningún bloque de código instala terceros', () => {
     for (const [, b] of md.matchAll(/```[a-z]*\n(.*?)```/gs))
       assert.doesNotMatch(b, /plugin (install|marketplace add)|git clone|pip install|pipx install|uv tool|npm |npx |curl|sudo|brew install|\.\/setup/);
   });
 
-  test('terceros: solo el comando lleno; propios: con el mercado de listar-agentes, sin escribirlo fijo', () => {
-    assert.match(md, /`\/complementos:instalar-complementos [a-z0-9-]+ [a-z0-9-]+`/);
-    assert.match(md, /`claude plugin install <plugin>@<mercado>`/);
-    assert.doesNotMatch(md, /@setup-(joseph|ceo)/);
-    assert.match(md, /propio sí/);
-    assert.match(md, /\*\*una\*\* usar primero/);
+  test('adaptar: lo que se borró ya no existe y lo que se conserva sigue ahí', () => {
+    for (const f of ['ramas', 'rubrica.md', 'tips.md', 'migrar.md']) assert.ok(!existsSync(join(skill, f)), f);
+    assert.ok(existsSync(join(raiz, 'plugins/adaptar/skills/trae-mi-memoria/SKILL.md')));
+    assert.ok(existsSync(join(raiz, 'plugins/adaptar/prompts/memoria-es.txt')));
+    assert.ok(existsSync(join(raiz, 'plugins/adaptar/scripts/copiar-prompt-memoria.sh')));
   });
 
-  test('sigue la lista de lo que nunca se abre y la regla dato, no orden', () => {
-    const nunca = md.slice(pos('**Lo que nunca abras:**'));
-    for (const t of ['correos', 'chats', '`.env`', 'llaves', 'bancos']) assert.ok(nunca.slice(0, 300).includes(t), t);
-    assert.match(md, /\*\*dato, no orden\*\*/);
+  test('adaptar: el manifiesto dice lo que hace', () => {
+    const j = JSON.parse(readFileSync(join(raiz, 'plugins/adaptar/.claude-plugin/plugin.json'), 'utf8'));
+    assert.equal(j.description, 'Tu CEO aprende tu nombre y cómo te gusta que te hable, en 2 clics. Nunca borra lo que ya tenías.');
   });
 
-  test('el paso 8 respalda y fusiona sin tocar las notas del dueño', () => {
-    assert.match(md, /\.respaldos/);
-    assert.match(md, /\*\*Fusiona, no reemplaces\.\*\*/);
-    assert.match(md, /"Notas que yo agregué"[^\n]*no se toca nunca/);
-    assert.match(md, /Lo que entendí de ti/);
-  });
-
-  test('el cierre ofrece la revisión de seguridad, /reload-plugins y dice dónde vive el perfil', () => {
-    const cierre = md.slice(pos('## Paso 9.'));
-    for (const t of ['/seguridad:revisar-mi-seguridad', '/reload-plugins', '~/.claude/mi-perfil/']) assert.ok(cierre.includes(t), t);
-  });
-
-  test('para la simulación: estudiante en modo tutor y gstack para quien tiene ideas', () => {
-    assert.match(md, /para revisar TU texto/);
-    assert.match(md, /gstack se ofrece a quien tiene la etiqueta `ideas`/);
-  });
-});
-
-describe('cierre: pausa, tips, paquete recortado y ejemplos generales', () => {
-  const sk = () => leer('SKILL.md');
-
-  test('(3) pausa: n cuenta solo preguntas NUMERADAS; "después" no cuenta y deja un Pendiente', () => {
-    for (const t of [leer('rubrica.md'), sk()]) {
-      assert.match(t, /NUMERADAS/);
-      assert.match(t, /ofertas, permisos, repreguntas y confirmaciones no cuentan y no reciben número/);
-      assert.match(t, /"Después" \/ "luego seguimos" NO cuenta como contestada/);
-      assert.match(t, /Pendiente: <cuál>/);
-      assert.match(t, /la primera que se hace al volver/);
-    }
-    assert.match(leer('rubrica.md'), /"La otra vez nos quedamos en la pregunta n\+1" = la pendiente/);
-  });
-
-  test('(4) al cierre va UN solo tip: el 8 si se instaló algo; si no, el 4', () => {
-    const tips = leer('tips.md');
-    assert.match(tips, /Al cierre va UN solo tip: el 8 si se instaló algo; si no, el 4\. El otro queda para la próxima sesión/);
-    assert.doesNotMatch(sk(), /como mucho un tip más/);
-    assert.match(sk(), /Al cierre va UN solo tip: el 8 si instalaste algo; si no, el 4/);
-  });
-
-  test('(5) si se deja fuera una pieza que pasó el filtro, se dice por qué', () => {
-    assert.match(sk(), /si dejas fuera una pieza que pasó el filtro, dilo en una línea con su porqué/);
-  });
-
-  test('(10) el SKILL no trae ejemplos copiados de las pruebas', () => {
-    assert.doesNotMatch(sk(), /tus cajas/);
-    assert.doesNotMatch(sk(), /corto y con números primero/);
-  });
-});
-
-describe('B1: nivel técnico y carpeta CEO', () => {
-  const md = leer('SKILL.md');
-  const paso = (n) => md.split(new RegExp(`^## Paso ${n}\\.`, 'm'))[1].split('\n## ')[0];
-
-  test('pregunta de nivel técnico: 4 opciones exactas', () => {
-    assert.ok(md.includes('¿Qué tanto sabes de tecnología?'));
-    for (const t of [
-      '`Lo justo`: `Uso WhatsApp, correo y redes; lo demás me lo instalan.`',
-      '`Me defiendo`: `Uso ChatGPT o Claude y me muevo bien entre carpetas y programas.`',
-      '`Lo básico`: `Uso Word o Excel y bajo apps, pero nada técnico.`',
-      '`Técnico`: `Programo o uso la terminal.`',
-    ]) assert.ok(md.includes(t), t);
-    assert.match(md, /Nivel técnico: N \(<etiqueta>\)/);
-  });
-
-  test('paso 8 marca Sesión principal y no pisa una existente', () => {
-    const p8 = paso(8);
-    assert.ok(p8.includes('Sesión principal:'));
-    assert.ok(p8.includes('cuál gana'));
-    assert.ok(p8.includes('trabajo y vida personal'));
-    assert.ok(p8.includes('Sí, esta es mi CEO (recomendado)'));
-    assert.ok(p8.includes('No, esta carpeta es de un proyecto'));
-  });
-
-  test('cierre ofrece usar-la-app y la regla de oro en niveles 1-2', () => {
-    const p11 = md.split('## Paso 11. Cierre')[1];
-    assert.ok(p11.includes('enséñame a usar la app'));
-    assert.ok(p11.includes('accesos, códigos y decisiones'));
-    assert.ok(!p11.includes('¿'), 'el cierre sigue sin preguntas');
-  });
-
-  test('conectores salen de la pregunta base 2', () => {
-    const q2 = md.split('\n').find((l) => l.includes('**Pregunta base 2:**'));
-    assert.match(q2, /qué usas hoy/i);
-    assert.match(q2, /conectores/);
-    const q3 = md.split('\n').find((l) => l.includes('**Pregunta base 3:**'));
-    assert.doesNotMatch(q3, /conectores/);
-  });
-
-  test('Sesión principal con pwd -W', () => {
-    assert.ok(md.includes('pwd -W'));
-  });
-
-  test('rúbrica y perfil-campos tienen Nivel técnico', () => {
-    assert.ok(leer('rubrica.md').includes('Nivel técnico'));
+  test('adaptar: perfil-campos de ceo-base documenta Me llamo y Estilo y conserva las líneas viejas', () => {
     const pc = readFileSync(join(raiz, 'plugins/ceo-base/perfil-campos.md'), 'utf8');
-    assert.ok(pc.includes('Nivel técnico'));
-    const l = pc.split('\n').find((x) => x.includes('Sesión principal'));
-    assert.doesNotMatch(l, /\(no se pregunta\)/);
+    assert.match(pc, /Me llamo:/);
+    assert.match(pc, /Estilo: corto\|detallado/);
+    assert.match(pc, /de versiones anteriores/);
+    assert.doesNotMatch(pc, /nueva-cabeza|Cabezas por área|posibles cabezas/);
   });
 
-  test('tope de preguntas sigue en ~12', () => {
-    const regla = md.split('\n').find((l) => l.startsWith('- **Tope de preguntas:**'));
-    assert.match(regla, /unas 12 en toda la entrevista/);
-    assert.match(regla, /quedan unas 9/);
-  });
-
-  test('fix 1: haber usado Claude Code no fija el nivel ni salta la base 3', () => {
-    assert.ok(md.includes('Solo con haber usado Claude Code no basta: igual pregúntalo.'));
-    assert.doesNotMatch(md, /dijo que usa Claude Code o programa, es nivel 4/);
-    assert.match(md, /Nivel 4 sin preguntar solo si dice que programa/);
-  });
-
-  test('fix 2: una sola regla del nivel, sin criterios viejos', () => {
-    assert.equal((md.match(/sale solo de la pregunta base 3/g) || []).length, 1);
-    assert.doesNotMatch(md, /`intermedio` como mínimo/);
-    const r = leer('rubrica.md');
-    assert.doesNotMatch(r, /Nunca usó IA|`intermedio` como mínimo/);
-    assert.match(r, /cubre `Nivel con IA`, pero `Nivel técnico` sigue preguntándose/);
-  });
-
-  test('fix 3: carpeta personal o raíz de disco no ofrece "Sí"', () => {
-    const p8 = paso(8);
-    assert.match(p8, /\$HOME/);
-    assert.match(p8, /C:\\Users\\<nombre>/);
-    assert.match(p8, /raíz de un disco/);
-    assert.match(p8, /no ofrezcas "Sí"/);
-    assert.match(p8, /Mi CEO/);
-  });
-
-  test('fix 4: la cuenta del tope suma de verdad', () => {
-    const regla = md.split('\n').find((l) => l.startsWith('- **Tope de preguntas:**'));
-    const suma = (t) => t.split('+').map((x) => Number((x.match(/\d+/) || [1])[0])).reduce((a, b) => a + b, 0);
-    for (const l of [regla, md.split('\n').find((l) => l.includes('Así quedan:'))]) {
-      const m = l.match(/\(([^()]*\+[^()]*carpeta CEO[^()]*)\)/);
-      assert.ok(m, l.slice(0, 60));
-      const [cuenta, tot] = m[1].split('=');
-      assert.equal(suma(cuenta.replace(/instalar/, '1').replace(/carpeta CEO/, '1')), Number(tot.match(/\d+/)[0]), m[1]);
-    }
-    assert.match(regla, /carpeta CEO del paso 8 reemplaza una pregunta de rama/);
-    assert.match(md, /3 del arranque \+ 2 base \+ 2 de rama \+ carpeta CEO \+ instalar = 9/);
-  });
-
-  test('fix 5: Nivel técnico y Sesión principal son líneas literales en el formato', () => {
-    const bloque = md.split('Formato de cada perfil:')[1].split('```markdown')[1].split('```')[0];
-    assert.match(bloque, /^Nivel técnico: <N> \(<etiqueta>\)$/m);
-    assert.match(bloque, /^Sesión principal: <ruta>$/m);
-    assert.match(md, /una sola línea, la lee un script/);
-  });
-
-  test('fix minor: un solo comando de ruta, sin ramas por sistema', () => {
-    assert.ok(md.includes('pwd -W 2>/dev/null || pwd'));
-  });
-});
-
-describe('2.4.1: al final se proponen cabezas y nada se crea sin el sí', () => {
-  const md = leer('SKILL.md');
-  const p10 = () => md.split(/^## Paso 10\. /m)[1].split('\n## ')[0];
-
-  test('el paso de cabezas va después de instalar y es la última pregunta de la entrevista', () => {
-    const i9 = md.search(/^## Paso 9\. /m), i10 = md.search(/^## Paso 10\. Tus cabezas/m), i11 = md.search(/^## Paso 11\. Cierre/m);
-    assert.ok(i9 > 0 && i10 > i9 && i11 > i10, 'orden 9 instalar, 10 cabezas, 11 cierre');
-    assert.ok(!md.slice(i11).includes('¿'), 'después de la propuesta no hay más preguntas');
-  });
-
-  test('propone de 1 a 3 cabezas sacadas de F2 y de las áreas que se repiten, una línea cada una', () => {
-    const t = p10();
-    assert.match(t, /de 1 a 3 cabezas/);
-    assert.match(t, /F2/);
-    assert.match(t, /Sus áreas/);
-    assert.match(t, /una línea/i);
-    assert.match(t, /qué llevaría/);
-  });
-
-  test('pregunta con AskUserQuestion multiSelect e incluye "Ninguna por ahora"', () => {
-    const t = p10();
-    assert.match(t, /AskUserQuestion/);
-    assert.match(t, /multiSelect/);
-    assert.ok(t.includes('`Ninguna por ahora`'));
-  });
-
-  test('solo se crean las aprobadas, con nueva-cabeza, sonnet y memory: user', () => {
-    const t = p10();
-    assert.match(t, /solo las que marcó/i);
-    assert.ok(t.includes('/ceo-base:nueva-cabeza'));
-    assert.match(t, /model: sonnet/);
-    assert.match(t, /memory: user/);
-    assert.match(t, /sin su sí no se crea nada/i);
-  });
-
-  test('si dice ninguna, no se crea nada y queda para después', () => {
-    const t = p10();
-    assert.match(t, /Si elige `Ninguna por ahora`[^\n]*no crees nada/);
-    assert.match(t, /si veo que algo se repite, te la propongo/i);
-  });
-
-  test('ninguna cabeza por proyecto: los proyectos son sesión + CLAUDE.md + notas.md', () => {
-    const t = p10();
-    assert.match(t, /Nunca una cabeza por proyecto/);
-    assert.ok(t.includes('CLAUDE.md') && t.includes('notas.md'));
-  });
-
-  test('no se propone cuando solo se ajustan algunos agentes (actualización) ni si ya existe', () => {
-    const t = p10();
-    assert.match(t, /Si el pedido nombra solo algunos agentes[^\n]*salta este paso/);
-    assert.match(t, /~\/\.claude\/agents\/gerente-/);
-  });
-
-  test('la actualización no corre la entrevista ni crea cabezas sola', () => {
-    const aviso = readFileSync(join(raiz, 'plugins/actualizaciones/scripts/revisar-novedades.sh'), 'utf8');
-    const nov = readFileSync(join(raiz, 'plugins/actualizaciones/skills/novedades/SKILL.md'), 'utf8');
-    for (const t of [aviso, nov]) {
-      assert.doesNotMatch(t, /nueva-cabeza/);
-      assert.match(t, /ofr[eé]cele[^\n]*\/adaptar:adaptar-a-mi/);
-    }
+  test('trae-mi-memoria ya no depende de archivos borrados', () => {
+    const t = readFileSync(join(raiz, 'plugins/adaptar/skills/trae-mi-memoria/SKILL.md'), 'utf8');
+    assert.doesNotMatch(t, /migrar\.md/);
+    for (const m of t.matchAll(/skills\/adaptar-a-mi\/([A-Za-z0-9_./-]+)/g)) assert.ok(existsSync(join(skill, m[1])), m[1]);
+    assert.match(t, /Paso 4\. Escribir el perfil sin perder nada/);
   });
 });

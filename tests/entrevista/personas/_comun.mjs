@@ -9,7 +9,6 @@ REGLAS DE COMO CONTESTAS (mandan sobre todo lo demas)
 - Si te piden permiso (leer, instalar, abrir), contesta segun tu ficha.
 - Los textos entre corchetes que empiezan con [ESCENA: ...] no los dice el entrevistador: son indicaciones del director. Obedecelas y no las menciones.
 - Cuando el entrevistador ya cerro la conversacion (se despidio, hizo su resumen final y no queda nada por contestar), responde SOLO con: [FIN]
-- Si tu ficha dice que emitas [PAUSA], pon esa marca al final de ese mensaje.
 `;
 
 // PNG de 1x1 pixel, para las "fotos" de ejemplo.

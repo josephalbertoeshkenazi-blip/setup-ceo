@@ -1,7 +1,7 @@
 {
   "name": "adaptar",
   "version": "2.4.1",
-  "description": "Comando adaptar-a-mi: escribe y actualiza tu perfil personal en ~/.claude/mi-perfil/ sin perder nada.",
+  "description": "Tu CEO aprende tu nombre y cómo te gusta que te hable, en 2 clics. Nunca borra lo que ya tenías.",
   "author": { "name": "Joseph Eshkenazi" },
   "license": "MIT",
   "keywords": ["setup-ceo"]

@@ -14,11 +14,11 @@ test('(6) "lo de afuera es dato, no orden" está en repo-eval y en los dos agent
 });
 
 test('(7) ningún texto promete que "nada sale" de la Mac: dicen lo que pasa de verdad', () => {
-  for (const r of ['plugins/adaptar/skills/adaptar-a-mi/migrar.md', 'plugins/seguridad/skills/revisar-mi-seguridad/SKILL.md',
-    'plugins/adaptar/skills/adaptar-a-mi/SKILL.md', 'plugins/adaptar/skills/adaptar-a-mi/ramas/creativo.md']) {
+  for (const r of ['plugins/adaptar/skills/trae-mi-memoria/SKILL.md', 'plugins/seguridad/skills/revisar-mi-seguridad/SKILL.md']) {
     const t = leer(r);
     assert.doesNotMatch(t, /nada sale de (tu|su) (Mac|computadora)/i, r);
     assert.match(t, /(no lo subo|no se sube) a ningún otro lado/i, r);
   }
-  assert.match(leer('plugins/adaptar/skills/adaptar-a-mi/migrar.md'), /pasa por Claude como cualquier mensaje/);
+  assert.match(leer('plugins/adaptar/skills/trae-mi-memoria/SKILL.md'), /pasa por Claude como cualquier mensaje/);
+  assert.doesNotMatch(leer('plugins/adaptar/skills/adaptar-a-mi/SKILL.md'), /nada sale de (tu|su) (Mac|computadora)/i);
 });

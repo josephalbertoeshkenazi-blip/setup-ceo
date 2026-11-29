@@ -103,9 +103,9 @@ test('regla 7 de reglas-ceo: los proyectos los lleva el CEO', () => {
   assert.match(r, /solo decide/);
 });
 
-test('adaptar: el saludo del arranque no dice "esta Mac"', () => {
+test('adaptar: el saludo no dice "esta Mac"', () => {
   const md = leer('plugins/adaptar/skills/adaptar-a-mi/SKILL.md');
-  assert.match(md, /Veo que ya hay cosas de Claude en esta computadora/);
+  assert.match(md, /todo queda en tu computadora/);
   assert.doesNotMatch(md, /esta Mac/);
 });
 

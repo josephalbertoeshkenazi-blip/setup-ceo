@@ -128,7 +128,7 @@ function escribirAjustes() {
 
 async function instalarSetup() {
   const raizRepo = repoCopia; // (sombra a propósito) todo el instalador usa la copia
-  const plugins = ['ceo-base', 'adaptar', 'actualizaciones', 'sugerencias'];
+  const plugins = ['ceo-base', 'adaptar', 'complementos', 'actualizaciones'];
   for (const extra of ['complementos', 'seguridad']) {
     if (existsSync(join(raizRepo, 'plugins', extra))) plugins.push(extra);
   }

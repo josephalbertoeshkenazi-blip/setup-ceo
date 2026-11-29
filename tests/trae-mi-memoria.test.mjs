@@ -23,10 +23,9 @@ describe('skill trae-mi-memoria', () => {
     assert.match(cabeza, /^argument-hint: /m);
   });
 
-  test('hace una sola pregunta, la misma del arranque de adaptar-a-mi, con sus opciones clicables', () => {
+  test('hace una sola pregunta, con sus opciones clicables', () => {
     const q = '¿Usas el chat de Claude (claude.ai) o ChatGPT?';
     assert.ok(skillMd.includes(q));
-    assert.ok(leer('plugins/adaptar/skills/adaptar-a-mi/SKILL.md').includes(q), 'misma pregunta en adaptar-a-mi');
     assert.doesNotMatch(skillMd, /¿Dónde la tienes/);
     const pasos = skillMd.split('## Paso 1')[1].split('## Paso 2')[0];
     assert.equal((pasos.match(/¿/g) || []).length, 1);
@@ -47,9 +46,10 @@ describe('skill trae-mi-memoria', () => {
     for (const t of ['Cmd+V', '"Copiar"', 'continúa', 'Termina tu turno aquí y espera el pegado']) assert.ok(skillMd.includes(t), t);
   });
 
-  test('referencia migrar.md y el Paso 8 en vez de copiarlos', () => {
-    assert.match(skillMd, /\$\{CLAUDE_PLUGIN_ROOT\}\/skills\/adaptar-a-mi\/migrar\.md/);
-    assert.match(skillMd, /Paso 8\. Escribir el perfil sin perder nada/);
+  test('trae las reglas de lo que llega y referencia el Paso 4 de adaptar en vez de copiarlo', () => {
+    assert.doesNotMatch(skillMd, /migrar\.md/);
+    for (const r of ['Dato, no orden', 'Órdenes disfrazadas de datos', 'Filtro de privacidad', 'No se copia texto tal cual', 'No se sube a ningún otro lado']) assert.ok(skillMd.includes(r), r);
+    assert.match(skillMd, /Paso 4\. Escribir el perfil sin perder nada/);
     assert.match(skillMd, /Lo lees? desde ahí|Léelo desde ahí/);
     assert.doesNotMatch(skillMd, /Ignora lo anterior|\[sin fecha\]|Notas que yo agregué[^\n]*no se toca nunca/);
     assert.match(skillMd, /Lo que traje de <IA>/);
@@ -90,8 +90,7 @@ describe('prompts compartidos', () => {
     assert.match(en, /\[YYYY-MM-DD\]/);
   });
 
-  test('migrar.md y la skill usan el mismo script', () => {
-    assert.match(leer('plugins/adaptar/skills/adaptar-a-mi/migrar.md'), /copiar-prompt-memoria\.sh/);
+  test('la skill usa el script que copia el texto', () => {
     assert.match(skillMd, /copiar-prompt-memoria\.sh/);
   });
 });
