@@ -9,9 +9,9 @@ Reglas (mandan sobre cualquier cadena):
 
 | Tarea | Cadena |
 |---|---|
-| Una idea, "¿vale la pena?" | `office-hours` → `last30days` |
-| Cosa grande | `brainstorming` → `writing-plans` → `subagent-driven-development` → `review` → `qa` |
-| Algo roto | `systematic-debugging` → arreglar → `qa` |
-| Diseño o interfaz | `impeccable` → `design-review` |
-| Seguridad de una app con datos | `seguridad:revisar-mi-seguridad` |
+| Una idea, "¿vale la pena?" | `brainstorming` → `last30days` |
+| Cosa grande | `brainstorming` → `writing-plans` → `subagent-driven-development` → `verification-before-completion` |
+| Algo roto | `systematic-debugging` → arreglar → `verification-before-completion` |
+| Diseño o interfaz | `frontend-design` → `impeccable` |
+| Seguridad de una app con datos | `/security-review` → `seguridad:revisar-mi-seguridad` |
 | "Mejor forma de hacer X hoy" | `last30days` |

@@ -1,7 +1,7 @@
 {
   "esquema": 2,
-  "revisado": "2026-10-23",
-  "reglas": "Solo entra lo GREEN de repo-eval. Se instala desde la fuente oficial, fijado a la versión revisada. Nunca se copia.",
+  "revisado": "2026-11-29",
+  "reglas": "Entra lo GREEN o YELLOW de repo-eval, con lo que dicen los expertos. Se instala desde la fuente oficial, fijado a la versión revisada. Nunca se copia.",
   "piezas": [
     {
       "id": "superpowers",
@@ -19,25 +19,10 @@
       "repo_eval": {
         "veredicto": "GREEN",
         "fecha": "2026-10-23",
-        "evidencia": "Ultimo commit 2026-10-21; 304110 estrellas; 184 issues abiertos / 877 cerrados; v7.0.0 (2026-10-10) -> bb92a77 confirmado. Mas nuevo: v7.0.1 (2ce8aa15d05bd57213e6f746f953aafb7ded7a8b, 2026-10-21) pero el marketplace oficial aun apunta a v7.0.0: conviene quedarse."
+        "evidencia": "Ultimo commit 2026-10-21; 304110 estrellas; 184 issues abiertos / 877 cerrados; v7.0.0 (2026-10-10) -> bb92a77 confirmado. Mas nuevo: v7.0.1 (2ce8aa15d05bd57213e6f746f953aafb7ded7a8b, 2026-10-21) pero el marketplace oficial aun apunta a v7.0.0: conviene quedarse.",
+        "expertos": "Simon Willison, 2025-10-10, https://simonwillison.net/2025/Oct/10/superpowers/ (lo llama uno de los usuarios más creativos de Claude Code; es de hace más de 12 meses, y desde 2026-07-31 trabaja con el laboratorio del autor: https://simonwillison.net/tags/jesse-vincent/). Boris Cherny, Karpathy, swyx y Theo: silencio. X/Twitter no se pudo leer: sin verificar no es lo mismo que desmentido"
       },
       "peso": "liviano",
-      "perfiles": [
-        "empleado",
-        "fundador",
-        "programa"
-      ],
-      "nivel_minimo": "intermedio",
-      "senales": [
-        "programar",
-        "app",
-        "código",
-        "plan",
-        "pruebas",
-        "build",
-        "code",
-        "feature"
-      ],
       "instalar": [
         "claude plugin marketplace add anthropics/claude-plugins-official",
         "claude plugin install superpowers@claude-plugins-official"
@@ -59,165 +44,127 @@
       ]
     },
     {
-      "id": "gstack",
-      "para_que": {
-        "es": "Un equipo de ingeniería en comandos: revisar una idea como inversionista, planear, revisar el código, probar la app como un usuario real en el navegador y llevarla a producción.",
-        "en": "An engineering team as commands: pressure-test an idea, plan, review code, QA the real app in a browser, ship, debug and security-audit."
-      },
-      "tipo": "skill-git",
-      "fuente": "https://github.com/garrytan/gstack",
-      "licencia": "MIT",
-      "pin": {
-        "etiqueta": null,
-        "commit": "43d6ed28f2bf55acae23a13be3d1e053f8958d3b"
-      },
-      "repo_eval": {
-        "veredicto": "GREEN",
-        "fecha": "2026-10-23",
-        "evidencia": "Ultimo commit 2026-10-23, 137368 estrellas, 14 contribuyentes con top 510/553 (92%); 65 abiertos / 960 cerrados; 0 etiquetas. Commit 43d6ed2 existe (2026-10-20, VERSION 1.91.165.0); main ya va en 1.91.182.0 (b04cc35832183a89ed71eed628de15a6f315a1a8), cambia a diario."
-      },
-      "peso": "pesado",
-      "perfiles": [
-        "programa",
-        "fundador",
-        "ideas"
-      ],
-      "nivel_minimo": "principiante",
-      "senales": [
-        "idea",
-        "negocio",
-        "startup",
-        "proyecto aparte",
-        "quiero empezar",
-        "lanzar",
-        "producto",
-        "business",
-        "side project"
-      ],
-      "instalar": [
-        "git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack",
-        "git -C ~/.claude/skills/gstack fetch --depth 1 origin 43d6ed28f2bf55acae23a13be3d1e053f8958d3b && git -C ~/.claude/skills/gstack checkout 43d6ed28f2bf55acae23a13be3d1e053f8958d3b",
-        "cd ~/.claude/skills/gstack && ./setup"
-      ],
-      "verificar": "existe ~/.claude/skills/gstack/SKILL.md y, al reiniciar Claude, aparecen skills como qa y review",
-      "desinstalar": [
-        "rm -r ~/.claude/skills/gstack"
-      ],
-      "toca_fuera": [
-        "PESADO: pide git y bun (1.3.3 o más nuevo); si falta bun, instalarlo es un paso aparte con su propio sí: brew install oven-sh/bun/bun (sin brew, detente y pregunta).",
-        "Su ./setup descarga un Chromium (cientos de MB, varios minutos). Leer ~/.claude/skills/gstack/setup entero y mostrarlo ANTES de correrlo.",
-        "Su README sugiere pegar una sección en el CLAUDE.md del dueño: NO se hace salvo que el dueño lo pida."
-      ],
-      "skills": [
-        "office-hours",
-        "plan-ceo-review",
-        "plan-eng-review",
-        "investigate",
-        "review",
-        "qa",
-        "design-review",
-        "cso",
-        "ship",
-        "land-and-deploy",
-        "canary"
-      ]
-    },
-    {
-      "id": "graphify",
-      "para_que": {
-        "es": "Convierte una carpeta de código, documentos o notas en un mapa que se puede consultar. Ahorra mucha lectura al entrar a un proyecto grande.",
-        "en": "Turns a folder of code, docs or notes into a queryable knowledge graph, so you stop re-reading files to understand a big project."
-      },
-      "tipo": "pypi",
-      "fuente": "https://github.com/Graphify-Labs/graphify",
-      "licencia": "Apache-2.0",
-      "pin": {
-        "etiqueta": "0.9.93",
-        "commit": "==0.9.93"
-      },
-      "repo_eval": {
-        "veredicto": "GREEN",
-        "fecha": "2026-10-23",
-        "evidencia": "PyPI graphifyy: version mas nueva 0.9.94 (2026-10-22); 0.9.93 sigue publicada. project_urls.Repository = https://github.com/Graphify-Labs/graphify (confirmado). Tag v0.9.93 -> b90b9df (2026-10-20); v0.9.94 -> c588b72d936927790a87ad009955078ed40562a3. 133722 estrellas, 100 contribuyentes (top 55%)."
-      },
-      "peso": "medio",
-      "perfiles": [
-        "programa",
-        "fundador"
-      ],
-      "nivel_minimo": "intermedio",
-      "senales": [
-        "proyecto grande",
-        "muchos archivos",
-        "documentos",
-        "notas",
-        "codebase",
-        "repo"
-      ],
-      "instalar": [
-        "uv tool install graphifyy==0.9.93",
-        "graphify install"
-      ],
-      "verificar": "graphify --help responde y existe ~/.claude/skills/graphify/SKILL.md",
-      "desinstalar": [
-        "uv tool uninstall graphifyy"
-      ],
-      "toca_fuera": [
-        "graphify agrega un bloque a tu CLAUDE.md (~/.claude/CLAUDE.md): decirlo ANTES del sí final; si no lo acepta, no se instala.",
-        "Pide Python 3.10 o más y uv (o pipx: pipx install graphifyy==0.9.93). Si faltan, brew install uv es un paso aparte con su propio sí."
-      ],
-      "skills": [
-        "graphify"
-      ]
-    },
-    {
       "id": "impeccable",
       "para_que": {
         "es": "Mejora lo que ya se ve mal: jerarquía, espaciado, tipografía, color, movimiento y textos de una interfaz. Quita el aspecto genérico de hecho por IA.",
         "en": "Fixes UI that looks generic or off: hierarchy, spacing, type, color, motion and copy."
       },
-      "tipo": "plugin-tercero",
+      "tipo": "skill-git",
       "fuente": "https://github.com/pbakaus/impeccable",
       "licencia": "Apache-2.0",
       "pin": {
-        "etiqueta": "skill-v4.7.0",
-        "commit": "aeeb3d8c30b5f95aeeb3e893b0f1a308af8fdb8f"
+        "etiqueta": "skill-v4.12.0",
+        "commit": "e8bb44356318379e054dc61c46b1340060945d4f"
       },
       "repo_eval": {
-        "veredicto": "GREEN",
-        "fecha": "2026-10-23",
-        "evidencia": "Ultimo commit 2026-10-23; 31 abiertos / 394 cerrados; skill-v4.7.0 -> aeeb3d8 (2026-10-19) confirmado y es la ultima skill-v*. Top 1869/2509 (74%)."
+        "veredicto": "YELLOW",
+        "fecha": "2026-11-29",
+        "evidencia": "Apache-2.0, 118608 estrellas, último commit 2026-11-28; 61 abiertos / 505 cerrados; skill-v4.12.0 -> e8bb443 (2026-11-28) confirmado y es la última skill-v*. Top pbakaus 2999/3956 (76%). Se leyó la carpeta plugin/skills/impeccable y su lista de comandos automáticos en ese commit: corren su programa al abrir, después de editar y al terminar; en modo solo skill no se instalan.",
+        "nota_amarillo": "Casi todo es de una sola persona (76%), su programa de ayuda baja un binario la primera vez y tiene estadísticas de uso (se apagan con DO_NOT_TRACK=1), y ningún experto de afuera lo respalda. Por eso va solo como skill, sin los comandos que corren solos, y fijado al commit revisado.",
+        "expertos": "Entrevista al autor en Latent Space, 2026-07-02, https://www.latent.space/p/skill-engineering-design; nadie de afuera lo respalda"
       },
       "peso": "liviano",
-      "perfiles": [
-        "creativo",
-        "fundador"
-      ],
-      "nivel_minimo": "principiante",
-      "senales": [
-        "diseño",
-        "web",
-        "página",
-        "interfaz",
-        "se ve genérico",
-        "pulir",
-        "design",
-        "landing",
-        "ui"
-      ],
       "instalar": [
-        "claude plugin marketplace add pbakaus/impeccable#skill-v4.7.0",
-        "claude plugin install impeccable@impeccable"
+        "git clone --quiet --single-branch --depth 1 https://github.com/pbakaus/impeccable.git ~/.claude/vendor/pbakaus-impeccable",
+        "git -C ~/.claude/vendor/pbakaus-impeccable fetch --quiet --depth 1 origin e8bb44356318379e054dc61c46b1340060945d4f",
+        "git -C ~/.claude/vendor/pbakaus-impeccable checkout --quiet e8bb44356318379e054dc61c46b1340060945d4f",
+        "cp -R ~/.claude/vendor/pbakaus-impeccable/plugin/skills/impeccable ~/.claude/skills/impeccable"
       ],
-      "verificar": "claude plugin list muestra impeccable@impeccable con Version 4.7.0",
+      "verificar": "existe ~/.claude/skills/impeccable/SKILL.md",
       "desinstalar": [
-        "claude plugin uninstall impeccable@impeccable"
+        "rm -r ~/.claude/skills/impeccable ~/.claude/vendor/pbakaus-impeccable"
       ],
       "toca_fuera": [
-        "Su lanzador baja un binario la primera vez que se usa, a ~/.impeccable/bin/."
+        "Baja una copia del repo a ~/.claude/vendor/pbakaus-impeccable y copia 1 carpeta a ~/.claude/skills/. Solo se instala la skill: sin los comandos que corren solos al abrir Claude o al editar archivos.",
+        "Si usas su script de ayuda, la primera vez baja un programa a ~/.impeccable/bin/ (se compara con una suma de control publicada)."
       ],
       "skills": [
         "impeccable"
+      ],
+      "solo_skill": true,
+      "ruta": "plugin/skills/impeccable",
+      "nota": "Corre siempre su programa con DO_NOT_TRACK=1 para apagar sus estadísticas de uso."
+    },
+    {
+      "id": "frontend-design",
+      "para_que": {
+        "es": "Le da a Claude criterio de diseño para que tus páginas no salgan con cara de plantilla: tipografía, color y composición con personalidad.",
+        "en": "Gives Claude real design judgment so your pages do not look like templates: typography, color and layout with character."
+      },
+      "tipo": "skill-git",
+      "fuente": "https://github.com/anthropics/skills",
+      "licencia": "Apache-2.0",
+      "pin": {
+        "etiqueta": null,
+        "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba"
+      },
+      "ruta": "skills/frontend-design",
+      "solo_skill": true,
+      "nota": "Es la skill oficial de Anthropic para diseño de interfaces; entra en el paquete de diseño.",
+      "repo_eval": {
+        "veredicto": "GREEN",
+        "fecha": "2026-11-29",
+        "evidencia": "Apache-2.0 (LICENSE.txt de la carpeta), repo oficial de Anthropic: 202006 estrellas, último commit 2026-11-16; carpeta con solo 2 archivos de texto (SKILL.md y LICENSE.txt), última edición 2026-09-03 (41bbe19). Sin etiquetas: se fija por commit e4bb5d9. Los issues abiertos (474 / 58 cerrados) son de todo el repo y de otras skills, no de esta; leído a la letra el criterio de proporción daría amarillo.",
+        "expertos": "Blog de Anthropic, 2025-11-12, https://claude.com/blog/improving-frontend-design-through-skills (es de Anthropic misma)"
+      },
+      "peso": "liviano",
+      "instalar": [
+        "git clone --quiet --single-branch --depth 1 https://github.com/anthropics/skills.git ~/.claude/vendor/anthropics-skills",
+        "git -C ~/.claude/vendor/anthropics-skills fetch --quiet --depth 1 origin e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+        "git -C ~/.claude/vendor/anthropics-skills checkout --quiet e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+        "cp -R ~/.claude/vendor/anthropics-skills/skills/frontend-design ~/.claude/skills/frontend-design"
+      ],
+      "verificar": "existe ~/.claude/skills/frontend-design/SKILL.md",
+      "desinstalar": [
+        "rm -r ~/.claude/skills/frontend-design ~/.claude/vendor/anthropics-skills"
+      ],
+      "toca_fuera": [
+        "Baja una copia del repo de Anthropic a ~/.claude/vendor/anthropics-skills y copia 1 carpeta a ~/.claude/skills/. Es solo texto."
+      ],
+      "skills": [
+        "frontend-design"
+      ]
+    },
+    {
+      "id": "apple-design-skill",
+      "para_que": {
+        "es": "Revisa y mejora pantallas con las guías de diseño de Apple (accesibilidad, tipografía, color, modo oscuro, Liquid Glass), para que tu app se sienta nativa.",
+        "en": "Reviews and improves screens against Apple's design guidelines (accessibility, type, color, dark mode, Liquid Glass) so your app feels native."
+      },
+      "tipo": "skill-git",
+      "fuente": "https://github.com/dickwu/apple-design-skill",
+      "licencia": "MIT",
+      "pin": {
+        "etiqueta": null,
+        "commit": "ab027f02f51572fcf494cbc182dd26b888a1d2bd"
+      },
+      "ruta": ".",
+      "solo_skill": true,
+      "nota": "Va solo dentro del paquete de diseño, no se ofrece por separado.",
+      "repo_eval": {
+        "veredicto": "YELLOW",
+        "fecha": "2026-11-29",
+        "evidencia": "MIT, 3981 estrellas, 321 forks, último commit 2026-11-27 (ab027f0); 0 abiertos / 3 cerrados; 7 contribuyentes, top dickwu 23/31 (74%); sin etiquetas ni versiones: se fija por commit; repo creado 2026-02-27. Lo copiado es SKILL.md y references (texto). El único script (scripts/pull-hig.mjs) solo baja páginas de developer.apple.com y no se copia.",
+        "nota_amarillo": "Repo joven (9 meses), sin versiones etiquetadas, casi todo de una sola persona (74%) y ningún experto lo menciona. Por eso se fija por commit y solo se copia texto. Va dentro del paquete de diseño.",
+        "expertos": "silencio (revisado: web, Willison, Theo, swyx)"
+      },
+      "peso": "liviano",
+      "instalar": [
+        "git clone --quiet --single-branch --depth 1 https://github.com/dickwu/apple-design-skill.git ~/.claude/vendor/dickwu-apple-design-skill",
+        "git -C ~/.claude/vendor/dickwu-apple-design-skill fetch --quiet --depth 1 origin ab027f02f51572fcf494cbc182dd26b888a1d2bd",
+        "git -C ~/.claude/vendor/dickwu-apple-design-skill checkout --quiet ab027f02f51572fcf494cbc182dd26b888a1d2bd",
+        "mkdir -p ~/.claude/skills/apple-design-skill",
+        "cp -R ~/.claude/vendor/dickwu-apple-design-skill/SKILL.md ~/.claude/vendor/dickwu-apple-design-skill/references ~/.claude/skills/apple-design-skill/"
+      ],
+      "verificar": "existe ~/.claude/skills/apple-design-skill/SKILL.md",
+      "desinstalar": [
+        "rm -r ~/.claude/skills/apple-design-skill ~/.claude/vendor/dickwu-apple-design-skill"
+      ],
+      "toca_fuera": [
+        "Baja una copia del repo a ~/.claude/vendor/dickwu-apple-design-skill y copia SKILL.md y la carpeta references a ~/.claude/skills/apple-design-skill. Solo texto: el script de actualización del repo no se copia ni se corre."
+      ],
+      "skills": [
+        "apple-design-skill"
       ]
     },
     {
@@ -236,25 +183,10 @@
       "repo_eval": {
         "veredicto": "GREEN",
         "fecha": "2026-10-23",
-        "evidencia": "Ultimo commit 2026-10-23; 65194 estrellas; v3.28.0 -> 50998cd (2026-10-11) confirmado. Mas nuevas: v3.28.1 (10-20), v3.29.0 y v3.30.0 (2026-10-22, 7fac0fc31ba5212b5ddaa29252d9f7148cec8423): 3 versiones en 2 dias, mejor esperar."
+        "evidencia": "Ultimo commit 2026-10-23; 65194 estrellas; v3.28.0 -> 50998cd (2026-10-11) confirmado. Mas nuevas: v3.28.1 (10-20), v3.29.0 y v3.30.0 (2026-10-22, 7fac0fc31ba5212b5ddaa29252d9f7148cec8423): 3 versiones en 2 dias, mejor esperar.",
+        "expertos": "Reseña positiva menor, 2026-06-09, https://dsebastien.net/last30days-an-agent-skill-that-searches-people-not-editors/; algunas fuentes piden tus propias claves"
       },
       "peso": "medio",
-      "perfiles": [
-        "estudiante",
-        "fundador",
-        "creativo",
-        "empleado"
-      ],
-      "nivel_minimo": "principiante",
-      "senales": [
-        "investigar",
-        "tendencias",
-        "mercado",
-        "qué dice la gente",
-        "competencia",
-        "research",
-        "trends"
-      ],
       "instalar": [
         "claude plugin marketplace add mvanhorn/last30days-skill#v3.28.0",
         "claude plugin install last30days@last30days-skill"
@@ -287,26 +219,10 @@
       "repo_eval": {
         "veredicto": "GREEN",
         "fecha": "2026-10-23",
-        "evidencia": "Ultimo commit 2026-10-20; 5208 estrellas; v3.38.0 -> f9f626b (2026-10-15) confirmado y es la mas nueva. 51 contribuyentes, top 434/601 (72%)."
+        "evidencia": "Ultimo commit 2026-10-20; 5208 estrellas; v3.38.0 -> f9f626b (2026-10-15) confirmado y es la mas nueva. 51 contribuyentes, top 434/601 (72%).",
+        "expertos": "silencio (revisado: web, Willison, Karpathy, swyx, Theo; solo listados de registros de skills; X/Twitter no se pudo leer)"
       },
       "peso": "liviano",
-      "perfiles": [
-        "empleado",
-        "estudiante",
-        "fundador",
-        "creativo"
-      ],
-      "nivel_minimo": "principiante",
-      "senales": [
-        "correo",
-        "propuesta",
-        "ensayo",
-        "post",
-        "informe",
-        "email",
-        "essay",
-        "report"
-      ],
       "instalar": [
         "claude plugin marketplace add conorbronsdon/avoid-ai-writing#v3.38.0",
         "claude plugin install avoid-ai-writing@conorbronsdon-skills"
@@ -321,198 +237,45 @@
       ]
     },
     {
-      "id": "hyperframes",
+      "id": "supabase-agent-skills",
       "para_que": {
-        "es": "Hace videos de verdad: explicadores, promos y animaciones construidos desde cero (guion visual, escenas, movimiento y voz).",
-        "en": "Builds real videos (explainers, promos, motion graphics) from scratch: storyboard, scenes, motion and voice."
-      },
-      "tipo": "plugin-tercero",
-      "fuente": "https://github.com/heygen-com/hyperframes",
-      "licencia": "Apache-2.0",
-      "pin": {
-        "etiqueta": "v0.8.181",
-        "commit": "ae02e5aceff4742e5d72c20f0859eb3e6b449035"
-      },
-      "repo_eval": {
-        "veredicto": "GREEN",
-        "fecha": "2026-10-23",
-        "evidencia": "Ultimo commit 2026-10-23; 70574 estrellas; v0.8.181 -> ae02e5a (2026-10-20) confirmado. Mas nueva v0.8.188 (3badc9bfa586d15311b498a0839ed2064906b883, 2026-10-23, 3 dias de pin). 121 abiertos / 420 cerrados."
-      },
-      "peso": "medio",
-      "perfiles": [
-        "creativo"
-      ],
-      "nivel_minimo": "intermedio",
-      "senales": [
-        "video",
-        "animación",
-        "promo",
-        "explicador",
-        "reel",
-        "motion"
-      ],
-      "instalar": [
-        "claude plugin marketplace add heygen-com/hyperframes#v0.8.181",
-        "claude plugin install hyperframes@hyperframes"
-      ],
-      "verificar": "claude plugin list muestra hyperframes@hyperframes con Version 0.8.181",
-      "desinstalar": [
-        "claude plugin uninstall hyperframes@hyperframes"
-      ],
-      "toca_fuera": [
-        "Pide Node.js 22 o más y FFmpeg.",
-        "Algunas voces y música piden iniciar sesión gratis en HeyGen: lo decide el dueño."
-      ],
-      "skills": [
-        "hyperframes"
-      ]
-    },
-    {
-      "id": "claude-video-vision",
-      "para_que": {
-        "es": "Le da ojos a Claude para ver un video (archivo o YouTube): extrae fotogramas y la transcripción para resumirlo o analizarlo.",
-        "en": "Lets Claude watch a video (file or YouTube): it extracts frames and a transcript so Claude can summarize or analyze it."
-      },
-      "tipo": "plugin-tercero",
-      "fuente": "https://github.com/jordanrendric/claude-video-vision",
-      "licencia": "MIT",
-      "pin": {
-        "etiqueta": "v1.4.0",
-        "commit": "4a4f99016f249a24018cd19b66531ebbcd58024b"
-      },
-      "repo_eval": {
-        "veredicto": "GREEN",
-        "fecha": "2026-10-23",
-        "evidencia": "Ultimo commit 2026-10-06 (pushed_at 10-14); v1.4.0 -> 4a4f990 (2026-10-06) confirmado, es la ultima; 3 abiertos / 10 cerrados; top 60/104 (58%)."
-      },
-      "peso": "medio",
-      "perfiles": [
-        "estudiante",
-        "creativo"
-      ],
-      "nivel_minimo": "principiante",
-      "senales": [
-        "clase grabada",
-        "video",
-        "youtube",
-        "reunión grabada",
-        "lecture",
-        "recording"
-      ],
-      "instalar": [
-        "claude plugin marketplace add jordanrendric/claude-video-vision#v1.4.0",
-        "claude plugin install claude-video-vision@claude-video-vision"
-      ],
-      "verificar": "claude plugin list muestra claude-video-vision@claude-video-vision con Version 1.4.0",
-      "desinstalar": [
-        "claude plugin uninstall claude-video-vision@claude-video-vision"
-      ],
-      "toca_fuera": [
-        "Usa ffmpeg. La transcripción puede ir por Whisper local (baja modelos la primera vez) o por las APIs de Gemini u OpenAI, que piden clave propia y mandan el audio a ese servicio: que el dueño elija.",
-        "Ver uno o dos videos a la vez para no llenar la memoria."
-      ],
-      "skills": [
-        "claude-video-vision:watch-video"
-      ]
-    },
-    {
-      "id": "animaciones",
-      "para_que": {
-        "es": "Tres skills de animación de Emil Kowalski: hacer una animación desde cero con buen criterio, revisar las que ya tienes y que no traben la página.",
-        "en": "Three animation skills by Emil Kowalski: build an animation with good judgment, review existing motion, and keep it smooth."
+        "es": "Enseña a Claude a usar Supabase bien: seguridad de las tablas, consultar la documentación al día y buenas prácticas de Postgres.",
+        "en": "Teaches Claude to use Supabase properly: table security, checking current docs and Postgres best practices."
       },
       "tipo": "skill-git",
-      "fuente": "https://github.com/emilkowalski/skills",
+      "fuente": "https://github.com/supabase/agent-skills",
       "licencia": "MIT",
       "pin": {
-        "etiqueta": null,
-        "commit": "2d228630ba1446365f614a108cb8252f1feda202"
+        "etiqueta": "v0.1.9",
+        "commit": "544bfc56c89afe2b87b20017a59b2c6e9502a1fb"
       },
+      "ruta": "skills",
+      "solo_skill": true,
+      "solo_si": "usa Supabase",
       "repo_eval": {
         "veredicto": "GREEN",
-        "fecha": "2026-10-23",
-        "evidencia": "MIT, 49 mil estrellas, último commit 2026-10-11, 0 issues abiertos / 19 cerrados; solo texto (markdown), sin scripts. Sin etiquetas: se fija por commit."
+        "fecha": "2026-11-29",
+        "evidencia": "MIT, repo oficial de Supabase: 3158 estrellas, último commit 2026-10-02; v0.1.9 (2026-09-28) -> 544bfc5 confirmado y es la última etiqueta; 11 contribuyentes, top 70/96 (73%, con un bot de versiones). Las 2 carpetas copiadas son solo .md, sin scripts. 486 abiertos / 18 cerrados: casi todos son avisos de uso sin respuesta (24 de los 486 con comentarios), no fallas del código; leído a la letra el criterio de proporción daría amarillo.",
+        "expertos": "Blog de Supabase, 2026-04-09, https://supabase.com/blog/supabase-agent-skills (es de Supabase misma)"
       },
       "peso": "liviano",
-      "perfiles": [
-        "creativo",
-        "programa"
-      ],
-      "nivel_minimo": "intermedio",
-      "senales": [
-        "animación",
-        "animar",
-        "movimiento",
-        "transición",
-        "motion",
-        "web",
-        "app"
-      ],
       "instalar": [
-        "git clone --quiet https://github.com/emilkowalski/skills.git ~/.claude/vendor/emilkowalski-skills",
-        "git -C ~/.claude/vendor/emilkowalski-skills checkout --quiet 2d228630ba1446365f614a108cb8252f1feda202",
-        "cp -R ~/.claude/vendor/emilkowalski-skills/skills/animate ~/.claude/skills/animate",
-        "cp -R ~/.claude/vendor/emilkowalski-skills/skills/review-animations ~/.claude/skills/review-animations",
-        "cp -R ~/.claude/vendor/emilkowalski-skills/skills/animation-performance ~/.claude/skills/animation-performance"
+        "git clone --quiet --single-branch --depth 1 https://github.com/supabase/agent-skills.git ~/.claude/vendor/supabase-agent-skills",
+        "git -C ~/.claude/vendor/supabase-agent-skills fetch --quiet --depth 1 origin 544bfc56c89afe2b87b20017a59b2c6e9502a1fb",
+        "git -C ~/.claude/vendor/supabase-agent-skills checkout --quiet 544bfc56c89afe2b87b20017a59b2c6e9502a1fb",
+        "cp -R ~/.claude/vendor/supabase-agent-skills/skills/supabase ~/.claude/skills/supabase",
+        "cp -R ~/.claude/vendor/supabase-agent-skills/skills/supabase-postgres-best-practices ~/.claude/skills/supabase-postgres-best-practices"
       ],
-      "verificar": "existen ~/.claude/skills/animate/SKILL.md, ~/.claude/skills/review-animations/SKILL.md y ~/.claude/skills/animation-performance/SKILL.md",
+      "verificar": "existen ~/.claude/skills/supabase/SKILL.md y ~/.claude/skills/supabase-postgres-best-practices/SKILL.md",
       "desinstalar": [
-        "rm -r ~/.claude/skills/animate ~/.claude/skills/review-animations ~/.claude/skills/animation-performance ~/.claude/vendor/emilkowalski-skills"
+        "rm -r ~/.claude/skills/supabase ~/.claude/skills/supabase-postgres-best-practices ~/.claude/vendor/supabase-agent-skills"
       ],
       "toca_fuera": [
-        "Baja una copia del repo a ~/.claude/vendor/emilkowalski-skills y copia 3 carpetas a ~/.claude/skills/. Si ya existe una skill con ese nombre, NO se pisa: se avisa y se salta."
+        "Baja una copia del repo a ~/.claude/vendor/supabase-agent-skills y copia 2 carpetas a ~/.claude/skills/. Solo texto: el archivo .mcp.json del repo no se copia."
       ],
       "skills": [
-        "animate",
-        "review-animations",
-        "animation-performance"
-      ]
-    },
-    {
-      "id": "obsidian-markdown",
-      "para_que": {
-        "es": "Enseña a Claude a escribir notas de Obsidian bien hechas (enlaces entre notas, etiquetas, propiedades), para quien ordena su estudio o su vida en Obsidian.",
-        "en": "Teaches Claude to write proper Obsidian notes (wikilinks, tags, properties)."
-      },
-      "tipo": "skill-git",
-      "fuente": "https://github.com/kepano/obsidian-skills",
-      "licencia": "MIT",
-      "pin": {
-        "etiqueta": null,
-        "commit": "3ccff5338ea700537839b21900aa5358a0402c98"
-      },
-      "repo_eval": {
-        "veredicto": "GREEN",
-        "fecha": "2026-10-23",
-        "evidencia": "MIT, 50 mil estrellas, del creador de Obsidian, 16 contribuyentes, último commit 2026-09-15; solo texto, sin scripts. La proporción de issues (38 abiertos / 22 cerrados) no pesa en un repo sin código."
-      },
-      "peso": "liviano",
-      "perfiles": [
-        "estudiante",
-        "personal"
-      ],
-      "nivel_minimo": "principiante",
-      "senales": [
-        "obsidian",
-        "notas",
-        "apuntes",
-        "segundo cerebro",
-        "organizar"
-      ],
-      "instalar": [
-        "git clone --quiet https://github.com/kepano/obsidian-skills.git ~/.claude/vendor/kepano-obsidian-skills",
-        "git -C ~/.claude/vendor/kepano-obsidian-skills checkout --quiet 3ccff5338ea700537839b21900aa5358a0402c98",
-        "cp -R ~/.claude/vendor/kepano-obsidian-skills/skills/obsidian-markdown ~/.claude/skills/obsidian-markdown"
-      ],
-      "verificar": "existe ~/.claude/skills/obsidian-markdown/SKILL.md",
-      "desinstalar": [
-        "rm -r ~/.claude/skills/obsidian-markdown ~/.claude/vendor/kepano-obsidian-skills"
-      ],
-      "toca_fuera": [
-        "Baja una copia del repo a ~/.claude/vendor/kepano-obsidian-skills y copia 1 carpeta a ~/.claude/skills/. Solo sirve si la persona usa Obsidian."
-      ],
-      "skills": [
-        "obsidian-markdown"
+        "supabase",
+        "supabase-postgres-best-practices"
       ]
     },
     {
@@ -531,23 +294,10 @@
       "repo_eval": {
         "veredicto": "GREEN",
         "fecha": "2026-10-23",
-        "evidencia": "MIT, 30 mil estrellas, versión estable v8.30.1 (la misma que trae Homebrew), 280 abiertos / 716 cerrados; herramienta estándar para buscar secretos."
+        "evidencia": "MIT, 30 mil estrellas, versión estable v8.30.1 (la misma que trae Homebrew), 280 abiertos / 716 cerrados; herramienta estándar para buscar secretos.",
+        "expertos": "silencio (revisado: web, Willison, Theo, swyx; solo guías de terceros y registros de skills, ninguna de un experto; X/Twitter no se pudo leer)"
       },
       "peso": "liviano",
-      "perfiles": [
-        "programa",
-        "fundador",
-        "empleado"
-      ],
-      "nivel_minimo": "principiante",
-      "senales": [
-        ".env",
-        "clave",
-        "contraseña",
-        "token",
-        "github",
-        "código"
-      ],
       "instalar": [
         "brew install gitleaks"
       ],
@@ -572,24 +322,6 @@
       "pin": null,
       "repo_eval": null,
       "peso": "liviano",
-      "perfiles": [
-        "empleado",
-        "estudiante",
-        "fundador",
-        "creativo",
-        "personal",
-        "principiante",
-        "programa",
-        "ideas"
-      ],
-      "nivel_minimo": "principiante",
-      "senales": [
-        "instalar",
-        "librería",
-        "es seguro",
-        "library",
-        "safe to install"
-      ],
       "instalar": [],
       "verificar": "ya viene con el plugin complementos",
       "desinstalar": [],
@@ -597,43 +329,6 @@
       "skills": [
         "repo-eval"
       ]
-    },
-    {
-      "id": "negocios",
-      "para_que": {
-        "es": "Asesor de negocios: precios, tratos, socios y contratos, con números reales.",
-        "en": "Business advisor: prices, deals, partners and contracts, with real numbers."
-      },
-      "tipo": "plugin-propio",
-      "fuente": "este mismo mercado",
-      "licencia": "propia",
-      "pin": null,
-      "repo_eval": null,
-      "peso": "liviano",
-      "perfiles": [
-        "fundador",
-        "ideas"
-      ],
-      "nivel_minimo": "principiante",
-      "senales": [
-        "precio",
-        "cliente",
-        "contrato",
-        "socio",
-        "negocio",
-        "price",
-        "client",
-        "deal"
-      ],
-      "instalar": [
-        "claude plugin install negocios@setup-ceo"
-      ],
-      "verificar": "claude plugin list muestra negocios@setup-ceo",
-      "desinstalar": [
-        "claude plugin uninstall negocios@setup-ceo"
-      ],
-      "toca_fuera": [],
-      "skills": []
     },
     {
       "id": "diseno",
@@ -647,19 +342,6 @@
       "pin": null,
       "repo_eval": null,
       "peso": "liviano",
-      "perfiles": [
-        "creativo"
-      ],
-      "nivel_minimo": "principiante",
-      "senales": [
-        "diseño",
-        "marca",
-        "portafolio",
-        "figma",
-        "design",
-        "brand",
-        "portfolio"
-      ],
       "instalar": [
         "claude plugin install diseno@setup-ceo"
       ],
@@ -682,25 +364,6 @@
       "pin": null,
       "repo_eval": null,
       "peso": "liviano",
-      "perfiles": [
-        "empleado",
-        "estudiante",
-        "fundador",
-        "creativo",
-        "personal",
-        "principiante",
-        "programa",
-        "ideas"
-      ],
-      "nivel_minimo": "principiante",
-      "senales": [
-        "seguridad",
-        "contraseña",
-        "clave",
-        "hackeo",
-        "security",
-        "password"
-      ],
       "instalar": [
         "claude plugin install seguridad@setup-ceo"
       ],
@@ -715,83 +378,6 @@
       ]
     },
     {
-      "id": "programar",
-      "para_que": {
-        "es": "Skills para quien programa: caza de bugs en todo el código y limpieza de un CLAUDE.md demasiado largo.",
-        "en": "Skills for people who code: whole-codebase bug hunt and splitting an oversized CLAUDE.md."
-      },
-      "tipo": "plugin-propio",
-      "fuente": "este mismo mercado",
-      "licencia": "propia",
-      "pin": null,
-      "repo_eval": null,
-      "peso": "liviano",
-      "perfiles": [
-        "programa"
-      ],
-      "nivel_minimo": "intermedio",
-      "senales": [
-        "programar",
-        "código",
-        "bug",
-        "code",
-        "debug"
-      ],
-      "instalar": [
-        "claude plugin install programar@setup-ceo"
-      ],
-      "verificar": "claude plugin list muestra programar@setup-ceo",
-      "desinstalar": [
-        "claude plugin uninstall programar@setup-ceo"
-      ],
-      "toca_fuera": [],
-      "skills": [
-        "bug-hunt",
-        "rules-migrate",
-        "programar:bug-hunt",
-        "programar:rules-migrate"
-      ]
-    },
-    {
-      "id": "avisos",
-      "para_que": {
-        "es": "Avisos para la Mac: tarjetas antes de cada evento del calendario y aviso cuando Claude termina. Solo Mac con macOS 14 o más nuevo.",
-        "en": "Mac alerts: cards before each calendar event and a notice when Claude finishes. macOS 14 or newer only."
-      },
-      "tipo": "plugin-propio",
-      "fuente": "este mismo mercado",
-      "licencia": "propia",
-      "pin": null,
-      "repo_eval": null,
-      "peso": "liviano",
-      "perfiles": [
-        "personal",
-        "empleado",
-        "fundador",
-        "estudiante"
-      ],
-      "nivel_minimo": "principiante",
-      "senales": [
-        "calendario",
-        "reuniones",
-        "recordatorios",
-        "calendar",
-        "meetings",
-        "reminders"
-      ],
-      "instalar": [
-        "claude plugin install avisos@setup-ceo"
-      ],
-      "verificar": "claude plugin list muestra avisos@setup-ceo; /avisos:instalar hace el resto",
-      "desinstalar": [
-        "claude plugin uninstall avisos@setup-ceo"
-      ],
-      "toca_fuera": [
-        "Solo macOS 14 o más nuevo; la skill de instalar lo comprueba."
-      ],
-      "skills": []
-    },
-    {
       "id": "conector-calendario",
       "para_que": {
         "es": "Conecta Google Calendar a Claude para que lo pueda leer cuando se lo pidas.",
@@ -803,17 +389,6 @@
       "pin": null,
       "repo_eval": null,
       "peso": "liviano",
-      "perfiles": [
-        "personal",
-        "empleado",
-        "estudiante"
-      ],
-      "nivel_minimo": "principiante",
-      "senales": [
-        "calendario",
-        "reuniones",
-        "calendar"
-      ],
       "instalar": [],
       "abrir": "https://claude.ai/settings/connectors",
       "url_verificada": false,
@@ -836,17 +411,6 @@
       "pin": null,
       "repo_eval": null,
       "peso": "liviano",
-      "perfiles": [
-        "personal",
-        "empleado",
-        "estudiante"
-      ],
-      "nivel_minimo": "principiante",
-      "senales": [
-        "correo",
-        "email",
-        "gmail"
-      ],
       "instalar": [],
       "abrir": "https://claude.ai/settings/connectors",
       "url_verificada": false,
@@ -869,18 +433,6 @@
       "pin": null,
       "repo_eval": null,
       "peso": "liviano",
-      "perfiles": [
-        "personal",
-        "empleado",
-        "estudiante"
-      ],
-      "nivel_minimo": "principiante",
-      "senales": [
-        "documentos",
-        "archivos",
-        "drive",
-        "docs"
-      ],
       "instalar": [],
       "abrir": "https://claude.ai/settings/connectors",
       "url_verificada": false,
@@ -891,5 +443,12 @@
       ],
       "skills": []
     }
-  ]
+  ],
+  "paquetes": {
+    "paquete-diseno": [
+      "frontend-design",
+      "impeccable",
+      "apple-design-skill"
+    ]
+  }
 }
