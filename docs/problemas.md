@@ -63,7 +63,6 @@ El setup-ceo se actualiza solo, con versiones revisadas. Para actualizarte ya, d
 ## Windows
 
 - **Las revisiones automáticas fallan o no aparecen.** Claude Code corre los ganchos (comandos que se disparan solos al empezar o terminar algo) con Git Bash, la terminal que viene con Git for Windows. Si no tienes Git, no corren. Revisa con `git --version`; si falta, instala con `winget install --id Git.Git -e`, cierra y vuelve a abrir Claude.
-- **Python es opcional.** Con `py -3 --version` ves si lo tienes. Sin Python, todo funciona; solo se pierden algunos guardados extra de memoria. Si al escribir `python` se abre la Microsoft Store, ese "python" es un atajo vacío, no Python de verdad: ciérralo, no lo instales por eso.
 - **"claude: command not found" (en PowerShell sale como "no se reconoce como nombre de un cmdlet" o "is not recognized") justo después de instalar.** Cierra PowerShell y abre uno nuevo; si sigue, usa `"$HOME/.local/bin/claude.exe"`.
 
 ## Quitar todo

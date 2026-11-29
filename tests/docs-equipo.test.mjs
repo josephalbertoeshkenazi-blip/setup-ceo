@@ -31,11 +31,10 @@ function pluginsPorPantalla(t) {
   assert.match(t, /\*\*Instala setup-ceo: corre claude plugin marketplace add josephalbertoeshkenazi-blip\/setup-ceo y después instala ceo-base, adaptar, actualizaciones y seguridad de ese marketplace\.\*\*/);
 }
 
-test('hoja Windows: Git, Python, CLI, carpeta Mi CEO, prueba positiva, errores', () => {
+test('hoja Windows: Git, CLI, carpeta Mi CEO, prueba positiva, errores', () => {
   const t = leer('docs/equipo/instalar-windows.md');
   for (const s of [
     'winget install -e --id Git.Git',
-    'winget install -e --id Python.Python.3.12',
     'irm https://claude.ai/install.ps1 | iex',
     'Add marketplace',
     'Mi CEO',
@@ -43,7 +42,6 @@ test('hoja Windows: Git, Python, CLI, carpeta Mi CEO, prueba positiva, errores',
     'regla 1',
     'Entender antes de hacer',
     '/adaptar:adaptar-a-mi',
-    'falta Python',
   ]) assert.ok(t.includes(s), `falta: ${s}`);
   assert.ok(filasDeErrores(t).length >= 6);
 });
@@ -92,7 +90,6 @@ test('Windows: cada comando va en su bloque, con PowerShell explicado y sin preg
   const t = leer('docs/equipo/instalar-windows.md');
   for (const s of [
     'winget install -e --id Git.Git --accept-source-agreements --accept-package-agreements',
-    'winget install -e --id Python.Python.3.12 --accept-source-agreements --accept-package-agreements',
     'irm https://claude.ai/install.ps1 | iex',
   ]) assert.ok(enBloque(t, s), `no está en un bloque: ${s}`);
   pluginsPorPantalla(t);
@@ -101,7 +98,6 @@ test('Windows: cada comando va en su bloque, con PowerShell explicado y sin preg
   assert.match(t, /sin buscar archivos/);
   assert.match(t, /clic derecho en el ícono de Claude junto al reloj/);
   assert.match(t, /App Installer/);
-  assert.match(t, /Tu CEO dice que falta Python/);
   assert.doesNotMatch(t, /pide al dueño|WSL: sin plugins/);
 });
 
@@ -114,7 +110,6 @@ test('Mac: cada comando va en su bloque, con licencia, .dmg y Gatekeeper al día
   assert.match(t, /arrastra Claude a Aplicaciones/);
   assert.match(t, /Privacidad y seguridad/);
   assert.match(t, /sin buscar archivos/);
-  assert.match(t, /Tu CEO dice que falta Python/);
   assert.doesNotMatch(t, /pide al dueño/);
 });
 
@@ -169,7 +164,7 @@ test('enabledPlugins no trae los 4 retirados', () => {
 test('admin dice qué no se probó y cómo seguir', () => {
   const t = leer('docs/equipo/admin-team.md');
   assert.match(t, /no probamos a mano/i);
-  assert.ok(t.includes('Add plugins') || t.includes('paso 6'));
+  assert.ok(t.includes('Add plugins') || t.includes('paso 5'));
   assert.ok(t.includes('usage credits'));
 });
 
@@ -178,4 +173,9 @@ test('clase de 10 minutos: 6 bloques y 5 frases', () => {
   assert.ok((t.match(/^## /gm) || []).length >= 6);
   for (const s of ['actualízate', '¿qué tienes pendiente?', 'dile a Joseph', 'acuérdate de esto', 'enséñame a usar la app', 'envíalo', 'Tu CEO abre y lleva tus proyectos. Puedes entrar si quieres, pero no hace falta.', 'empieza el proyecto X'])
     assert.ok(t.includes(s), `falta: ${s}`);
+});
+
+test('las hojas del equipo y los problemas ya no piden Python', () => {
+  for (const f of ['docs/equipo/instalar-windows.md', 'docs/equipo/instalar-mac.md', 'docs/problemas.md', 'docs/problemas.en.md', 'docs/probar-en-windows.md', 'docs/probar-en-windows.en.md'])
+    assert.doesNotMatch(leer(f).split(/^## (?:Para quien contribuye|For contributors)/m)[0], /python|py -3/i, f);
 });

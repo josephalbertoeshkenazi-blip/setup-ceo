@@ -4,7 +4,7 @@
 
 Abre la app Terminal (Cmd+Espacio y escribe Terminal). Pega cada comando y pulsa Enter. Espera a que termine cada uno. Algunos botones salen en inglés y los escribimos igual.
 
-1. **Git y Python** (para bajar los plugins y para la memoria automática). Sale una ventana: pulsa **Instalar**, luego **Aceptar**, y espera. Si ya están instaladas, sigue.
+1. **Git** (para bajar los plugins). Sale una ventana: pulsa **Instalar**, luego **Aceptar**, y espera. Si ya está instalado, sigue.
 ```
 xcode-select --install
 ```
@@ -29,7 +29,6 @@ curl -fsSL https://claude.ai/install.sh | bash
 |---|---|
 | No sabe la regla 1 | Falta el paso 1, o no cerraste la app con Cmd+Q. |
 | `claude: command not found` | Repite el paso 2, abre Terminal nueva y reinicia la app. |
-| Tu CEO dice que falta Python | Haz el paso 1, cierra la app con Cmd+Q y ábrela. |
 | Sin pestaña Code, o app vieja | Menú Claude, Check for Updates. |
 | No salen los plugins | Usa la frase del paso 5. |
 | «The folder wasn't added...» | Elige la carpeta otra vez y pulsa Trust workspace. |

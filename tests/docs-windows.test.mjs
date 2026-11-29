@@ -45,8 +45,6 @@ for (const f of ['docs/problemas.md', 'docs/problemas.en.md']) {
   test(`${f}: sección de Windows`, () => {
     const t = leer(f);
     assert.match(t, /Git for Windows/);
-    assert.ok(t.includes('py -3'));
-    assert.match(t, /Microsoft Store/);
     assert.ok(t.includes('claude plugin marketplace update setup-ceo'));
     assert.match(t, /2\.0/);
   });

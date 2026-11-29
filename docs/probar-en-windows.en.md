@@ -16,7 +16,6 @@ This list is for one person testing on a real PC with Windows 10 or 11. Use a Wi
 10. Open a new session and type `/seguridad:revisar-mi-seguridad`. Let it finish (it only looks and changes nothing, so say no if it offers to fix something). Screenshot of the whole report.
 11. Open another new session and type `/actualizaciones:novedades`. Screenshot of the answer: it must say you are up to date or tell what is new, never "command not found".
 12. Close Claude, open it again in the same folder and screenshot the startup. It must also be clean the second time.
-13. Optional: run `py -3 --version` and screenshot (with or without Python, everything above must have worked).
-14. Write three lines: which step failed (if any), the Windows version (Start, "About your PC") and whether your user name has accents or spaces.
+13. Write three lines: which step failed (if any), the Windows version (Start, "About your PC") and whether your user name has accents or spaces.
 
-**What to send back:** all the screenshots, in order, with the step number in the file name, plus the three lines from step 15.
+**What to send back:** all the screenshots, in order, with the step number in the file name, plus the three lines from step 14.

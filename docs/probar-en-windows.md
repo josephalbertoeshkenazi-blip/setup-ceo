@@ -16,7 +16,6 @@ Esta lista es para una sola persona que prueba en una PC real con Windows 10 u 1
 10. Abre una sesión nueva y escribe `/seguridad:revisar-mi-seguridad`. Déjala terminar (solo mira, no cambia nada, así que di que no si ofrece arreglar algo). Captura del reporte completo.
 11. Abre otra sesión nueva y escribe `/actualizaciones:novedades`. Captura de lo que responde: tiene que decir que estás al día o contar qué hay de nuevo, nunca "command not found".
 12. Cierra Claude, ábrelo otra vez en la misma carpeta y captura el arranque. Tiene que salir limpio también la segunda vez.
-13. Opcional: corre `py -3 --version` y captura (con o sin Python tiene que haber funcionado todo lo anterior).
-14. Escribe tres líneas: qué paso falló (si alguno), el número de Windows (Inicio, "Acerca de tu PC") y si tu nombre de usuario tiene tildes o espacios.
+13. Escribe tres líneas: qué paso falló (si alguno), el número de Windows (Inicio, "Acerca de tu PC") y si tu nombre de usuario tiene tildes o espacios.
 
-**Qué mandar de vuelta:** todas las capturas de pantalla, en orden, con el número de paso en el nombre del archivo, más las tres líneas del paso 15.
+**Qué mandar de vuelta:** todas las capturas de pantalla, en orden, con el número de paso en el nombre del archivo, más las tres líneas del paso 14.
