@@ -1093,6 +1093,7 @@ test('app-con-datos existe, nombra settings.local.json, RLS y /security-review, 
     '/security-review', 'seguridad:guardia']) assert.ok(t.includes(s), `falta ${s}`);
   assert.match(t, /\/security-review[^\n]*(solo|únicamente)[^\n]*(pendiente|no (se )?(han|ha) guardado)|(solo|únicamente)[^\n]*pendiente[^\n]*\/security-review/i, 'no dice que /security-review solo ve lo pendiente');
   assert.match(t, /revisión completa|revise todo el código|revisión de todo/i);
+  assert.ok(t.includes('`.env*`') && t.includes('.env.local') && t.includes('.env.production'), 'el .gitignore debe cubrir .env*, .env.local y .env.production');
   assert.doesNotMatch(t, /\p{Extended_Pictographic}/u, 'emoji');
   assert.doesNotMatch(t, /agentes|infraestructura|\bhook\b|\bplugin\b/i, 'jerga');
   assert.doesNotMatch(t, /ghp_|api[_-]?key/i);

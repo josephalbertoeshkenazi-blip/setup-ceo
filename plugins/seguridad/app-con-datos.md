@@ -9,7 +9,7 @@ Una clave es la contraseña que usa tu app para hablar con otro servicio (Supaba
 
 ## 2. Que esos archivos nunca se suban
 Apunta estas dos rutas en el archivo `.gitignore` (la lista de lo que git, el sistema que guarda las versiones de tu proyecto, debe ignorar):
-- `.env`
+- `.env*` (el asterisco cubre también `.env.local` y `.env.production`, que usan muchas apps)
 - `.claude/settings.local.json` (guarda permisos y a veces claves que Claude usa en tu computadora)
 
 Si alguna ya se subió una vez, no basta con borrarla: hay que cambiar esa clave por otra nueva.
