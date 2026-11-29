@@ -62,28 +62,21 @@ El setup-ceo se actualiza solo, con versiones revisadas. Para actualizarte ya, d
 
 ## Windows
 
-- **Los avisos o revisiones fallan o no aparecen.** Claude Code corre los ganchos (comandos que se disparan solos al empezar o terminar algo) con Git Bash, la terminal que viene con Git for Windows. Si no tienes Git, no corren. Revisa con `git --version`; si falta, instala con `winget install --id Git.Git -e`, cierra y vuelve a abrir Claude.
+- **Las revisiones automáticas fallan o no aparecen.** Claude Code corre los ganchos (comandos que se disparan solos al empezar o terminar algo) con Git Bash, la terminal que viene con Git for Windows. Si no tienes Git, no corren. Revisa con `git --version`; si falta, instala con `winget install --id Git.Git -e`, cierra y vuelve a abrir Claude.
 - **Python es opcional.** Con `py -3 --version` ves si lo tienes. Sin Python, todo funciona; solo se pierden algunos guardados extra de memoria. Si al escribir `python` se abre la Microsoft Store, ese "python" es un atajo vacío, no Python de verdad: ciérralo, no lo instales por eso.
-- **Avisos es solo para Mac.** Si lo pides en Windows, Claude te lo dice y no cambia nada.
 - **"claude: command not found" (en PowerShell sale como "no se reconoce como nombre de un cmdlet" o "is not recognized") justo después de instalar.** Cierra PowerShell y abre uno nuevo; si sigue, usa `"$HOME/.local/bin/claude.exe"`.
 
 ## Quitar todo
 
-Si instalaste Avisos, primero escribe `/avisos:desinstalar` dentro de Claude: quita sus ganchos y te pregunta si borras la app.
-
-Para quitarlos todos, corre estas líneas (o solo la del plugin que quieras quitar):
+Para quitarlos todos, corre estas líneas (o solo la de la pieza que quieras quitar):
 
 ```
 claude plugin uninstall ceo-base@setup-ceo
-claude plugin uninstall negocios@setup-ceo
 claude plugin uninstall diseno@setup-ceo
 claude plugin uninstall adaptar@setup-ceo
 claude plugin uninstall actualizaciones@setup-ceo
-claude plugin uninstall sugerencias@setup-ceo
 claude plugin uninstall complementos@setup-ceo
 claude plugin uninstall seguridad@setup-ceo
-claude plugin uninstall programar@setup-ceo
-claude plugin uninstall avisos@setup-ceo
 ```
 
 Y al final el registro del repositorio:

@@ -57,7 +57,7 @@ Los números gigantes de sonner, cmdk y vaul vienen arrastrados por shadcn y por
 | Traza de pasos de un agente con brillo mientras corre | sí (apps de IA) | no | shadcn Trace, oct-2026 |
 | Texto que se arma por letras, tipografía cinética | no | sí, una vez | guías 2026 (vendors) |
 | Vidrio con refracción (Liquid Glass) | solo cromo | héroe suelto | https://kube.io/blog/liquid-glass-css-svg/ |
-| Motion generado por agentes (video) | no | promo | hyperframes 66.745 estrellas (ya lo tenemos) |
+| Motion generado por agentes (video) | no | promo | hyperframes, 66.745 estrellas (herramienta externa opcional: no viene con el setup) |
 
 ## 4. Lo que hoy delata "hecho por IA" (para la revisión)
 

@@ -126,7 +126,7 @@ Lo llena `dev-creativo`: recetas técnicas con versión. Una fila por receta. `p
 | Aviso con Deshacer mientras hay un `<dialog>` modal: moverlo dentro del pie de la hoja (afuera queda inerte) y volverlo al body al cerrar | probando |
 | Guardia anti-reflejo en colas: Return/clic ignorados 800 ms tras abrir o pasar en la capa; en la lista 600 ms tras el clic + 350 ms tras repintar (800 ms bloqueaba un segundo clic natural) | probando |
 | Gráficos de barras en HTML (columnas flex con `height:%`, crecer con `scaleY` una vez por pestaña) en vez de SVG: responsivos sin redibujar; línea en SVG `non-scaling-stroke` con puntos en HTML | probando |
-| QA de flujo sin MCP: Playwright de gstack (chromium + webkit) con asserts OK/FALLA y capturas en `qa/` | probando |
+| QA de flujo sin MCP: Playwright (chromium + webkit; herramienta externa, no viene con el setup) con asserts OK/FALLA y capturas en `qa/` | probando |
 | Personajes con Codex + Pillow: hoja del elenco → maestro recortado → cada pose con el maestro como `-i`; script encaja paleta exacta, escala por área de cuerpo, 3 cuadros de temblor (~1.2 px) y parpadeo armado por script; tira WebP sin pérdida + variante con borde para tema negro | probando |
 | Reacción de personaje sin librería: WAAPI aplastar 80 ms → cambiar imagen → estirar 120 ms → resorte `linear()` 350 ms, desde los pies; temblor con `steps(3, jump-none)` sobre translateX de la tira a 12 fps; tope de 3 al día en localStorage | probando |
 | Momentos que nunca bloquean: cada WAAPI con `id:'m:…'` en un Set, pasos con hora en otro; pointerdown/keydown/wheel en captura llaman `finish()` y corren los pasos pendientes; estado final en `style`, `fill:'backwards'` solo para el retraso | probando |

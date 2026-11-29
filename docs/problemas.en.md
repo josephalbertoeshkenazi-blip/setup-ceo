@@ -64,26 +64,19 @@ setup-ceo updates itself, with reviewed versions. To update right now, say "actu
 
 - **Notices or checks fail or do not show.** Claude Code runs hooks (commands that fire by themselves when something starts or ends) through Git Bash, the terminal that comes with Git for Windows. Without Git they do not run. Check with `git --version`; if it is missing, install with `winget install --id Git.Git -e`, then close and reopen Claude.
 - **Python is optional.** `py -3 --version` tells you if you have it. Without Python everything works; you only lose a few extra memory saves. If typing `python` opens the Microsoft Store, that "python" is an empty shortcut, not a real Python: close it, do not install anything because of it.
-- **Avisos is Mac only.** If you ask for it on Windows, Claude tells you so and changes nothing.
 - **"claude: command not found" (PowerShell says "is not recognized as the name of a cmdlet") right after installing.** Close PowerShell and open a new one; if it still fails, use `"$HOME/.local/bin/claude.exe"`.
 
 ## Remove everything
 
-If you installed Avisos, first type `/avisos:desinstalar` inside Claude: it removes its hooks and asks whether to delete the app.
-
-To remove them all, run these lines (or only the one for the plugin you want to remove):
+To remove them all, run these lines (or only the one for the piece you want to remove):
 
 ```
 claude plugin uninstall ceo-base@setup-ceo
-claude plugin uninstall negocios@setup-ceo
 claude plugin uninstall diseno@setup-ceo
 claude plugin uninstall adaptar@setup-ceo
 claude plugin uninstall actualizaciones@setup-ceo
-claude plugin uninstall sugerencias@setup-ceo
 claude plugin uninstall complementos@setup-ceo
 claude plugin uninstall seguridad@setup-ceo
-claude plugin uninstall programar@setup-ceo
-claude plugin uninstall avisos@setup-ceo
 ```
 
 And finally the repository registration:

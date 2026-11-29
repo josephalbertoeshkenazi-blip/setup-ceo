@@ -1,12 +1,9 @@
-# Memory and hooks in ceo-base
+# What `ceo-base` does on its own
 
-What `ceo-base` does on its own so the thread is not lost. Everything stays on your computer only, with secrets masked as "[secreto omitido]". It needs Python 3 (it comes with the Mac command line tools); if it is missing these pieces do not run and nothing breaks.
+`ceo-base` does one thing without being asked: when a session starts, it loads into the session its 9 rules, the recipe book and your profile (`~/.claude/mi-perfil/ceo.md`, plus `lecciones-globales.md` if it exists).
 
 | What | When | Where it lives | How to turn it off |
 |---|---|---|---|
-| Puts back your open requests (`abiertos.md`), your last 5 messages and the start of `pendientes.md` | After Claude summarizes or clears the conversation | The project memory, and `~/.claude/ceo-estado/ultimos/` (deleted after 7 days) | Delete those files |
-| Notes when you correct Claude, and offers a weekly review | Every message; the nudge when Claude opens | `~/.claude/ceo-estado/cola-correcciones.jsonl`; what repeats moves to `~/.claude/mi-perfil/lecciones-globales.md` | Line `Capturar correcciones: no` in your profile |
-| Searches memory for the uncommon words of your message | Every message | Stores nothing | Not needed |
-| A log of your messages, for "I sent it to you" | **Off.** | `~/.claude/ceo-estado/pedidos/` (deleted after 90 days) | Turn it on with `Guardar mis mensajes: sí` in your profile |
+| Loads the rules, the recipe book and your profile | At the start of every session | Stores nothing: it only reads | Uninstall `ceo-base`, or delete your profile so it is not loaded |
 
-`abiertos.md` is one line per open request (max 3 KB): delete the line when it closes. Your profile is `~/.claude/mi-perfil/ceo.md`.
+Your profile is yours: it lives in `~/.claude/mi-perfil/`, outside anything that gets installed, so updates never delete it. To have something remembered, say "acuérdate de esto: ..." (remember this).

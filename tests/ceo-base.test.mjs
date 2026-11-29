@@ -120,7 +120,7 @@ test('ceo-base: las piezas cortadas ya no existen y la descripción es la nueva'
     assert.ok(!existsSync(join(raiz, 'plugins/ceo-base', f)), f);
   const p = JSON.parse(leer('plugins/ceo-base/.claude-plugin/plugin.json'));
   assert.equal(p.description, 'Cómo trabaja tu CEO: entender, investigar, hacerlo por ti y pedir tu sí antes de mandar algo.');
-  assert.equal(p.version, '2.4.1');
+  assert.equal(p.version, '2.5.0');
 });
 
 test('usar-la-app ya no marca la Sesión principal', () => {

@@ -14,7 +14,7 @@ A short summary of what was reviewed in November 2026, with the official pages, 
 ## 2. What makes a repository easy for beginners to adopt
 
 This is our own judgment, not an official page: an install that fits in a few steps, a README that shows what you get before asking for anything, concrete examples (with made-up people), a common-problems page, forms to report issues and an automatic check that keeps things from breaking.
-- **What changed:** a 5-minute start, README in Spanish first (English in [README.en.md](../README.en.md)), [ejemplos.en.md](ejemplos.en.md), [problemas.en.md](problemas.en.md), a diagram ([como-funciona.en.svg](como-funciona.en.svg)), CONTRIBUTING, issue forms and an automatic check (`scripts/validar.py` plus a GitHub check on every change).
+- **What changed:** a 5-minute start, README in Spanish first (English in [README.en.md](../README.en.md)), [ejemplos.en.md](ejemplos.en.md), [problemas.en.md](problemas.en.md), a diagram (removed in 2.5), CONTRIBUTING, issue forms and an automatic check (`scripts/validar.py` plus a GitHub check on every change).
 
 ## 3. Safety defaults
 

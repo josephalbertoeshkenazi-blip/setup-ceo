@@ -40,8 +40,8 @@ test('hoja Windows: Git, Python, CLI, carpeta Mi CEO, prueba positiva, errores',
     'Add marketplace',
     'Mi CEO',
     'Ctrl+N',
-    'regla 20',
-    'Modo no molestar',
+    'regla 1',
+    'Entender antes de hacer',
     '/adaptar:adaptar-a-mi',
     'falta Python',
   ]) assert.ok(t.includes(s), `falta: ${s}`);
@@ -50,7 +50,7 @@ test('hoja Windows: Git, Python, CLI, carpeta Mi CEO, prueba positiva, errores',
 
 test('hoja Mac', () => {
   const t = leer('docs/equipo/instalar-mac.md');
-  for (const s of ['xcode-select --install', 'install.sh', 'Cmd+N', 'Mi CEO', 'regla 20', '/adaptar:adaptar-a-mi'])
+  for (const s of ['xcode-select --install', 'install.sh', 'Cmd+N', 'Mi CEO', 'regla 1', '/adaptar:adaptar-a-mi'])
     assert.ok(t.includes(s), `falta: ${s}`);
   assert.ok(filasDeErrores(t).length >= 4);
 });
@@ -160,6 +160,12 @@ test('JSON de admin: válido y cada plugin existe en el marketplace', () => {
   assert.ok(t.includes('managed-settings.json'));
 });
 
+test('enabledPlugins no trae los 4 retirados', () => {
+  const t = leer('docs/equipo/admin-team.md');
+  const j = JSON.parse(t.match(/```json\n([\s\S]*?)```/)[1]);
+  for (const k of Object.keys(j.enabledPlugins)) assert.doesNotMatch(k, /^(negocios|avisos|programar|sugerencias)@/, k);
+});
+
 test('admin dice qué no se probó y cómo seguir', () => {
   const t = leer('docs/equipo/admin-team.md');
   assert.match(t, /no probamos a mano/i);
@@ -170,6 +176,6 @@ test('admin dice qué no se probó y cómo seguir', () => {
 test('clase de 10 minutos: 6 bloques y 5 frases', () => {
   const t = leer('docs/equipo/tu-ceo-en-10-minutos.md');
   assert.ok((t.match(/^## /gm) || []).length >= 6);
-  for (const s of ['actualízate', '¿qué tienes pendiente?', 'no molestar', 'acuérdate de esto', 'enséñame a usar la app', 'envíalo', 'Tu CEO abre y lleva tus proyectos. Puedes entrar si quieres, pero no hace falta.', 'empieza el proyecto X'])
+  for (const s of ['actualízate', '¿qué tienes pendiente?', 'dile a Joseph', 'acuérdate de esto', 'enséñame a usar la app', 'envíalo', 'Tu CEO abre y lleva tus proyectos. Puedes entrar si quieres, pero no hace falta.', 'empieza el proyecto X'])
     assert.ok(t.includes(s), `falta: ${s}`);
 });

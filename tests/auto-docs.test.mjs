@@ -67,12 +67,11 @@ test('cada plugin.json tiene la versión de arriba del CHANGELOG, de 2.3.0 en ad
   }
 });
 
-test('Minor 3: la fila de actualizaciones del README nombra actualizar-solo', () => {
+test('Minor 3: el README nombra actualizar-solo con las frases de apagar y prender', () => {
   for (const f of ['README.md', 'README.en.md']) {
-    const fila = leer(f).split('\n').find((l) => l.startsWith('| `actualizaciones` |'));
-    assert.ok(fila, f);
-    assert.ok(fila.includes('actualizar-solo'), `${f}: ${fila}`);
-    assert.ok(fila.includes('no te actualices solo') && fila.includes('actualízate solo'), `${f}: ${fila}`);
+    const r = leer(f);
+    assert.ok(r.includes('actualizar-solo'), f);
+    assert.ok(r.includes('no te actualices solo') && r.includes('actualízate solo'), f);
   }
 });
 

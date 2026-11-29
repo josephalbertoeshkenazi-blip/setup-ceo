@@ -27,11 +27,11 @@ Si pidió actualizar o el aviso dice "Instálala ahora", se instala sin pregunta
 Si algún plugin dice `[ACTUALIZAR]` por "el autor volvió a", el CHANGELOG no imprime nada nuevo. Dile en una línea que quien mantiene el setup-ceo puso la versión X de vuelta (la que imprime estado.sh) y instálala con las mismas reglas que cualquier actualización.
 
 Con el CHANGELOG nuevo, escríbele:
-- **Qué hay nuevo**, en 3 a 6 líneas, como se lo contarías a alguien que no es técnico ("Ahora tu asesor de negocios te pregunta el plazo de pago antes de dar un precio"). Nada de nombres de archivos ni jerga.
+- **Qué hay nuevo**, en 3 a 6 líneas, como se lo contarías a alguien que no es técnico ("Ahora tu CEO te pregunta con clics antes de empezar algo grande"). Nada de nombres de archivos ni jerga.
 - **Qué cambia para él** en el día a día, si algo.
 - **Qué no se toca**: su perfil (`~/.claude/mi-perfil/`) y su memoria quedan igual.
 - Plugins nuevos que no tiene instalados: menciónalos aparte, con una línea de qué hacen, y pregunta si los quiere.
-- Si la novedad trae un plugin nuevo que no tiene, como `seguridad` (revisa tu computadora y tus cuentas) o `programar` (caza de bugs y CLAUDE.md más corto), ofrécelo en una línea con su comando (`claude plugin install seguridad@setup-ceo`, `claude plugin install programar@setup-ceo`), solo con su sí.
+- Si la novedad trae un plugin nuevo que no tiene, como `seguridad` (revisa tu computadora y tus cuentas) o `diseno` (tres ayudantes de diseño), ofrécelo en una línea con su comando (`claude plugin install seguridad@setup-ceo`, `claude plugin install diseno@setup-ceo`), solo con su sí.
 
 Si el dueño solo preguntó por novedades, cierra con: "¿Lo instalo?" y espera (sigue en "Cuando solo pregunta").
 

@@ -9,6 +9,15 @@ Agentes que cambiaron: <agentes, o "ninguno">
 - Qué cambió, en palabras simples.
 ```
 
+## 2.5.0 (2026-11-27)
+Cambió: ceo-base, adaptar, complementos, diseno, seguridad, actualizaciones, negocios, avisos, programar, sugerencias
+Agentes que cambiaron: ceo-base:auditor (se quitó)
+- Más simple: tu CEO tiene 9 reglas en vez de 22 y la bienvenida son 2 clics (tu nombre y si quieres respuestas cortas o con detalle).
+- Se apagan solas 4 piezas que casi nadie usaba (negocios, avisos, programar, sugerencias). Para mandarle una idea a Joseph, dile a tu CEO "dile a Joseph ...".
+- Paquete de diseño gratis para que lo que hagas se vea profesional; te lo ofrece una vez.
+- Antes de recomendarte una pieza nueva, tu CEO revisa también qué dicen los expertos en IA de ella.
+- Tu perfil y tus proyectos no se tocan.
+
 ## 2.4.1 (2026-11-15)
 Cambió: adaptar, ceo-base
 Agentes que cambiaron: ninguno

@@ -47,8 +47,6 @@ for (const f of ['docs/problemas.md', 'docs/problemas.en.md']) {
     assert.match(t, /Git for Windows/);
     assert.ok(t.includes('py -3'));
     assert.match(t, /Microsoft Store/);
-    assert.match(t, /Avisos/);
-    assert.match(t, /Mac/);
     assert.ok(t.includes('claude plugin marketplace update setup-ceo'));
     assert.match(t, /2\.0/);
   });
@@ -80,6 +78,6 @@ test('la tienda de plugins y la tabla de conectores no dicen "tu Mac" donde vale
   const seg = m.plugins.find((p) => p.name === 'seguridad').description;
   assert.doesNotMatch(seg, /tu Mac/);
   assert.match(seg, /Mac o Windows/);
-  assert.match(leer('README.md'), /\| Archivos de tu computadora \|/);
-  assert.match(leer('README.en.md'), /\| Files on your computer \|/);
+  assert.match(leer('docs/conectores.md'), /\| Archivos de tu computadora \|/);
+  assert.match(leer('docs/conectores.en.md'), /\| Files on your computer \|/);
 });

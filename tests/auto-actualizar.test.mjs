@@ -552,7 +552,7 @@ test('volver atrás deja las actualizaciones prendidas', () => {
   const s = seccion(SOLO(), 'Vuelve a la versión anterior');
   assert.ok(s.includes('auto.sh prender'), 'debe prender');
   assert.ok(!s.includes('auto.sh apagar'), 'no debe apagar');
-  assert.ok(s.includes('/sugerencias:sugerir-mejora'));
+  assert.ok(s.includes('dile a Joseph'));
   assert.ok(s.includes('no te actualices solo'));
   assert.ok(s.includes('no llegará solo'));
   assert.ok(s.includes('actualízate'));

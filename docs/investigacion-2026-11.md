@@ -14,7 +14,7 @@ Resumen corto de lo que se revisó en noviembre de 2026, con las páginas oficia
 ## 2. Qué hace fácil adoptar un repositorio para principiantes
 
 Esto es criterio propio, sin una página oficial detrás: una instalación que cabe en pocos pasos, un README que muestra qué obtienes antes de pedir nada, ejemplos concretos (con personas inventadas), una página de problemas comunes, formularios para reportar y una revisión automática que evita que se rompa.
-- **Cambió:** inicio de 5 minutos, README en español primero (el inglés en [README.en.md](../README.en.md)), [ejemplos.md](ejemplos.md), [problemas.md](problemas.md), un diagrama ([como-funciona.svg](como-funciona.svg)), CONTRIBUTING, formularios de issues y una revisión automática (`scripts/validar.py` más un chequeo de GitHub en cada cambio).
+- **Cambió:** inicio de 5 minutos, README en español primero (el inglés en [README.en.md](../README.en.md)), [ejemplos.md](ejemplos.md), [problemas.md](problemas.md), un diagrama (retirado en 2.5), CONTRIBUTING, formularios de issues y una revisión automática (`scripts/validar.py` más un chequeo de GitHub en cada cambio).
 
 ## 3. Seguridad por defecto
 

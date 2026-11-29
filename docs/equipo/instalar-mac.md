@@ -19,15 +19,15 @@ curl -fsSL https://claude.ai/install.sh | bash
 5. **Plugins.** En Claude, barra izquierda: **Plugins**, **Add**, **Add marketplace**, **Add from a repository**. En **URL** escribe `josephalbertoeshkenazi-blip/setup-ceo` y pulsa **Sync** (si avisa, es de confianza). Ahí mismo pulsa instalar en cada uno: ceo-base, adaptar, actualizaciones y seguridad.  
    Si no los encuentras, escribe esto en el chat de la app (no en Terminal):  
    **Instala setup-ceo: corre claude plugin marketplace add josephalbertoeshkenazi-blip/setup-ceo y después instala ceo-base, adaptar, actualizaciones y seguridad de ese marketplace.**
-6. **Prueba.** Abre una sesión nueva y escribe `¿cuál es tu regla 20?` Debe contestar «Modo no molestar» al instante, sin buscar archivos. Si no, mira «Errores comunes».
-7. **Entrevista.** Escribe `/adaptar:adaptar-a-mi`. Debe preguntar «¿Qué tanto sabes de tecnología?».
+6. **Prueba.** Abre una sesión nueva y escribe `¿cuál es tu regla 1?` Debe contestar «Entender antes de hacer» al instante, sin buscar archivos. Si no, mira «Errores comunes».
+7. **Entrevista.** Escribe `/adaptar:adaptar-a-mi`. Debe preguntar «¿Cómo te llamo?». Después te deja elegir respuestas cortas o con detalle.
 8. **Aprender.** Para aprender a usar la app, escribe: enséñame a usar la app
 
 ## Errores comunes
 
 | Qué ves | Qué hacer |
 |---|---|
-| No sabe la regla 20 | Falta el paso 1, o no cerraste la app con Cmd+Q. |
+| No sabe la regla 1 | Falta el paso 1, o no cerraste la app con Cmd+Q. |
 | `claude: command not found` | Repite el paso 2, abre Terminal nueva y reinicia la app. |
 | Tu CEO dice que falta Python | Haz el paso 1, cierra la app con Cmd+Q y ábrela. |
 | Sin pestaña Code, o app vieja | Menú Claude, Check for Updates. |

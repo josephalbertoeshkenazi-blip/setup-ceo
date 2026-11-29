@@ -23,15 +23,15 @@ irm https://claude.ai/install.ps1 | iex
 6. **Plugins.** En Claude, barra izquierda: **Plugins**, **Add**, **Add marketplace**, **Add from a repository**. En **URL** escribe `josephalbertoeshkenazi-blip/setup-ceo` y pulsa **Sync** (si avisa, es de confianza). Ahí mismo pulsa instalar en cada uno: ceo-base, adaptar, actualizaciones y seguridad.  
    Si no los encuentras, escribe esto en el chat de la app (no en PowerShell):  
    **Instala setup-ceo: corre claude plugin marketplace add josephalbertoeshkenazi-blip/setup-ceo y después instala ceo-base, adaptar, actualizaciones y seguridad de ese marketplace.**
-7. **Prueba.** Abre una sesión nueva y escribe `¿cuál es tu regla 20?` Debe contestar «Modo no molestar» al instante, sin buscar archivos. Si no, mira «Errores comunes».
-8. **Entrevista.** Escribe `/adaptar:adaptar-a-mi`. Debe preguntar «¿Qué tanto sabes de tecnología?».
+7. **Prueba.** Abre una sesión nueva y escribe `¿cuál es tu regla 1?` Debe contestar «Entender antes de hacer» al instante, sin buscar archivos. Si no, mira «Errores comunes».
+8. **Entrevista.** Escribe `/adaptar:adaptar-a-mi`. Debe preguntar «¿Cómo te llamo?». Después te deja elegir respuestas cortas o con detalle.
 9. **Aprender.** Para aprender a usar la app, escribe: enséñame a usar la app
 
 ## Errores comunes
 
 | Qué ves | Qué hacer |
 |---|---|
-| No sabe la regla 20 | Falta Git, o no cerraste la app del todo (paso 4). |
+| No sabe la regla 1 | Falta Git, o no cerraste la app del todo (paso 4). |
 | `claude` o `git` «no se reconoce» | Repite los pasos 3 y 1, abre PowerShell nuevo y reinicia la app. |
 | `winget` «no se reconoce» | Instala «App Installer» desde Microsoft Store. |
 | Se abre Microsoft Store con `python` | Ciérrala, no es Python. Paso 2. |

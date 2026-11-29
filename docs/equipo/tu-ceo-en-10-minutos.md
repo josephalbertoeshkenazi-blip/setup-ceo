@@ -20,6 +20,6 @@ Nunca escribas contraseñas en la sesión. Y él no envía nada importante a otr
 ## 6. Cinco frases útiles
 - «actualízate»: baja la última versión de tu CEO.
 - «¿qué tienes pendiente?»: te cuenta qué falta.
-- «no molestar»: trabaja callado hasta que lo llames.
+- «dile a Joseph ...»: te muestra una nota sin datos personales y solo la manda con tu «envíalo».
 - «acuérdate de esto: ...»: guarda lo que le digas.
 - «enséñame a usar la app»: te guía paso a paso.

@@ -11,7 +11,7 @@ Son personas inventadas, para que veas cómo se siente. En todas pasa lo mismo: 
 **Qué arma.**
 - Sus reglas: tono amable y corto, siempre en español, nada de tecnicismos.
 - Su memoria: tipos de pasteles, días de más trabajo, qué le molesta de los pedidos de última hora.
-- El asesor de negocios, porque tiene un negocio (precios, proveedores, descuentos).
+- Una forma de trabajar pensada para un negocio: te recomienda y arma contigo precios, proveedores y descuentos.
 
 **Tres cosas para pedir el primer día.**
 1. "Un cliente me escribió que su pastel llegó con la crema aplastada. Escríbeme una respuesta amable." Claude te la muestra escrita y **espera tu "envíalo"**. Tú la copias y la mandas, o, si conectaste tu correo en Claude, le dices que la mande.

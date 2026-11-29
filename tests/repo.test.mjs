@@ -54,3 +54,19 @@ test('ningún archivo de texto tiene fin de línea CRLF', () => {
   const con = archivos.filter((f) => readFileSync(join(raiz, f), 'utf8').includes('\r'));
   assert.deepEqual(con, []);
 });
+
+test('README bajo 6000 caracteres', () => {
+  for (const r of ['README.md', 'README.en.md']) {
+    const n = [...readFileSync(join(raiz, r), 'utf8')].length;
+    assert.ok(n < 6000, `${r}: ${n} caracteres`);
+  }
+});
+
+test('README, NOTICE, SECURITY y docs no nombran piezas que se quitaron', () => {
+  const quitadas = /gstack|graphify|hyperframes|claude-video-vision|caveman|ponytail|vibesec|programar|negocios|avisos|sugerencias|sugerir-mejora|ceo-base:auditor|nueva-cabeza|Nivel técnico/i;
+  const archivos = ['README.md', 'README.en.md', 'NOTICE.md', 'SECURITY.md'];
+  for (const d of ['docs', 'docs/equipo']) {
+    for (const f of readdirSync(join(raiz, d))) if (f.endsWith('.md')) archivos.push(`${d}/${f}`);
+  }
+  for (const f of archivos) assert.doesNotMatch(readFileSync(join(raiz, f), 'utf8'), quitadas, f);
+});

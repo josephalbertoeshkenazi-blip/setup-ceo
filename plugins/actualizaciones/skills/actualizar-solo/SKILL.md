@@ -49,7 +49,7 @@ Si la versión nueva le falló y pide volver atrás, las actualizaciones **se qu
 
 1. Corre `auto.sh prender`. Si imprime `OMITIDO: ...`, mira "Si no se pudo cambiar".
 2. Dile: quien mantiene el setup-ceo pone la versión anterior de vuelta para todos los dueños a la vez. Cuando salga, le llega sola, o al momento si dice "actualízate".
-3. Ofrécele armar el mensaje para esa persona con lo que falló, con `/sugerencias:sugerir-mejora`.
+3. Ofrécele armar el mensaje para esa persona con lo que falló: que te diga «dile a Joseph ...» y tú preparas la nota, sin datos personales, y la mandas solo con su «envíalo».
 4. Si además quiere que no cambie nada más, es otra decisión ("no te actualices solo"). Avísale en una línea que con las actualizaciones apagadas el arreglo no llegará solo.
 
 No intentes instalar una versión vieja con comandos: no es confiable.

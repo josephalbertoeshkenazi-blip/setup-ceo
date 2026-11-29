@@ -11,7 +11,7 @@ These are made-up people, so you can see how it feels. In all of them the same t
 **What it sets up.**
 - Her rules: friendly and short tone, always in Spanish, no technical words.
 - Her memory: cake types, busy days, what bothers her about last-minute orders.
-- The business advisor, because she has a business (prices, suppliers, discounts).
+- A way of working fit for a business: it recommends and builds with you prices, suppliers and discounts.
 
 **Three things to ask on day one.**
 1. "A customer wrote that their cake arrived with squashed cream. Write me a kind reply." Claude shows it written and **waits for your "envíalo"**. You copy and send it, or, if you connected your email in Claude, you tell it to send it.

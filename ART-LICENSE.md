@@ -6,7 +6,7 @@ The code in this repository is MIT (see `LICENSE`). The art is not.
 
 ## What counts as art
 
-- The Avisos characters, icons and app images, including `docs/avisos-demo.png`.
+- The Avisos characters, icons and app images (removed from the setup in 2.5; published releases keep their license).
 - The Avisos app package (`avisos-para-amigos.zip`, published as a GitHub Release) and the artwork inside it.
 
 ## What you may do
