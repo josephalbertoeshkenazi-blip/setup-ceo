@@ -11,6 +11,8 @@ Esta skill la haces tú, en esta conversación, porque cada arreglo necesita el 
 
 Los scripts viven en `${CLAUDE_PLUGIN_ROOT}/scripts/`: `revisar.sh` (solo mira), `arreglar.sh` (arreglos sin clave de administrador) y `admin.sh` (arreglos con clave, en la ventana de macOS). Los tres guardan todo en `~/.claude/mi-perfil/seguridad/`. Habla en el idioma del dueño, sin jerga.
 
+Si es una app con datos de personas (inicios de sesión, pagos, clientes), sigue `${CLAUDE_PLUGIN_ROOT}/app-con-datos.md`.
+
 ## En Windows
 Si la computadora es Windows (los scripts lo detectan solos y hacen falta Git for Windows), todo funciona igual, con estas diferencias. Díselas al dueño en palabras simples, sin jerga:
 - **Se revisa de verdad (solo lectura, con PowerShell):** si el disco está cifrado (BitLocker), el firewall en las tres redes (Dominio, Privada y Pública), si una política apaga las actualizaciones, quién es administrador, la cuenta de invitado, si hay antivirus (Microsoft Defender u otro), las reglas de Claude para no leer `.env`, `~/.ssh` y `~/.aws`, las claves guardadas en texto (también en OneDrive y en el historial de PowerShell) y las conversaciones guardadas.

@@ -1084,3 +1084,18 @@ testMac('admin.sh (cierre 4): si la persona cancela la ventana, no se ve el erro
     assert.match(r.todo, /No se hizo el cambio|cancelaste/i, r.todo);
   } finally { e.limpiar(); }
 });
+
+// ---------- guía para apps con datos reales (2.5) ----------
+test('app-con-datos existe, nombra settings.local.json, RLS y /security-review, dice que /security-review solo ve lo pendiente, sin emojis', () => {
+  const t = leerP('app-con-datos.md');
+  assert.ok(t.length < 4000, `muy larga: ${t.length} caracteres`);
+  for (const s of ['.gitignore', '.env', '.claude/settings.local.json', 'RLS', 'get_advisors', '/complementos:instalar-complementos supabase-agent-skills',
+    '/security-review', 'seguridad:guardia']) assert.ok(t.includes(s), `falta ${s}`);
+  assert.match(t, /\/security-review[^\n]*(solo|únicamente)[^\n]*(pendiente|no (se )?(han|ha) guardado)|(solo|únicamente)[^\n]*pendiente[^\n]*\/security-review/i, 'no dice que /security-review solo ve lo pendiente');
+  assert.match(t, /revisión completa|revise todo el código|revisión de todo/i);
+  assert.doesNotMatch(t, /\p{Extended_Pictographic}/u, 'emoji');
+  assert.doesNotMatch(t, /agentes|infraestructura|\bhook\b|\bplugin\b/i, 'jerga');
+  assert.doesNotMatch(t, /ghp_|api[_-]?key/i);
+  const skill = leerP('skills/revisar-mi-seguridad/SKILL.md');
+  assert.match(skill, /si es una app con datos de personas, sigue `\$\{CLAUDE_PLUGIN_ROOT\}\/app-con-datos\.md`|app-con-datos\.md/);
+});
