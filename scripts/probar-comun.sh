@@ -4,7 +4,7 @@
 
 PLUGINS_BASE="ceo-base adaptar complementos seguridad actualizaciones"
 MERCADO="setup-ceo"
-CABECERA="# Forma de trabajar (setup-ceo, capa base)"
+CABECERA="# Forma de trabajar (setup-ceo)"
 
 avisar() { echo "[probar] $*"; }
 fallar() { echo "[probar] FALLO: $*" >&2; exit 1; }

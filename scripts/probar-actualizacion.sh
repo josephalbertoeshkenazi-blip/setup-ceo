@@ -44,6 +44,9 @@ avisar "plugins que existían en $VIEJO: $PLUGINS_BASE (de $PLUGINS_TODOS)"
 
 agregar_mercado "$RAMA"
 instalar_base
+RETIRADOS_VIEJO=$(PLUGINS_BASE="negocios avisos programar sugerencias" plugins_base_en "$VIEJO")
+for p in $RETIRADOS_VIEJO; do claude plugin install "$p@$MERCADO" || fallar "no pude instalar $p"; done
+avisar "retirados instalados en el viejo: ${RETIRADOS_VIEJO:-ninguno}"
 avisar "--- instalado el viejo ($VIEJO)"
 verificar_versiones "$VIEJO"
 
@@ -92,9 +95,17 @@ fi
 if [ -n "$salida" ] && ! printf '%s' "$salida" | grep -qi 'se actualizó (de'; then
   fallar "tras actualizar, el aviso dijo algo inesperado: $salida"
 fi
+AJ="$CASA/.claude/settings.json"
+SUMA_AJ=$(suma_de "$AJ" 2>/dev/null) || SUMA_AJ="sin-archivo"
 salida=$(salida_novedades) || exit 1
 [ -z "$salida" ] || fallar "la segunda corrida del aviso debía salir vacía y dijo: $salida"
 [ -f "$PERFIL" ] || fallar "la actualización borró mi-perfil/ceo.md"
 [ "$(suma_de "$PERFIL")" = "$SUMA_PERFIL" ] || fallar "la actualización cambió mi-perfil/ceo.md"
 avisar "mi-perfil/ceo.md intacto"
+if grep -Eq '"(negocios|avisos|programar|sugerencias)@'"$MERCADO"'"[[:space:]]*:[[:space:]]*true' "$AJ"; then fallar "siguen encendidos retirados: $(grep -Eo '"(negocios|avisos|programar|sugerencias)@[^"]*"[[:space:]]*:[[:space:]]*[a-z]+' "$AJ" | tr '\n' ' ')"; fi
+avisar "enabledPlugins: $(grep -Eo '"[a-z-]+@'"$MERCADO"'"[[:space:]]*:[[:space:]]*[a-z]+' "$AJ" | tr '\n' ' ')"
+[ -z "$RETIRADOS_VIEJO" ] || [ -f "$AJ.antes-de-setup-ceo" ] || fallar "falta el respaldo settings.json.antes-de-setup-ceo"
+M=$(find "$CASA/.claude/plugins/data" -name limpieza-2.5 2>/dev/null | head -1); [ -n "$M" ] || fallar "no quedó la marca limpieza-2.5"
+[ "$(suma_de "$AJ" 2>/dev/null || echo sin-archivo)" = "$SUMA_AJ" ] || fallar "el segundo arranque cambió settings.json"
+avisar "marca: $M; respaldo: $([ -f "$AJ.antes-de-setup-ceo" ] && echo si || echo no); settings.json no cambió en el segundo arranque"
 avisar "ACTUALIZACION OK ($VIEJO -> $NUEVO)"
