@@ -108,8 +108,13 @@ motivo_prohibido() {
   esac
 }
 
+# El comando lleva escrita la carpeta de Claude ya convertida (en Windows, /c/Users/...): así corre en una
+# terminal nueva aunque CLAUDE_CONFIG_DIR no esté puesta o venga como C:\..., que Git Bash no convierte solo.
+# La carpeta de la versión se busca al correrlo (ls -dt), porque cambia cuando el plugin se actualiza.
 como_deshacer() { # id
-  printf 'bash "$(ls -dt "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"/plugins/cache/*/equipo-ia/*/scripts 2>/dev/null | head -1)/equipo.sh" deshacer %s' "$1"
+  local q  # entre comillas simples; una comilla simple adentro queda como '\''
+  q="'$(printf '%s' "$CONF" | sed "s/'/'\\\\''/g")'"
+  printf 'CLAUDE_CONFIG_DIR=%s bash "$(ls -dt %s/plugins/cache/*/equipo-ia/*/scripts 2>/dev/null | head -1)/equipo.sh" deshacer %s' "$q" "$q" "$1"
 }
 
 iguales() { # a b: byte por byte

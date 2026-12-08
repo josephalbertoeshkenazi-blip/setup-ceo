@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, symlinkSync, cpSync, chmodSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, symlinkSync, copyFileSync, chmodSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -28,6 +28,17 @@ const idDe = (out) => out.match(/Cambio (\d{8}-\d{6}-\d+) anotado/)?.[1];
 const lineas = (f) => (existsSync(f) ? leer(f).split('\n').filter(Boolean) : []);
 const json = (f) => lineas(f).map((l) => JSON.parse(l));
 
+// cpSync de Node 22 en Windows puede no copiar nada a una carpeta con acento (José Pérez): se copia archivo
+// por archivo, igual que en windows-seguridad.test.mjs, y se comprueba que llegó.
+function copiarPlugin(destino, origen = P) {
+  mkdirSync(destino, { recursive: true });
+  for (const e of readdirSync(origen, { withFileTypes: true })) {
+    if (e.isDirectory()) copiarPlugin(join(destino, e.name), join(origen, e.name));
+    else copyFileSync(join(origen, e.name), join(destino, e.name));
+  }
+  if (origen === P) assert.ok(existsSync(join(destino, 'scripts', 'equipo.sh')), `no se copió el plugin a ${destino}`);
+}
+
 // Todos los bytes posibles, más un fin de línea de Windows: si algo se convierte en el camino, la prueba lo ve.
 const BYTES = Buffer.concat([Buffer.from(Array.from({ length: 256 }, (_, i) => i)), Buffer.from('línea\r\nñandú\n', 'utf8')]);
 
@@ -41,7 +52,7 @@ test('cambio y deshacer: el archivo vuelve byte por byte, en una carpeta con esp
   assert.equal(r.rc, 0, r.todo);
   const id = idDe(r.out);
   assert.ok(id, r.out);
-  assert.match(r.out, /Para deshacer: bash .*equipo\.sh" deshacer \d{8}-\d{6}-\d+/);
+  assert.match(r.out, /Para deshacer: CLAUDE_CONFIG_DIR='[^\n]*José Pérez\/\.claude' bash .*equipo\.sh" deshacer \d{8}-\d{6}-\d+/);
   assert.ok(readFileSync(join(c.eq, 'respaldos', id, 'original')).equals(BYTES), 'el respaldo no es idéntico');
 
   writeFileSync(f, 'editado por el equipo\n');
@@ -138,7 +149,7 @@ test('se niega a tocar el perfil (mi-perfil), con cualquier forma de escribir la
 test('se niega a tocar los archivos del propio equipo, su registro y los settings', () => {
   const c = casa();
   const cache = join(c.conf, 'plugins', 'cache', 'setup-ceo', 'equipo-ia', '2.5.0');
-  cpSync(P, cache, { recursive: true });
+  copiarPlugin(cache);
   const agentesUsuario = join(c.conf, 'agents');
   mkdirSync(agentesUsuario, { recursive: true });
   writeFileSync(join(c.conf, 'settings.json'), '{}\n');
@@ -211,14 +222,14 @@ test('todo vive en la carpeta de Claude de quien lo corre (CLAUDE_CONFIG_DIR si 
 test('el comando para deshacer que se anota funciona aunque cambie la carpeta de la versión', () => {
   const c = casa();
   const vieja = join(c.conf, 'plugins', 'cache', 'setup-ceo', 'equipo-ia', '2.5.0');
-  cpSync(P, vieja, { recursive: true });
+  copiarPlugin(vieja);
   const f = join(c.home, 'regla.md');
   writeFileSync(f, 'antes\n');
   const r = spawnSync(BASH, [join(vieja, 'scripts', 'equipo.sh'), 'cambio', f, 'x', 'https://x.test, 2026-12-01'], { encoding: 'utf8', env: c.env });
   assert.equal(r.status, 0, r.stderr);
   writeFileSync(f, 'después\n');
   // Llega una versión nueva del plugin; la carpeta vieja ya no existe.
-  cpSync(P, join(c.conf, 'plugins', 'cache', 'setup-ceo', 'equipo-ia', '2.6.0'), { recursive: true });
+  copiarPlugin(join(c.conf, 'plugins', 'cache', 'setup-ceo', 'equipo-ia', '2.6.0'));
   spawnSync(BASH, ['-c', 'rm -r -- "$1"', '_', aPosix(vieja)]);
   assert.ok(!existsSync(vieja));
   const cmd = json(c.log)[0].deshacer;
@@ -266,6 +277,47 @@ test('Windows: una ruta C:\\... se entiende (Git Bash con cygpath)', { skip: esW
   const d = spawnSync(BASH, [S, 'deshacer', idDe(r.stdout)], { encoding: 'utf8', env });
   assert.equal(d.status, 0, d.stdout + d.stderr);
   assert.equal(leer(f), 'reglas\n');
+});
+
+// En Git Bash, $HOME llega ya convertido (/c/Users/...), pero CLAUDE_CONFIG_DIR llega tal cual (C:\Users\...).
+// El comando para deshacer que queda anotado tiene que correr igual, en una terminal nueva, sin esa variable.
+test('Windows: con CLAUDE_CONFIG_DIR en forma C:\\..., el comando anotado para deshacer corre en bash', { skip: esWindows ? 'en Windows lo cubre la próxima corrida de CI con rutas reales' : false }, () => {
+  const raizC = join(mkdtempSync(join(tmpdir(), 'unidad-')), 'c');
+  const confWin = 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\José Pérez\\Config Claude';
+  const conf = join(raizC, 'Users', 'RUNNER~1', 'AppData', 'Local', 'Temp', 'José Pérez', 'Config Claude');
+  copiarPlugin(join(conf, 'plugins', 'cache', 'setup-ceo', 'equipo-ia', '2.5.0'));
+  const c = casa();
+  const herr = mkdtempSync(join(tmpdir(), 'cygpath-'));
+  writeFileSync(join(herr, 'cygpath'), `#!/bin/bash\n[ "$1" = -u ] && shift\np="\${1#?:}"\nprintf '%s\\n' "${raizC}\${p//\\\\//}"\n`);
+  chmodSync(join(herr, 'cygpath'), 0o755);
+  const env = fingirWindows({ ...c.env, PATH: `${herr}:${c.env.PATH}`, CLAUDE_CONFIG_DIR: confWin });
+  const f = join(c.home, 'reglas.md');
+  writeFileSync(f, 'antes\n');
+  const r = spawnSync(BASH, [join(conf, 'plugins', 'cache', 'setup-ceo', 'equipo-ia', '2.5.0', 'scripts', 'equipo.sh'), 'cambio', f, 'x', 'https://x.test, 2026-12-01'], { encoding: 'utf8', env });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  writeFileSync(f, 'después\n');
+  const cmd = json(join(conf, 'equipo-ia', 'cambios.jsonl'))[0].deshacer;
+  assert.ok(!cmd.includes('C:\\'), `el comando guarda una ruta de Windows que bash no entiende: ${cmd}`);
+  const { CLAUDE_CONFIG_DIR: _, ...sinVariable } = env;
+  const d = spawnSync(BASH, ['-c', cmd], { encoding: 'utf8', env: sinVariable });
+  assert.equal(d.status, 0, `${cmd}\n${d.stdout}${d.stderr}`);
+  assert.equal(leer(f), 'antes\n');
+});
+
+test('el comando anotado para deshacer aguanta comillas, $ y espacios en la carpeta de Claude', { skip: esWindows ? 'las comillas no son válidas en nombres de carpeta de Windows' : false }, () => {
+  const conf = join(mkdtempSync(join(tmpdir(), 'conf-')), `Mi "Claude" $HOME 'uno' \`dos\``);
+  copiarPlugin(join(conf, 'plugins', 'cache', 'setup-ceo', 'equipo-ia', '2.5.0'));
+  const c = casa({ CLAUDE_CONFIG_DIR: conf });
+  const f = join(c.home, 'reglas.md');
+  writeFileSync(f, 'antes\n');
+  const r = c.correr(['cambio', f, 'x', 'https://x.test, 2026-12-01']);
+  assert.equal(r.rc, 0, r.todo);
+  writeFileSync(f, 'después\n');
+  const cmd = json(c.log)[0].deshacer;
+  const { CLAUDE_CONFIG_DIR: _, ...sinVariable } = c.env;
+  const d = spawnSync(BASH, ['-c', cmd], { encoding: 'utf8', env: sinVariable });
+  assert.equal(d.status, 0, `${cmd}\n${d.stdout}${d.stderr}`);
+  assert.equal(leer(f), 'antes\n');
 });
 
 test('forma del plugin: agentes con modelo, el experto sin herramientas para escribir, sin ganchos ni tareas programadas', () => {
