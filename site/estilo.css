@@ -277,7 +277,6 @@ main section { padding: clamp(64px, 9vw, 136px) var(--pad); }
 
 /* Foco en contenedores sin texto propio: el "›" va al lado */
 .equipos:has(.carrusel:focus-visible)::before { content: '›'; position: absolute; left: 6px; top: -6px; font-weight: 700; font-size: 26px; line-height: 1; }
-.video-marco:has(video:focus-visible) { border-color: var(--texto); }
 .video-cab:has(+ .video-marco video:focus-visible) h2::before { content: '› '; }
 
 /* ---------- Video ---------- */
