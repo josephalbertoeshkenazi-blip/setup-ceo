@@ -25,6 +25,15 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Bajar los videos del release presentacion-media
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download presentacion-media -R "$GITHUB_REPOSITORY" -D site/video --clobber \
+            -p setup-ceo-demo.mp4 -p setup-ceo-demo.en.mp4 -p poster.jpg -p poster.en.jpg
+          for f in setup-ceo-demo.mp4 setup-ceo-demo.en.mp4 poster.jpg poster.en.jpg; do
+            test -s "site/video/$f" || { echo "Falta $f en el release presentacion-media"; exit 1; }
+          done
       - name: Quitar las fuentes que no se publican
         run: rm -rf site/_fuente site/_imagenes
       - uses: actions/upload-pages-artifact@v3

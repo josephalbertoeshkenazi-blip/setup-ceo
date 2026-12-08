@@ -1,3 +1,6 @@
 .DS_Store
 __pycache__/
 *.pyc
+
+# Videos de la presentación: se bajan del release presentacion-media al publicar (ver .github/workflows/pages.yml)
+site/video/*.mp4
