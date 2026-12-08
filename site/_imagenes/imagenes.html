@@ -36,8 +36,9 @@
   /* Credencial: 400x700, fondo transparente, cinta desde el borde de arriba */
   .credw { width: 400px; height: 700px; display: flex; flex-direction: column; align-items: center; padding-right: 8px; }
   .cinta { width: 30px; height: 78px; background: var(--tinta); position: relative; flex: none;
-    background-image: linear-gradient(90deg, transparent 7px, #6d6860 7px, #6d6860 8px, transparent 8px, transparent 22px, #6d6860 22px, #6d6860 23px, transparent 23px); }
-  .argolla { position: absolute; left: 50%; bottom: -26px; translate: -50% 0; width: 38px; height: 42px; border: 5px solid var(--tinta); border-radius: 11px; z-index: 2; box-shadow: 0 0 0 2px #6d6860; }
+    background-image: linear-gradient(90deg, transparent 7px, #6d6860 7px, #6d6860 8px, transparent 8px, transparent 22px, #6d6860 22px, #6d6860 23px, transparent 23px);
+    box-shadow: 0 0 0 2px var(--papel); /* filete papel: la cinta se ve sobre GitHub oscuro */ }
+  .argolla { position: absolute; left: 50%; bottom: -26px; translate: -50% 0; width: 38px; height: 42px; border: 5px solid var(--tinta); border-radius: 11px; z-index: 2; box-shadow: 0 0 0 2px var(--papel); }
   .cred { width: 380px; height: 600px; background: var(--papel); border: 3px solid var(--tinta); border-radius: 14px; box-shadow: 6px 6px 0 var(--tinta); padding: 40px 26px 22px; display: flex; flex-direction: column; position: relative; }
   .agujero { position: absolute; top: 14px; left: 50%; translate: -50% 0; width: 58px; height: 13px; border-radius: 7px; background: var(--mostaza); border: 3px solid var(--tinta); }
   .cred h3 { font-size: 50px; padding-bottom: 10px; border-bottom: 3px solid var(--tinta); }
@@ -119,7 +120,7 @@ const T = {
     cf: 'Cómo funciona', cf_linea: 'Tú hablas con uno solo. Él reparte y vuelve contigo antes de mandar nada.',
     tu: 'Tú', entrevista: '10 min de entrevista', ceo_linea: 'reparte y recuerda', vuelta: '«Lo que entendí» y espera tu «envíalo»',
     cred: {
-      ceo: { nombre: 'El CEO', rol: 'Reparte, recuerda y espera tu «envíalo».', dato: 'nada sale sin tu "envíalo"', img: 'ceo-envialo' },
+      ceo: { nombre: 'El CEO', rol: 'Reparte, recuerda y espera tu «envíalo».', dato: 'nada sale sin tu «envíalo»', img: 'ceo-envialo' },
       ia: { nombre: 'Equipo IA', rol: 'Te dice qué novedad de Claude vale la pena.', dato: 'cambia algo solo con tu sí', img: 'ia', pronto: true },
       diseno: { nombre: 'Equipo de diseño', rol: 'Hace tus páginas y las mide antes de entregar.', dato: 'aprobado a la primera: 7 de 9 <span class="ej">(ejemplo)</span>', img: 'diseno', pronto: true },
     },
@@ -131,7 +132,7 @@ const T = {
     cf: 'How it works', cf_linea: 'You talk to one. It delegates and comes back to you before anything goes out.',
     tu: 'You', entrevista: '10-min interview', ceo_linea: 'delegates and remembers', vuelta: '“What I understood”, then waits for “envíalo”',
     cred: {
-      ceo: { nombre: 'The CEO', rol: 'Delegates, remembers, and waits for your “envíalo”.', dato: 'nothing goes out without "envíalo"', img: 'ceo-envialo' },
+      ceo: { nombre: 'The CEO', rol: 'Delegates, remembers, and waits for your “envíalo”.', dato: 'nothing goes out without “envíalo”', img: 'ceo-envialo' },
       ia: { nombre: 'AI team', rol: 'Tells you which Claude news is worth it.', dato: 'changes things only with your yes', img: 'ia', pronto: true },
       diseno: { nombre: 'Design team', rol: 'Builds your pages and measures them first.', dato: 'approved first try: 7 of 9 <span class="ej">(example)</span>', img: 'diseno', pronto: true },
     },

@@ -14,9 +14,9 @@ const escapar = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;'
 const llavesPlantilla = new Set([...plantilla.matchAll(/\{\{(\w+)\}\}/g)].map((m) => m[1]));
 for (const [idioma, t] of Object.entries(textos)) {
   t.nav_idioma_lower = t.nav_idioma.toLowerCase();
-  const faltan = [...llavesPlantilla].filter((k) => !(k in t));
+  const faltan = [...llavesPlantilla].map((k) => k.replace(/_wbr$/, '')).filter((k) => !(k in t));
   if (faltan.length) throw new Error(`${idioma}: faltan llaves ${faltan.join(', ')}`);
-  let html = plantilla.replace(/\{\{(\w+)\}\}/g, (_, k) => escapar(t[k]));
+  let html = plantilla.replace(/\{\{(\w+)\}\}/g, (_, k) => k.endsWith('_wbr') ? escapar(t[k.slice(0, -4)]).replace(/\/(?!\/)/g, '/<wbr>').replace(/[\w.]+(?:-[\w.]+)+/g, '<span class="sin-corte">$&</span>') : escapar(t[k]));
   html = html.replaceAll('href=".././"', 'href="../"');
   const destino = idioma === 'es' ? join(site, 'index.html') : join(site, idioma, 'index.html');
   mkdirSync(dirname(destino), { recursive: true });
