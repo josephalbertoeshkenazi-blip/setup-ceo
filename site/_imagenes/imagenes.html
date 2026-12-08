@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Fuente de las imágenes del README</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap">
+<style>
+  :root { --mostaza: #E9B23B; --tinta: #141414; --papel: #F6F4EF; --piedra: #E9E7E1; --tinta-2: #4A4740; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: transparent; }
+  body { font-family: 'Satoshi', sans-serif; color: var(--tinta); -webkit-font-smoothing: antialiased; }
+  .d { font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; letter-spacing: -0.01em; line-height: .92; }
+  .m { font-family: 'JetBrains Mono', monospace; }
+  [data-pieza] { display: none; }
+  body[data-ver="hero"] [data-pieza="hero"],
+  body[data-ver="cred"] [data-pieza="cred"],
+  body[data-ver="org"] [data-pieza="org"] { display: block; }
+
+  /* Hero 1280x640 */
+  .hero { width: 1280px; height: 640px; background: var(--mostaza); position: relative; overflow: hidden; padding: 48px 64px; }
+  .hero .marca { font-size: 34px; }
+  .hero .riel { position: absolute; left: 64px; right: 64px; top: 112px; height: 3px; background: var(--tinta); }
+  .hero h1 { font-size: 92px; width: 600px; margin-top: 64px; text-wrap: balance; }
+  .hero .linea { font-size: 24px; font-weight: 700; margin-top: 26px; width: 520px; line-height: 1.3; }
+  .elenco { position: absolute; right: 56px; bottom: 44px; display: flex; gap: 22px; align-items: flex-end; }
+  .elenco figure { display: flex; flex-direction: column; align-items: center; width: 190px; }
+  .elenco .placa { width: 190px; height: 250px; background: var(--papel); border: 3px solid var(--tinta); border-radius: 14px; box-shadow: 6px 6px 0 var(--tinta); display: grid; place-items: center; padding: 18px; }
+  .elenco img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .elenco figcaption { font-size: 30px; margin-top: 16px; white-space: nowrap; }
+  .elenco .pronto { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px; background: var(--tinta); color: var(--papel); padding: 4px 8px; border-radius: 4px; margin-top: 8px; }
+  .elenco figure:nth-child(1) { rotate: -3deg; }
+  .elenco figure:nth-child(2) { rotate: 2deg; margin-bottom: 26px; }
+  .elenco figure:nth-child(3) { rotate: -1.5deg; }
+
+  /* Credencial: 400x700, fondo transparente, cinta desde el borde de arriba */
+  .credw { width: 400px; height: 700px; display: flex; flex-direction: column; align-items: center; padding-right: 8px; }
+  .cinta { width: 30px; height: 78px; background: var(--tinta); position: relative; flex: none;
+    background-image: linear-gradient(90deg, transparent 7px, #6d6860 7px, #6d6860 8px, transparent 8px, transparent 22px, #6d6860 22px, #6d6860 23px, transparent 23px); }
+  .argolla { position: absolute; left: 50%; bottom: -26px; translate: -50% 0; width: 38px; height: 42px; border: 5px solid var(--tinta); border-radius: 11px; z-index: 2; box-shadow: 0 0 0 2px #6d6860; }
+  .cred { width: 380px; height: 600px; background: var(--papel); border: 3px solid var(--tinta); border-radius: 14px; box-shadow: 6px 6px 0 var(--tinta); padding: 40px 26px 22px; display: flex; flex-direction: column; position: relative; }
+  .agujero { position: absolute; top: 14px; left: 50%; translate: -50% 0; width: 58px; height: 13px; border-radius: 7px; background: var(--mostaza); border: 3px solid var(--tinta); }
+  .cred h3 { font-size: 50px; padding-bottom: 10px; border-bottom: 3px solid var(--tinta); }
+  .cred .rol { font-size: 20px; line-height: 1.35; font-weight: 500; margin-top: 12px; }
+  .cred .sello { align-self: flex-start; margin-top: 12px; background: var(--tinta); color: var(--papel); font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 17px; line-height: 1; padding: 7px 10px; border-radius: 4px; rotate: -2deg; }
+  .cred img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; margin: 14px 0 10px; }
+  .cred .dato { font-family: 'JetBrains Mono', monospace; font-size: 18px; line-height: 1.35; border-top: 3px solid var(--tinta); padding-top: 10px; }
+  .cred .ej { color: var(--tinta-2); }
+
+  /* Organigrama 1280x760 sobre papel */
+  .org { width: 1280px; height: 760px; background: var(--papel); border-radius: 24px; border: 3px solid var(--tinta); position: relative; overflow: hidden; }
+  .org h2 { position: absolute; left: 56px; top: 44px; font-size: 64px; }
+  .org .sub { position: absolute; left: 56px; top: 118px; font-size: 21px; color: var(--tinta-2); width: 360px; line-height: 1.35; }
+  .org svg { position: absolute; inset: 0; }
+  .org svg .l { fill: none; stroke: var(--tinta); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+  .nodo { position: absolute; display: flex; flex-direction: column; align-items: center; text-align: center; translate: -50% 0; }
+  .tu { font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 46px; line-height: 1; background: var(--papel); border: 3px solid var(--tinta); border-radius: 10px; padding: 10px 24px 8px; rotate: -2deg; }
+  .placa-r { border-radius: 50%; background: var(--mostaza); border: 3px solid var(--tinta); display: grid; place-items: center; }
+  .placa-r img { width: 72%; height: 72%; object-fit: contain; }
+  .nodo b { font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 36px; line-height: 1; margin-top: 12px; }
+  .nodo small { font-size: 18px; color: var(--tinta-2); margin-top: 6px; }
+  .nodo .pill { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px; color: var(--tinta); border: 2px solid var(--tinta); border-radius: 999px; padding: 3px 10px; }
+  .etq { position: absolute; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 17px; background: var(--papel); padding: 4px 10px; translate: -50% -50%; white-space: nowrap; }
+  .etq.v { white-space: normal; width: 250px; text-align: center; line-height: 1.35; }
+</style>
+</head>
+<body>
+<section data-pieza="hero"><div class="hero">
+  <p class="marca d">setup-ceo</p>
+  <span class="riel"></span>
+  <h1 class="d" data-t="h1"></h1>
+  <p class="linea" data-t="linea"></p>
+  <div class="elenco">
+    <figure><span class="placa"><img src="../img/ceo-envialo.webp" alt=""></span><figcaption class="d" data-t="ceo"></figcaption></figure>
+    <figure><span class="placa"><img src="../img/ia.webp" alt=""></span><figcaption class="d" data-t="ia"></figcaption><span class="pronto" data-t="pronto"></span></figure>
+    <figure><span class="placa"><img src="../img/diseno.webp" alt=""></span><figcaption class="d" data-t="diseno"></figcaption><span class="pronto" data-t="pronto"></span></figure>
+  </div>
+</div></section>
+
+<section data-pieza="cred"><div class="credw">
+  <span class="cinta"><span class="argolla"></span></span>
+  <article class="cred">
+    <span class="agujero"></span>
+    <h3 class="d" data-c="nombre"></h3>
+    <p class="rol" data-c="rol"></p>
+    <span class="sello" data-c="pronto"></span>
+    <img data-c="img" alt="">
+    <p class="dato" data-c="dato"></p>
+  </article>
+</div></section>
+
+<section data-pieza="org"><div class="org">
+  <h2 class="d" data-t="cf"></h2>
+  <p class="sub" data-t="cf_linea"></p>
+  <svg width="1280" height="760" viewBox="0 0 1280 760">
+    <defs><marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <path class="l" d="M760 128 V226" marker-end="url(#p)"/>
+    <path class="l" d="M760 446 V508 H560 V556" marker-end="url(#p)"/>
+    <path class="l" d="M760 446 V508 H960 V556" marker-end="url(#p)"/>
+    <path class="l" d="M866 336 C 960 336, 1090 330, 1090 250 S 960 96, 832 96" stroke-dasharray="11 9" marker-end="url(#p)"/>
+  </svg>
+  <div class="nodo" style="left:760px;top:64px"><span class="tu" data-t="tu"></span></div>
+  <span class="etq" style="left:760px;top:176px" data-t="entrevista"></span>
+  <div class="nodo" style="left:760px;top:232px"><span class="placa-r" style="width:206px;height:206px"><img src="../img/ceo-envialo.webp" alt=""></span></div>
+  <div class="nodo" style="left:600px;top:350px;translate:-100% -50%;align-items:flex-end;text-align:right"><b data-t="ceo"></b><small data-t="ceo_linea"></small></div>
+  <span class="etq v" style="left:1090px;top:250px" data-t="vuelta"></span>
+  <div class="nodo" style="left:560px;top:562px"><span class="placa-r" style="width:120px;height:120px"><img src="../img/ia.webp" alt=""></span></div>
+  <div class="nodo" style="left:470px;top:622px;translate:-100% -50%;align-items:flex-end;text-align:right"><b data-t="ia"></b><small class="pill" data-t="pronto"></small></div>
+  <div class="nodo" style="left:960px;top:562px"><span class="placa-r" style="width:120px;height:120px"><img src="../img/diseno.webp" alt=""></span></div>
+  <div class="nodo" style="left:1050px;top:622px;translate:0 -50%;align-items:flex-start;text-align:left"><b data-t="diseno"></b><small class="pill" data-t="pronto"></small></div>
+</div></section>
+
+<script>
+const T = {
+  es: {
+    h1: 'Un equipo de IA que primero te entrevista',
+    linea: 'Gratis y de código abierto, para Claude Code en Mac y Windows.',
+    ceo: 'El CEO', ia: 'Equipo IA', diseno: 'Equipo de diseño', pronto: 'Próximamente',
+    cf: 'Cómo funciona', cf_linea: 'Tú hablas con uno solo. Él reparte y vuelve contigo antes de mandar nada.',
+    tu: 'Tú', entrevista: '10 min de entrevista', ceo_linea: 'reparte y recuerda', vuelta: '«Lo que entendí» y espera tu «envíalo»',
+    cred: {
+      ceo: { nombre: 'El CEO', rol: 'Reparte, recuerda y espera tu «envíalo».', dato: 'nada sale sin tu "envíalo"', img: 'ceo-envialo' },
+      ia: { nombre: 'Equipo IA', rol: 'Te dice qué novedad de Claude vale la pena.', dato: 'cambia algo solo con tu sí', img: 'ia', pronto: true },
+      diseno: { nombre: 'Equipo de diseño', rol: 'Hace tus páginas y las mide antes de entregar.', dato: 'aprobado a la primera: 7 de 9 <span class="ej">(ejemplo)</span>', img: 'diseno', pronto: true },
+    },
+  },
+  en: {
+    h1: 'An AI team that interviews you first',
+    linea: 'Free and open source, for Claude Code on Mac and Windows.',
+    ceo: 'The CEO', ia: 'AI team', diseno: 'Design team', pronto: 'Coming soon',
+    cf: 'How it works', cf_linea: 'You talk to one. It delegates and comes back to you before anything goes out.',
+    tu: 'You', entrevista: '10-min interview', ceo_linea: 'delegates and remembers', vuelta: '“What I understood”, then waits for “envíalo”',
+    cred: {
+      ceo: { nombre: 'The CEO', rol: 'Delegates, remembers, and waits for your “envíalo”.', dato: 'nothing goes out without "envíalo"', img: 'ceo-envialo' },
+      ia: { nombre: 'AI team', rol: 'Tells you which Claude news is worth it.', dato: 'changes things only with your yes', img: 'ia', pronto: true },
+      diseno: { nombre: 'Design team', rol: 'Builds your pages and measures them first.', dato: 'approved first try: 7 of 9 <span class="ej">(example)</span>', img: 'diseno', pronto: true },
+    },
+  },
+};
+const q = new URLSearchParams(location.search);
+const lang = q.get('lang') || 'es';
+const t = T[lang];
+document.documentElement.lang = lang;
+document.body.dataset.ver = q.get('pieza') || 'hero';
+document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t[el.dataset.t]; });
+const c = t.cred[q.get('eq') || 'ceo'];
+const card = document.querySelector('[data-pieza="cred"]');
+card.querySelector('[data-c="nombre"]').textContent = c.nombre;
+card.querySelector('[data-c="rol"]').textContent = c.rol;
+card.querySelector('[data-c="dato"]').innerHTML = c.dato;
+const sello = card.querySelector('[data-c="pronto"]');
+if (c.pronto) sello.textContent = t.pronto; else sello.remove();
+card.querySelector('[data-c="img"]').src = `../img/${c.img}.webp`;
+</script>
+</body>
+</html>

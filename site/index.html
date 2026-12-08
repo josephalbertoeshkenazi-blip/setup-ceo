@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>setup-ceo: un equipo de IA que primero te entrevista</title>
+<meta name="description" content="Plugins gratis y de código abierto para Claude Code. Primero te entrevista 10 minutos y después trabaja como tú.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E9B23B">
+<meta property="og:title" content="setup-ceo: un equipo de IA que primero te entrevista">
+<meta property="og:description" content="Plugins gratis y de código abierto para Claude Code. Primero te entrevista 10 minutos y después trabaja como tú.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="es" href="./">
+<link rel="alternate" hreflang="en" href="en/">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap">
+<link rel="stylesheet" href="estilo.css">
+<script>document.documentElement.classList.replace('no-js','js');</script>
+</head>
+<body>
+<a class="saltar" href="#entrevista">Saltar al contenido</a>
+
+<header class="hero" id="arriba">
+  <nav class="nav" aria-label="setup-ceo">
+    <a class="logo" href="./">setup-ceo</a>
+    <ul>
+      <li class="nav-equipos"><a href="#equipos">Equipos</a></li>
+      <li><a href="#instalar">Instalar</a></li>
+      <li><a href="https://github.com/josephalbertoeshkenazi-blip/setup-ceo">GitHub</a></li>
+      <li><a href="en/" hreflang="en" lang="en" aria-label="Read in English">EN</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero-grid">
+    <div class="hero-texto">
+      <h1>Un equipo de IA que primero te entrevista</h1>
+      <p class="hero-linea">No es una lista de prompts: es un equipo que primero te entrevista y después trabaja como tú.</p>
+      <p class="hero-nota">Gratis y de código abierto. Para Claude Code en Mac y Windows.</p>
+    </div>
+
+    <section class="equipos" id="equipos" aria-labelledby="equipos-h">
+      <h2 class="solo-lector" id="equipos-h">Los equipos</h2>
+      <div class="carrusel" tabindex="0" role="group" aria-label="Credenciales de los equipos, desliza para ver las tres">
+        <div class="badge" data-badge style="--r:-3deg;--cinta:var(--cinta-1)">
+          <span class="cinta" aria-hidden="true"><span class="argolla"></span></span>
+          <article class="cred">
+            <span class="agujero" aria-hidden="true"></span>
+            <h3>El CEO</h3>
+            <p class="rol">Reparte, recuerda y espera tu «envíalo».</p>
+            <img src="img/ceo-envialo.webp" width="720" height="672" alt="Un archivador de dos cajones con cara, sostiene un sobre" decoding="async">
+            <p class="dato">nada sale sin tu &quot;envíalo&quot;</p>
+          </article>
+        </div>
+        <div class="badge" data-badge style="--r:2deg;--cinta:var(--cinta-2)">
+          <span class="cinta" aria-hidden="true"><span class="argolla"></span></span>
+          <article class="cred">
+            <span class="agujero" aria-hidden="true"></span>
+            <h3>Equipo IA</h3>
+            <p class="rol">Te dice qué novedad de Claude vale la pena.</p>
+            <span class="sello">Próximamente</span>
+            <img src="img/ia.webp" width="720" height="716" alt="Un radio de bolsillo con antena levanta un dedo" decoding="async">
+            <p class="dato">cambia algo solo con tu sí</p>
+          </article>
+        </div>
+        <div class="badge" data-badge style="--r:-1.5deg;--cinta:var(--cinta-3)">
+          <span class="cinta" aria-hidden="true"><span class="argolla"></span></span>
+          <article class="cred">
+            <span class="agujero" aria-hidden="true"></span>
+            <h3>Equipo de diseño</h3>
+            <p class="rol">Hace tus páginas y las mide antes de entregar.</p>
+            <span class="sello">Próximamente</span>
+            <img src="img/diseno.webp" width="477" height="720" alt="Un lápiz camina con una regla en la mano" decoding="async">
+            <p class="dato">aprobado a la primera: 7 de 9 <span class="ejemplo">(ejemplo)</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="barra" data-copiar>
+    <p class="barra-etiqueta" id="barra-1">Pega esta línea en Claude Code</p>
+    <div class="barra-caja">
+      <code class="barra-texto" aria-labelledby="barra-1">Instala https://github.com/josephalbertoeshkenazi-blip/setup-ceo siguiendo su README.</code>
+      <button type="button" class="btn-copiar" data-ok="Copiado" data-fallo="Selecciónalo y copia"><span>Copiar</span></button>
+    </div>
+    <p class="aviso-copia" role="status" aria-live="polite"></p>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="entrevista" id="entrevista" aria-labelledby="ent-q">
+    <div class="ent-grid">
+      <div class="ent-texto">
+        <h2 class="ent-pregunta" id="ent-q">¿A qué te dedicas, en una frase?</h2>
+        <p class="ent-respuesta" data-tecleo><span class="ficha"><span class="t-hecho">Tengo una panadería y los pedidos me llegan por WhatsApp, casi siempre de noche.</span><span class="cursor" aria-hidden="true"></span><span class="t-resto" aria-hidden="true"></span></span></p>
+        <p class="ent-paso"><span class="paso-num">1 de 4</span><span class="barras" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span></p>
+      </div>
+      <div class="ent-escena">
+        <div class="placa">
+          <div class="ceo-escucha">
+            <img src="img/ceo-escucha.webp" width="513" height="720" alt="El CEO, un archivador con cara, escucha y anota en su libreta" decoding="async">
+            <svg class="garabatos" viewBox="0 0 100 60" aria-hidden="true">
+              <path pathLength="1" d="M6 12 C 18 6, 26 18, 38 11 S 58 8, 70 12 S 86 9, 94 11"/>
+              <path pathLength="1" d="M6 30 C 16 25, 24 35, 36 29 S 54 26, 66 30"/>
+              <path pathLength="1" d="M6 48 C 14 43, 22 52, 32 47 S 48 45, 58 48 S 74 45, 84 48"/>
+            </svg>
+            <span class="cajon" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="perfil" aria-label="mi-perfil/ceo.md">
+          <p class="perfil-t">mi-perfil/ceo.md <span class="perfil-ok">guardado</span></p>
+          <dl>
+            <div><dt>Trabajo</dt><dd>panadería propia</dd></div>
+            <div><dt>Pedidos</dt><dd>por WhatsApp, de noche</dd></div>
+            <div><dt>Ayuda</dt><dd>contestar pedidos y precios</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <p class="ent-pie">Así empieza. Diez minutos, una pregunta a la vez, y tu perfil queda guardado en tu computadora. <button type="button" class="ent-otra" hidden>Otra vez</button></p>
+  </section>
+
+  <section class="video" aria-labelledby="video-t">
+    <div class="video-cab">
+      <h2 id="video-t">Un minuto con tu CEO</h2>
+      <p>De la entrevista a un mensaje que espera tu «envíalo».</p>
+    </div>
+    <figure class="video-marco">
+      <video controls muted loop playsinline preload="metadata" width="1920" height="1080" poster="video/poster.jpg" aria-label="Video sin voz: la entrevista a una panadería, el perfil que se archiva y un mensaje que espera tu «envíalo»." data-video>
+        <source src="video/setup-ceo-demo.mp4" type="video/mp4">
+      </video>
+    </figure>
+  </section>
+
+  <section class="antes" aria-labelledby="ad-t">
+    <div class="sec-cab">
+      <h2 id="ad-t">Lo mismo, con y sin entrevista</h2>
+      <p>Datos inventados. La diferencia es que ya te conoce.</p>
+    </div>
+    <div class="casos" role="tablist" aria-label="Elige un caso">
+      <button type="button" role="tab" id="tab-1" aria-controls="caso-1" aria-selected="true">Panadería</button>
+      <button type="button" role="tab" id="tab-2" aria-controls="caso-2" aria-selected="false" tabindex="-1">Estudiante</button>
+      <button type="button" role="tab" id="tab-3" aria-controls="caso-3" aria-selected="false" tabindex="-1">Papá</button>
+    </div>
+    <div class="caso" role="tabpanel" id="caso-1" aria-labelledby="tab-1">
+      <p class="pide"><span class="quien">Tú</span> Contéstale a una clienta que pregunta precios de tortas.</p>
+      <div class="lados">
+        <div class="lado sin"><p class="lado-t">Claude sin setup</p><p class="resp">¡Claro! Aquí tienes una respuesta profesional: «Estimada clienta, agradecemos su interés en nuestros productos. Nuestros precios varían según el tamaño y el diseño…»</p></div>
+        <div class="lado con"><p class="lado-t">Con setup-ceo</p><p class="entendi"><b>Lo que entendí:</b> Clienta nueva por WhatsApp. Tú tuteas y escribes corto. Tus precios están en tu perfil.</p><p class="resp">¡Hola! La de 8 porciones sale en $28 y la de 12 en $38. ¿Para qué día la quieres?</p><p class="espera">Espera tu «envíalo»</p></div>
+      </div>
+    </div>
+    <div class="caso" role="tabpanel" id="caso-2" aria-labelledby="tab-2" hidden>
+      <p class="pide"><span class="quien">Tú</span> Ayúdame con el ensayo de historia.</p>
+      <div class="lados">
+        <div class="lado sin"><p class="lado-t">Claude sin setup</p><p class="resp">¡Por supuesto! Aquí tienes un ensayo completo de 1.000 palabras sobre la Revolución Francesa…</p></div>
+        <div class="lado con"><p class="lado-t">Con setup-ceo</p><p class="entendi"><b>Lo que entendí:</b> Es para el viernes, 800 palabras, con fuentes. Quieres que te guíe, no que lo escriba yo.</p><p class="resp">Te propongo un esquema de 4 partes. Tú escribes la primera hoy y yo te la reviso.</p><p class="espera">Espera tu «envíalo»</p></div>
+      </div>
+    </div>
+    <div class="caso" role="tabpanel" id="caso-3" aria-labelledby="tab-3" hidden>
+      <p class="pide"><span class="quien">Tú</span> Organiza la semana de los niños.</p>
+      <div class="lados">
+        <div class="lado sin"><p class="lado-t">Claude sin setup</p><p class="resp">¡Claro! Aquí tienes un horario semanal genérico: lunes, tareas de 4 a 5; martes, actividad extracurricular…</p></div>
+        <div class="lado con"><p class="lado-t">Con setup-ceo</p><p class="entendi"><b>Lo que entendí:</b> Fútbol martes y jueves, natación el sábado. Los lunes recoges tú.</p><p class="resp">Borrador para el chat de la familia, con quién lleva a quién cada día.</p><p class="espera">Espera tu «envíalo»</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="como" id="como" aria-labelledby="cf-t">
+    <div class="sec-cab">
+      <h2 id="cf-t">Cómo funciona</h2>
+      <p>Tú hablas con uno solo. Él reparte y vuelve contigo antes de mandar nada.</p>
+    </div>
+    <div class="org" data-org>
+      <svg class="org-lineas" aria-hidden="true"><defs><marker id="punta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg>
+      <div class="nodo n-tu" data-n="tu"><span class="tu">Tú</span></div>
+      <p class="org-etq e-entrevista" data-n="lbl">10 min de entrevista</p>
+      <div class="nodo n-ceo" data-n="ceo"><span class="placa-r"><img src="img/ceo-envialo.webp" width="720" height="672" alt="" loading="lazy" decoding="async"></span><b>El CEO</b><small>reparte y recuerda</small></div>
+      <p class="org-etq e-vuelta" data-n="ret">«Lo que entendí» y espera tu «envíalo»</p>
+      <div class="nodo n-ia" data-n="ia"><span class="placa-r"><img src="img/ia.webp" width="720" height="716" alt="" loading="lazy" decoding="async"></span><b>Equipo IA</b><small class="pill">Próximamente</small></div>
+      <div class="nodo n-dis" data-n="dis"><span class="placa-r"><img src="img/diseno.webp" width="477" height="720" alt="" loading="lazy" decoding="async"></span><b>Equipo de diseño</b><small class="pill">Próximamente</small></div>
+    </div>
+  </section>
+
+  <section class="instalar" id="instalar" aria-labelledby="in-t">
+    <div class="sec-cab"><h2 id="in-t">Instalar en 3 pasos</h2></div>
+    <ol class="pasos">
+      <li><span class="num" aria-hidden="true">1</span><h3>Copia la línea</h3><p>Es una sola. Claude lee el README y hace el resto.</p>
+        <div class="mini" data-copiar><code class="barra-texto">Instala https://github.com/josephalbertoeshkenazi-blip/setup-ceo siguiendo su README.</code><button type="button" class="btn-copiar" data-ok="Copiado" data-fallo="Selecciónalo y copia"><span>Copiar</span></button><p class="aviso-copia" role="status" aria-live="polite"></p></div></li>
+      <li><span class="num" aria-hidden="true">2</span><h3>Pégala en Claude Desktop</h3><p>Pestaña «Code», sesión local, en una carpeta vacía. Pide permiso para cada comando.</p></li>
+      <li><span class="num" aria-hidden="true">3</span><h3>Escribe la entrevista</h3><p>En una sesión nueva:</p>
+        <div class="mini" data-copiar><code class="barra-texto">/adaptar:adaptar-a-mi</code><button type="button" class="btn-copiar" data-ok="Copiado" data-fallo="Selecciónalo y copia"><span>Copiar</span></button><p class="aviso-copia" role="status" aria-live="polite"></p></div></li>
+    </ol>
+    <p class="otras"><a class="enlace" href="https://github.com/josephalbertoeshkenazi-blip/setup-ceo/blob/main/docs/instalar.md">Windows, Terminal y la lista de permisos <span aria-hidden="true">→</span></a></p>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-t">
+    <div class="sec-cab"><h2 id="faq-t">Preguntas</h2></div>
+    <div class="faq-lista">
+      <details><summary>¿Cuesta algo?</summary><p>El setup es gratis y de código abierto (licencia MIT). Lo que sí necesitas es un plan de Claude que incluya Claude Code: Pro, Max, Ultra, Team o Enterprise. El plan gratis no lo incluye.</p></details>
+      <details><summary>¿Necesito saber programar?</summary><p>No. Pegas una línea, dices que sí a los comandos que te pide y contestas la entrevista hablando normal. Si programas, también hay piezas para ti.</p></details>
+      <details><summary>¿Funciona en Windows?</summary><p>Sí, en Windows 10 y 11, con Git for Windows instalado. Todo funciona menos Avisos, que es solo para Mac.</p></details>
+      <details><summary>¿Qué lee de mi computadora?</summary><p>Solo la carpeta que abres en Claude Code y tu perfil, que vive en tu computadora. Tu historial de Claude lo lee solo si tú lo permites. La tabla completa está en SECURITY.md.</p></details>
+      <details><summary>¿Manda cosas solo?</summary><p>No. Nada le llega a otra persona (correo, chat, propuesta, precio) hasta que dices «envíalo». Y nunca pega una clave en el chat.</p></details>
+      <details><summary>¿Se actualiza solo?</summary><p>Sí, con versiones revisadas. Si no lo quieres, dile «no te actualices solo».</p></details>
+      <details><summary>¿Cómo lo quito?</summary><p>Con «claude plugin uninstall» y el nombre de cada pieza, o pídeselo a Claude. Tu perfil queda en tu computadora hasta que lo borres.</p></details>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="fin-t">
+    <img class="final-ceo" src="img/ceo-envialo.webp" width="720" height="672" alt="" loading="lazy" decoding="async">
+    <div class="final-texto">
+      <h2 id="fin-t">Tu equipo te está esperando</h2>
+      <p>Una línea, diez minutos de entrevista, y a trabajar.</p>
+    </div>
+    <div class="barra" data-copiar>
+      <p class="barra-etiqueta" id="barra-2">Pega esta línea en Claude Code</p>
+      <div class="barra-caja">
+        <code class="barra-texto" aria-labelledby="barra-2">Instala https://github.com/josephalbertoeshkenazi-blip/setup-ceo siguiendo su README.</code>
+        <button type="button" class="btn-copiar" data-ok="Copiado" data-fallo="Selecciónalo y copia"><span>Copiar</span></button>
+      </div>
+      <p class="aviso-copia" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <p>Código abierto, licencia MIT. No es un producto oficial de Anthropic.</p>
+  <p><a class="enlace" href="https://github.com/josephalbertoeshkenazi-blip/setup-ceo">Ver el código en GitHub</a> · <a class="enlace" href="https://github.com/josephalbertoeshkenazi-blip/setup-ceo/blob/main/SECURITY.md">Seguridad</a></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

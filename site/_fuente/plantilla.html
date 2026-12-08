@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{titulo}}</title>
+<meta name="description" content="{{descripcion}}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E9B23B">
+<meta property="og:title" content="{{titulo}}">
+<meta property="og:description" content="{{descripcion}}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{og_img}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="es" href="{{base}}./">
+<link rel="alternate" hreflang="en" href="{{base}}en/">
+<link rel="icon" href="{{base}}img/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap">
+<link rel="stylesheet" href="{{base}}estilo.css">
+<script>document.documentElement.classList.replace('no-js','js');</script>
+</head>
+<body>
+<a class="saltar" href="#entrevista">{{saltar}}</a>
+
+<header class="hero" id="arriba">
+  <nav class="nav" aria-label="setup-ceo">
+    <a class="logo" href="{{base}}./">setup-ceo</a>
+    <ul>
+      <li class="nav-equipos"><a href="#equipos">{{nav_equipos}}</a></li>
+      <li><a href="#instalar">{{nav_instalar}}</a></li>
+      <li><a href="{{repo}}">{{nav_github}}</a></li>
+      <li><a href="{{base}}{{nav_idioma_href}}" hreflang="{{nav_idioma_lower}}" lang="{{nav_idioma_lower}}" aria-label="{{nav_idioma_label}}">{{nav_idioma}}</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero-grid">
+    <div class="hero-texto">
+      <h1>{{h1}}</h1>
+      <p class="hero-linea">{{hero_linea}}</p>
+      <p class="hero-nota">{{hero_nota}}</p>
+    </div>
+
+    <section class="equipos" id="equipos" aria-labelledby="equipos-h">
+      <h2 class="solo-lector" id="equipos-h">{{equipos_titulo}}</h2>
+      <div class="carrusel" tabindex="0" role="group" aria-label="{{carrusel_label}}">
+        <div class="badge" data-badge style="--r:-3deg;--cinta:var(--cinta-1)">
+          <span class="cinta" aria-hidden="true"><span class="argolla"></span></span>
+          <article class="cred">
+            <span class="agujero" aria-hidden="true"></span>
+            <h3>{{ceo_nombre}}</h3>
+            <p class="rol">{{ceo_rol}}</p>
+            <img src="{{base}}img/ceo-envialo.webp" width="720" height="672" alt="{{ceo_alt}}" decoding="async">
+            <p class="dato">{{ceo_dato}}</p>
+          </article>
+        </div>
+        <div class="badge" data-badge style="--r:2deg;--cinta:var(--cinta-2)">
+          <span class="cinta" aria-hidden="true"><span class="argolla"></span></span>
+          <article class="cred">
+            <span class="agujero" aria-hidden="true"></span>
+            <h3>{{ia_nombre}}</h3>
+            <p class="rol">{{ia_rol}}</p>
+            <span class="sello">{{pronto}}</span>
+            <img src="{{base}}img/ia.webp" width="720" height="716" alt="{{ia_alt}}" decoding="async">
+            <p class="dato">{{ia_dato}}</p>
+          </article>
+        </div>
+        <div class="badge" data-badge style="--r:-1.5deg;--cinta:var(--cinta-3)">
+          <span class="cinta" aria-hidden="true"><span class="argolla"></span></span>
+          <article class="cred">
+            <span class="agujero" aria-hidden="true"></span>
+            <h3>{{diseno_nombre}}</h3>
+            <p class="rol">{{diseno_rol}}</p>
+            <span class="sello">{{pronto}}</span>
+            <img src="{{base}}img/diseno.webp" width="477" height="720" alt="{{diseno_alt}}" decoding="async">
+            <p class="dato">{{diseno_dato}} <span class="ejemplo">({{diseno_ejemplo}})</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="barra" data-copiar>
+    <p class="barra-etiqueta" id="barra-1">{{instalar_etiqueta}}</p>
+    <div class="barra-caja">
+      <code class="barra-texto" aria-labelledby="barra-1">{{instalar_linea}}</code>
+      <button type="button" class="btn-copiar" data-ok="{{copiado}}" data-fallo="{{copiar_fallo}}"><span>{{copiar}}</span></button>
+    </div>
+    <p class="aviso-copia" role="status" aria-live="polite"></p>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="entrevista" id="entrevista" aria-labelledby="ent-q">
+    <div class="ent-grid">
+      <div class="ent-texto">
+        <h2 class="ent-pregunta" id="ent-q">{{ent_pregunta}}</h2>
+        <p class="ent-respuesta" data-tecleo><span class="ficha"><span class="t-hecho">{{ent_respuesta}}</span><span class="cursor" aria-hidden="true"></span><span class="t-resto" aria-hidden="true"></span></span></p>
+        <p class="ent-paso"><span class="paso-num">{{ent_paso}}</span><span class="barras" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span></p>
+      </div>
+      <div class="ent-escena">
+        <div class="placa">
+          <div class="ceo-escucha">
+            <img src="{{base}}img/ceo-escucha.webp" width="513" height="720" alt="{{ent_alt}}" decoding="async">
+            <svg class="garabatos" viewBox="0 0 100 60" aria-hidden="true">
+              <path pathLength="1" d="M6 12 C 18 6, 26 18, 38 11 S 58 8, 70 12 S 86 9, 94 11"/>
+              <path pathLength="1" d="M6 30 C 16 25, 24 35, 36 29 S 54 26, 66 30"/>
+              <path pathLength="1" d="M6 48 C 14 43, 22 52, 32 47 S 48 45, 58 48 S 74 45, 84 48"/>
+            </svg>
+            <span class="cajon" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="perfil" aria-label="{{ent_perfil_titulo}}">
+          <p class="perfil-t">{{ent_perfil_titulo}} <span class="perfil-ok">{{ent_guardado}}</span></p>
+          <dl>
+            <div><dt>{{ent_perfil_1k}}</dt><dd>{{ent_perfil_1v}}</dd></div>
+            <div><dt>{{ent_perfil_2k}}</dt><dd>{{ent_perfil_2v}}</dd></div>
+            <div><dt>{{ent_perfil_3k}}</dt><dd>{{ent_perfil_3v}}</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <p class="ent-pie">{{ent_pie}} <button type="button" class="ent-otra" hidden>{{ent_otra}}</button></p>
+  </section>
+
+  <section class="video" aria-labelledby="video-t">
+    <div class="video-cab">
+      <h2 id="video-t">{{video_titulo}}</h2>
+      <p>{{video_linea}}</p>
+    </div>
+    <figure class="video-marco">
+      <video controls muted loop playsinline preload="metadata" width="1920" height="1080" poster="{{base}}video/{{video_poster}}" aria-label="{{video_poster_alt}}" data-video>
+        <source src="{{base}}video/{{video_archivo}}" type="video/mp4">
+      </video>
+    </figure>
+  </section>
+
+  <section class="antes" aria-labelledby="ad-t">
+    <div class="sec-cab">
+      <h2 id="ad-t">{{ad_titulo}}</h2>
+      <p>{{ad_linea}}</p>
+    </div>
+    <div class="casos" role="tablist" aria-label="{{ad_casos_label}}">
+      <button type="button" role="tab" id="tab-1" aria-controls="caso-1" aria-selected="true">{{c1_tab}}</button>
+      <button type="button" role="tab" id="tab-2" aria-controls="caso-2" aria-selected="false" tabindex="-1">{{c2_tab}}</button>
+      <button type="button" role="tab" id="tab-3" aria-controls="caso-3" aria-selected="false" tabindex="-1">{{c3_tab}}</button>
+    </div>
+    <div class="caso" role="tabpanel" id="caso-1" aria-labelledby="tab-1">
+      <p class="pide"><span class="quien">{{ad_tu}}</span> {{c1_pide}}</p>
+      <div class="lados">
+        <div class="lado sin"><p class="lado-t">{{ad_sin}}</p><p class="resp">{{c1_sin}}</p></div>
+        <div class="lado con"><p class="lado-t">{{ad_con}}</p><p class="entendi"><b>{{ad_entendi}}:</b> {{c1_entendi}}</p><p class="resp">{{c1_con}}</p><p class="espera">{{ad_espera}}</p></div>
+      </div>
+    </div>
+    <div class="caso" role="tabpanel" id="caso-2" aria-labelledby="tab-2" hidden>
+      <p class="pide"><span class="quien">{{ad_tu}}</span> {{c2_pide}}</p>
+      <div class="lados">
+        <div class="lado sin"><p class="lado-t">{{ad_sin}}</p><p class="resp">{{c2_sin}}</p></div>
+        <div class="lado con"><p class="lado-t">{{ad_con}}</p><p class="entendi"><b>{{ad_entendi}}:</b> {{c2_entendi}}</p><p class="resp">{{c2_con}}</p><p class="espera">{{ad_espera}}</p></div>
+      </div>
+    </div>
+    <div class="caso" role="tabpanel" id="caso-3" aria-labelledby="tab-3" hidden>
+      <p class="pide"><span class="quien">{{ad_tu}}</span> {{c3_pide}}</p>
+      <div class="lados">
+        <div class="lado sin"><p class="lado-t">{{ad_sin}}</p><p class="resp">{{c3_sin}}</p></div>
+        <div class="lado con"><p class="lado-t">{{ad_con}}</p><p class="entendi"><b>{{ad_entendi}}:</b> {{c3_entendi}}</p><p class="resp">{{c3_con}}</p><p class="espera">{{ad_espera}}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="como" id="como" aria-labelledby="cf-t">
+    <div class="sec-cab">
+      <h2 id="cf-t">{{cf_titulo}}</h2>
+      <p>{{cf_linea}}</p>
+    </div>
+    <div class="org" data-org>
+      <svg class="org-lineas" aria-hidden="true"><defs><marker id="punta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg>
+      <div class="nodo n-tu" data-n="tu"><span class="tu">{{cf_tu}}</span></div>
+      <p class="org-etq e-entrevista" data-n="lbl">{{cf_entrevista}}</p>
+      <div class="nodo n-ceo" data-n="ceo"><span class="placa-r"><img src="{{base}}img/ceo-envialo.webp" width="720" height="672" alt="" loading="lazy" decoding="async"></span><b>{{cf_ceo}}</b><small>{{cf_ceo_linea}}</small></div>
+      <p class="org-etq e-vuelta" data-n="ret">{{cf_vuelta}}</p>
+      <div class="nodo n-ia" data-n="ia"><span class="placa-r"><img src="{{base}}img/ia.webp" width="720" height="716" alt="" loading="lazy" decoding="async"></span><b>{{cf_ia}}</b><small class="pill">{{pronto}}</small></div>
+      <div class="nodo n-dis" data-n="dis"><span class="placa-r"><img src="{{base}}img/diseno.webp" width="477" height="720" alt="" loading="lazy" decoding="async"></span><b>{{cf_diseno}}</b><small class="pill">{{pronto}}</small></div>
+    </div>
+  </section>
+
+  <section class="instalar" id="instalar" aria-labelledby="in-t">
+    <div class="sec-cab"><h2 id="in-t">{{in_titulo}}</h2></div>
+    <ol class="pasos">
+      <li><span class="num" aria-hidden="true">1</span><h3>{{in_1}}</h3><p>{{in_1_txt}}</p>
+        <div class="mini" data-copiar><code class="barra-texto">{{instalar_linea}}</code><button type="button" class="btn-copiar" data-ok="{{copiado}}" data-fallo="{{copiar_fallo}}"><span>{{copiar}}</span></button><p class="aviso-copia" role="status" aria-live="polite"></p></div></li>
+      <li><span class="num" aria-hidden="true">2</span><h3>{{in_2}}</h3><p>{{in_2_txt}}</p></li>
+      <li><span class="num" aria-hidden="true">3</span><h3>{{in_3}}</h3><p>{{in_3_txt}}</p>
+        <div class="mini" data-copiar><code class="barra-texto">{{in_comando}}</code><button type="button" class="btn-copiar" data-ok="{{copiado}}" data-fallo="{{copiar_fallo}}"><span>{{copiar}}</span></button><p class="aviso-copia" role="status" aria-live="polite"></p></div></li>
+    </ol>
+    <p class="otras"><a class="enlace" href="{{in_otras_href}}">{{in_otras}} <span aria-hidden="true">→</span></a></p>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-t">
+    <div class="sec-cab"><h2 id="faq-t">{{faq_titulo}}</h2></div>
+    <div class="faq-lista">
+      <details><summary>{{faq_1q}}</summary><p>{{faq_1a}}</p></details>
+      <details><summary>{{faq_2q}}</summary><p>{{faq_2a}}</p></details>
+      <details><summary>{{faq_3q}}</summary><p>{{faq_3a}}</p></details>
+      <details><summary>{{faq_4q}}</summary><p>{{faq_4a}}</p></details>
+      <details><summary>{{faq_5q}}</summary><p>{{faq_5a}}</p></details>
+      <details><summary>{{faq_6q}}</summary><p>{{faq_6a}}</p></details>
+      <details><summary>{{faq_7q}}</summary><p>{{faq_7a}}</p></details>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="fin-t">
+    <img class="final-ceo" src="{{base}}img/ceo-envialo.webp" width="720" height="672" alt="" loading="lazy" decoding="async">
+    <div class="final-texto">
+      <h2 id="fin-t">{{final_titulo}}</h2>
+      <p>{{final_linea}}</p>
+    </div>
+    <div class="barra" data-copiar>
+      <p class="barra-etiqueta" id="barra-2">{{instalar_etiqueta}}</p>
+      <div class="barra-caja">
+        <code class="barra-texto" aria-labelledby="barra-2">{{instalar_linea}}</code>
+        <button type="button" class="btn-copiar" data-ok="{{copiado}}" data-fallo="{{copiar_fallo}}"><span>{{copiar}}</span></button>
+      </div>
+      <p class="aviso-copia" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <p>{{pie_licencia}}</p>
+  <p><a class="enlace" href="{{repo}}">{{pie_repo}}</a> · <a class="enlace" href="{{pie_seguridad_href}}">{{pie_seguridad}}</a></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="{{base}}app.js" defer></script>
+</body>
+</html>
