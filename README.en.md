@@ -167,6 +167,7 @@ One hard rule: nothing important reaches another person until you say "send it" 
 | `negocios` | A business advisor for prices, deals, partners and contracts, with real numbers. Recommended by the interview when you run a business. |
 | `diseno` | Three design helpers: one directs, one builds, one reviews, so pages and apps look premium. They learn from your past work. |
 | `programar` | For people who code: `/programar:bug-hunt` hunts bugs across a whole project and writes a fix plan; `/programar:rules-migrate` splits a long `CLAUDE.md` into per-folder rules. |
+| `equipo-ia` | `/equipo-ia:mejorar-mi-claude`: hand it a video, a repo or a piece of Claude news and your AI team tells you whether it helps you (SÍ, QUIZÁS or NO: yes, maybe or no, with source and date). It changes your setup only after your yes, with a backup and a way to undo. You install it yourself: `claude plugin install equipo-ia@setup-ceo`. |
 | `avisos` (optional, macOS only) | Calendar cards and a ring per Claude session with a "done" notice. |
 
 ## Optional skills, and why
@@ -218,6 +219,17 @@ The interview recommends and installs the rest (`negocios`, `diseno`, `programar
 | `/complementos:instalar-complementos` | See the important skills and pick which to install |
 | `/programar:bug-hunt` / `/programar:rules-migrate` | Hunt bugs across a project / split a long `CLAUDE.md` |
 | `/avisos:instalar` / `/avisos:desinstalar` | Install or remove Avisos |
+| `/equipo-ia:mejorar-mi-claude` | Ask your AI team whether something about Claude helps you (not the same as `/actualizaciones:novedades`, which is about the versions of this setup) |
+
+## AI team
+
+A lead (`gerente-claude`) and a specialist (`experto-claude`) who follow what is new in Claude for you. Hand them a link or a question with `/equipo-ia:mejorar-mi-claude` and they answer SÍ, QUIZÁS or NO (yes, maybe or no), with what it solves for you, what it costs and the official source with its date.
+
+- They change your `CLAUDE.md`, your skills or your agents only after your yes, one at a time. Before each change a copy and a log line are saved, and you undo it by saying "deshaz el cambio <id>" (undo change <id>). Everything stays in the `equipo-ia` folder inside your Claude folder (`~/.claude/equipo-ia/`).
+- They never touch your profile (`~/.claude/mi-perfil/`) or their own files.
+- Anything that costs money, a repo the review rates RED, or anything about your clients or your work comes back to you as a question. They install nothing: they give you the `complementos` command.
+- **Left out of this version on purpose:** the automatic nightly watch, hooks, changes to `settings.json` and scheduled jobs. Something that runs on its own, without you watching, needs a safety floor on each computer (a spending cap, locked-down permissions, a log of what it did) that cannot yet be checked the same way on Mac and Windows. For now the team works when you ask.
+- Works on Mac and Windows (with Git for Windows, like the rest of the setup).
 
 ## Updating
 

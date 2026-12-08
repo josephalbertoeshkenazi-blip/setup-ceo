@@ -1,0 +1,8 @@
+{
+  "name": "equipo-ia",
+  "version": "2.5.0",
+  "description": "Equipo IA: te dice si una novedad, herramienta o video de Claude vale la pena para ti, y cambia tu setup solo con tu sí, con respaldo y forma de deshacer.",
+  "author": { "name": "Joseph Eshkenazi" },
+  "license": "MIT",
+  "keywords": ["setup-ceo"]
+}

@@ -9,6 +9,15 @@ Agentes que cambiaron: <agentes, o "ninguno">
 - Qué cambió, en palabras simples.
 ```
 
+## 2.5.0 (2026-12-08)
+Cambió: equipo-ia (nuevo)
+Agentes que cambiaron: gerente-claude, experto-claude (nuevos)
+- Plugin nuevo `equipo-ia`, opcional: un equipo IA con un jefe y un experto. Le pasas un video, un repo o una novedad de Claude con `/equipo-ia:mejorar-mi-claude` y te dice SÍ, QUIZÁS o NO, con qué te resuelve, qué cuesta y la fuente oficial con su fecha. Se instala con `claude plugin install equipo-ia@setup-ceo`.
+- Cambia tu `CLAUDE.md`, tus skills o tus agentes solo con tu sí, uno por uno, con una copia antes y forma de deshacer ("deshaz el cambio <id>"). Funciona en Mac y en Windows.
+- Nunca toca tu perfil (`mi-perfil`). Lo que cuesta plata, un repo ROJO o algo de tus clientes vuelve a ti como pregunta.
+- No trae vigilancia automática cada noche, ganchos ni cambios a `settings.json`: eso necesita un piso de seguridad en cada computadora y queda para después.
+- Los demás plugins no cambian; solo suben de número de versión.
+
 ## 2.4.1 (2026-11-15)
 Cambió: adaptar, ceo-base
 Agentes que cambiaron: ninguno

@@ -169,6 +169,7 @@ Una regla dura: nada importante le llega a otra persona hasta que dices "envíal
 | `negocios` | Un asesor de negocios para precios, tratos, socios y contratos, con números reales. La entrevista lo recomienda si tienes un negocio. |
 | `diseno` | Tres ayudantes de diseño: uno dirige, uno construye, uno revisa, para que tus páginas y apps se vean de primera. Aprenden de tus trabajos pasados. |
 | `programar` | Para quien programa: `/programar:bug-hunt` busca los bugs de todo un proyecto y deja un plan de arreglos; `/programar:rules-migrate` parte un `CLAUDE.md` largo en reglas por carpeta. |
+| `equipo-ia` | `/equipo-ia:mejorar-mi-claude`: le pasas un video, un repo o una novedad de Claude y tu equipo IA te dice si te sirve (SÍ, QUIZÁS o NO, con fuente y fecha). Cambia tu setup solo con tu sí, con respaldo y forma de deshacer. Lo instalas tú: `claude plugin install equipo-ia@setup-ceo`. |
 | `avisos` (opcional, solo macOS) | Tarjetas del calendario y un aro por cada sesión de Claude con su aviso "terminó". |
 
 ## Skills opcionales, y por qué
@@ -220,6 +221,17 @@ La entrevista recomienda e instala el resto (`negocios`, `diseno`, `programar`, 
 | `/complementos:instalar-complementos` | Ver las skills importantes y elegir cuáles instalar |
 | `/programar:bug-hunt` / `/programar:rules-migrate` | Buscar bugs en un proyecto / partir un `CLAUDE.md` largo |
 | `/avisos:instalar` / `/avisos:desinstalar` | Poner o quitar Avisos |
+| `/equipo-ia:mejorar-mi-claude` | Preguntarle a tu equipo IA si algo de Claude te sirve (no es lo mismo que `/actualizaciones:novedades`, que es sobre las versiones de este setup) |
+
+## Equipo IA
+
+Un jefe (`gerente-claude`) y un experto (`experto-claude`) que siguen lo nuevo de Claude por ti. Les pasas un enlace o una pregunta con `/equipo-ia:mejorar-mi-claude` y te contestan SÍ, QUIZÁS o NO, con qué te resuelve, qué cuesta y la fuente oficial con su fecha.
+
+- Cambian tu `CLAUDE.md`, tus skills o tus agentes solo con tu sí, uno por uno. Antes de cada cambio se guarda una copia y una línea en el registro, y lo deshaces diciendo "deshaz el cambio <id>". Todo queda en la carpeta `equipo-ia` dentro de tu carpeta de Claude (`~/.claude/equipo-ia/`).
+- Nunca tocan tu perfil (`~/.claude/mi-perfil/`) ni sus propios archivos.
+- Lo que cuesta plata, un repo que la revisión califica ROJO o algo de tus clientes o tu trabajo vuelve a ti como pregunta. No instalan nada: te dan el comando de `complementos`.
+- **Lo que no trae esta versión, a propósito:** la vigilancia automática cada noche, los ganchos (hooks), cambios a `settings.json` y tareas programadas. Algo que corre solo, sin que lo mires, necesita en cada computadora un piso de seguridad (límite de gasto, permisos cerrados, registro de lo que hizo) que todavía no se puede revisar igual en Mac y en Windows. Por ahora el equipo trabaja cuando se lo pides.
+- Funciona en Mac y en Windows (con Git for Windows, como el resto del setup).
 
 ## Actualizar
 
