@@ -85,7 +85,6 @@ summary:focus-visible::before {
   color: currentColor;
   pointer-events: none;
 }
-a:focus-visible, button:focus-visible, summary:focus-visible { text-decoration-thickness: 2px; }
 
 .saltar {
   position: absolute; left: 16px; top: -80px; z-index: 10;
