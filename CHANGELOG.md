@@ -9,6 +9,13 @@ Agentes que cambiaron: <agentes, o "ninguno">
 - Qué cambió, en palabras simples.
 ```
 
+## 2.5.1 (2026-12-08)
+Cambió: ningún plugin (solo el README, la documentación y la página de presentación)
+Agentes que cambiaron: ninguno
+- Para ti no cambia nada: los plugins hacen exactamente lo mismo que en la 2.5.0. Solo suben de número de versión.
+- README nuevo, más corto y con imágenes; el detalle pasa a `docs/instalar.md` y `docs/que-trae.md`.
+- Página de presentación en español e inglés, con el equipo IA ya disponible.
+
 ## 2.5.0 (2026-12-08)
 Cambió: equipo-ia (nuevo)
 Agentes que cambiaron: gerente-claude, experto-claude (nuevos)
