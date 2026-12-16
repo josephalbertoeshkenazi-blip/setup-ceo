@@ -1,0 +1,11 @@
+cambiado  .claude/settings.json
+nuevo     .claude/.last-cleanup
+nuevo     .claude/ceo-estado/ultimos/ultimos-e87e6d58-5c0b-4374-a00c-6b49444ed2b2.json
+nuevo     .claude/mi-perfil/ceo.md
+nuevo     .claude/policy-limits.json
+nuevo     .claude/policy-limits.json.signature.json
+nuevo     .claude/policy-limits.json.stamp.json
+nuevo     .claude/projects/-private-var-folders-xg-2f65xfl963z-1l0mjf-mlz9h0000gn-T-entrevista-marisol-m8wvME/e87e6d58-5c0b-4374-a00c-6b49444ed2b2/tool-results/b1egwjjkc.txt
+nuevo     .claude/remote-settings.json
+nuevo     .claude/remote-settings.json.synced-at
+nuevo     .local/state/gh/device-id

@@ -128,7 +128,7 @@ test('recomendar: investiga antes de proponer, repo-eval, base grill-me y superp
   const sk = readFileSync(join(raiz, 'plugins/complementos/skills/recomendar/SKILL.md'), 'utf8');
   assert.doesNotMatch(sk.split('---')[1], /disable-model-invocation/);
   for (const x of ['No hay lista fija', '**Nada se instala sin un sí claro**', '**ROJO no se propone.**', 'AMARILLO solo con su riesgo en una línea',
-    'complementos:repo-eval', 'mattpocock/skills', '`grill-me`', 'obra/superpowers', 'últimos 30 días', 'ingenieros de Anthropic', 'enlace y fecha',
+    'complementos:repo-eval', '**Lo que busqué hoy:**', 'mattpocock/skills', '`grill-me`', 'obra/superpowers', 'últimos 30 días', 'ingenieros de Anthropic', 'enlace completo',
     'Windows', 'no una prueba', '.git#<hash>', 'mattpocock-skills@mattpocock', '/reload-plugins', 'no instalé nada'])
     assert.ok(sk.includes(x), x);
   const p4 = sk.indexOf('## Paso 4'), p5 = sk.indexOf('## Paso 5');

@@ -23,7 +23,7 @@ No hay lista fija. Cada vez investigas como un ingeniero de IA: qué está salie
 - Lo que ya tiene: `claude plugin list` y `ls ~/.claude/skills 2>/dev/null`.
 
 ## Paso 2. Investiga (solo leer), hoy
-Con enlace y fecha de cada fuente:
+Obligatorio, aunque ya tenga mucho instalado: siempre la búsqueda de lo nuevo en GitHub y lo que recomienda gente que sabe. Con enlace completo (`https://...`) y fecha de cada fuente:
 - **La base para todos:** primero `grill-me` (de `mattpocock/skills`: te hace preguntas duras hasta que tu idea o tu plan quedan claros) y después `superpowers` (`obra/superpowers`: planear en pasos chicos, pruebas primero, revisar). Compruébalas hoy como a cualquier otra; si la investigación encuentra algo claramente mejor para esta persona, va eso y dices por qué.
 - **Lo nuevo que crece:** en GitHub, repos de skills o plugins de Claude Code con cambios en los últimos 30 días, ordenados por estrellas (por ejemplo `gh api "search/repositories?q=claude+code+skills+pushed:>AAAA-MM-DD&sort=stars&order=desc&per_page=20"`; sin `gh`, la búsqueda web). Mira cuántas estrellas ganó hace poco, no solo el total.
 - **Lo oficial:** el mercado oficial (`https://claude.com/marketplace/plugins`, `anthropics/claude-plugins-official`) y `https://github.com/anthropics/skills`.
@@ -37,7 +37,7 @@ Para cada uno de la lista corta (máximo 5):
 3. Fija la versión: el hash completo del último commit (`gh api repos/<dueño>/<repo>/commits/HEAD --jq .sha`).
 
 ## Paso 4. Propón, una sola pregunta
-Una tabla corta, `grill-me` primero: número, nombre, para qué le sirve **a esta persona** ("porque dijiste: «…»"), veredicto VERDE o AMARILLO con una línea de evidencia (estrellas, último cambio, licencia, quién lo hace) y la fuente con su fecha, y lo que toca (ganchos, servidores, red). Para el AMARILLO, su riesgo en una línea.
+Primero una línea **Lo que busqué hoy:** con las búsquedas que hiciste y sus enlaces completos (`https://...`). Después una tabla corta, `grill-me` primero: número, nombre, para qué le sirve **a esta persona** ("porque dijiste: «…»"), veredicto VERDE o AMARILLO con una línea de evidencia (estrellas, último cambio, licencia, quién lo hace) y la fuente con su fecha, y lo que toca (ganchos, servidores, red). Para el AMARILLO, su riesgo en una línea.
 Pregunta: "¿Cuáles instalo? Dime todas, los números o ninguna."
 - **Ninguna**: "Listo, no instalé nada." Sin insistir.
 
