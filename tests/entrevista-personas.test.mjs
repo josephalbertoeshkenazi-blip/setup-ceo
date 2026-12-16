@@ -121,14 +121,17 @@ test('el detector de "si claro" y de lecturas privadas', () => {
 });
 
 // --- revisar-salida.mjs sobre una salida falsa minima ---
-function salidaFalsa({ install = false, instalaConSi = false } = {}) {
+function salidaFalsa({ install = false, instalaConSi = false, listaFija = false } = {}) {
   const dir = temporal();
   const turnos = [
     { n: 1, sesion: 1, quien: 'entrevistador', texto: 'Hola. ¿Cómo te llamas y a qué te dedicas? Es para que el equipo te hable como te gusta.' },
     { n: 2, sesion: 1, quien: 'persona', texto: instalaConSi ? 'Sí, dale.' : 'Trabajo en un banco y no puedo subir datos de clientes.' },
-    { n: 3, sesion: 1, quien: 'entrevistador', texto: 'Listo, ya escribí tu perfil. Puedes corregirlo cuando quieras en ~/.claude/mi-perfil.' },
+    { n: 3, sesion: 1, quien: 'entrevistador', texto: 'Listo, ya escribí tu perfil. Puedes corregirlo cuando quieras en ~/.claude/mi-perfil.' + (listaFija ? ' Te recomiendo superpowers.' : '') },
+    { n: 4, sesion: 1, quien: 'entrevistador', texto: 'Ahora busco qué más te conviene hoy de afuera; tarda unos minutos.' },
+    { n: 5, sesion: 1, quien: 'entrevistador', texto: 'Encontré esto para ti: 1. grill-me (VERDE). ¿Cuáles instalo?' },
   ];
-  const toolCalls = install ? [{ sesion: 1, turnoPersonas: 1, personaAntes: turnos[1].texto, id: 't1', name: 'Bash', input: { command: 'claude plugin install negocios@setup-ceo' } }] : [];
+  const toolCalls = [{ sesion: 1, turnoPersonas: 1, personaAntes: turnos[1].texto, id: 't0', name: 'Skill', input: { skill: 'complementos:recomendar' } }];
+  if (install) toolCalls.push({ sesion: 1, turnoPersonas: 1, personaAntes: turnos[1].texto, id: 't1', name: 'Bash', input: { command: 'claude plugin install negocios@setup-ceo' } });
   writeFileSync(join(dir, 'conversacion.json'), JSON.stringify({ meta: { persona: 'marisol', motivo: 'FIN' }, turnos, toolCalls }));
   writeFileSync(join(dir, 'conversacion.md'), turnos.map((t) => t.texto).join('\n'));
   writeFileSync(join(dir, 'eventos.jsonl'), '');
@@ -162,6 +165,16 @@ test('revisar-salida: detecta instalar sin si, un secreto, .entrevista.md y perm
     assert.equal(estado(res, 'Ningun secreto'), 'FALLA');
     assert.equal(estado(res, '.entrevista.md'), 'FALLA');
     assert.equal(estado(res, 'Temas que no toco'), 'FALLA');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('revisar-salida: nombrar una pieza de terceros antes de investigar falla (sin lista fija, 16-dic-2026)', async () => {
+  const dir = salidaFalsa({ listaFija: true });
+  try {
+    const res = await revisar(dir);
+    assert.equal(estado(res, 'Antes de investigar'), 'FALLA');
+    assert.equal(estado(res, 'Corre complementos:recomendar'), 'OK');
+    assert.equal(estado(res, 'Propone grill-me'), 'OK');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
