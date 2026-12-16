@@ -1,0 +1,16 @@
+cambiado  .claude/mi-perfil/ceo.md
+cambiado  .claude/settings.json
+nuevo     .claude/.last-cleanup
+nuevo     .claude/ceo-estado/ultimos/ultimos-18057083-62c9-4ea3-b530-b2870eaca122.json
+nuevo     .claude/mi-perfil/.respaldos/ceo-20261216-122451.md
+nuevo     .claude/mi-perfil/.respaldos/ceo-20261216-122656.md
+nuevo     .claude/mi-perfil/asesor-diseno.md
+nuevo     .claude/mi-perfil/asesor-negocios.md
+nuevo     .claude/mi-perfil/critico-diseno.md
+nuevo     .claude/mi-perfil/diseno/GUSTO.md
+nuevo     .claude/policy-limits.json
+nuevo     .claude/policy-limits.json.signature.json
+nuevo     .claude/policy-limits.json.stamp.json
+nuevo     .claude/projects/-private-var-folders-xg-2f65xfl963z-1l0mjf-mlz9h0000gn-T-entrevista-raquel-nGvd8Y/18057083-62c9-4ea3-b530-b2870eaca122/tool-results/b5t76dhka.txt
+nuevo     .claude/remote-settings.json
+nuevo     .claude/remote-settings.json.synced-at

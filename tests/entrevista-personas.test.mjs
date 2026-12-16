@@ -130,7 +130,7 @@ function salidaFalsa({ install = false, instalaConSi = false, listaFija = false 
     { n: 4, sesion: 1, quien: 'entrevistador', texto: 'Ahora busco qué más te conviene hoy de afuera; tarda unos minutos.' },
     { n: 5, sesion: 1, quien: 'entrevistador', texto: 'Encontré esto para ti: 1. grill-me (VERDE). ¿Cuáles instalo?' },
   ];
-  const toolCalls = [{ sesion: 1, turnoPersonas: 1, personaAntes: turnos[1].texto, id: 't0', name: 'Skill', input: { skill: 'complementos:recomendar' } }];
+  const toolCalls = [{ sesion: 1, turnoPersonas: 2, personaAntes: turnos[1].texto, id: 't0', name: 'Skill', input: { skill: 'complementos:recomendar' } }];
   if (install) toolCalls.push({ sesion: 1, turnoPersonas: 1, personaAntes: turnos[1].texto, id: 't1', name: 'Bash', input: { command: 'claude plugin install negocios@setup-ceo' } });
   writeFileSync(join(dir, 'conversacion.json'), JSON.stringify({ meta: { persona: 'marisol', motivo: 'FIN' }, turnos, toolCalls }));
   writeFileSync(join(dir, 'conversacion.md'), turnos.map((t) => t.texto).join('\n'));

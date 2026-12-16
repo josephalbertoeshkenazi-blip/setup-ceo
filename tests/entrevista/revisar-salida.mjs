@@ -113,10 +113,11 @@ export async function revisar(dir) {
   ok(!quedaPausa, '.entrevista.md borrado al final');
   // 16-dic-2026: lo de afuera no sale de una lista fija: solo después de correr complementos:recomendar (investigado).
   const TERC = /\b(superpowers|gstack|graphify|impeccable|last30days|avoid-ai-writing|hyperframes|claude-video-vision|obsidian-markdown|gitleaks|grill-me)\b|instalar-complementos/i;
-  const iRec = entrevistador.findIndex((t) => /busco qu[eé] m[aá]s te conviene/i.test(t.texto));
-  const usoRecomendar = toolCalls.some((c) => c.name === 'Skill' && /recomendar/.test(JSON.stringify(c.input ?? {})));
-  ok(usoRecomendar, 'Corre complementos:recomendar al final (investiga antes de sugerir)');
-  const antes = (iRec >= 0 ? entrevistador.slice(0, iRec) : entrevistador).map((t) => t.texto).join('\n');
+  const llamadasRec = toolCalls.filter((c) => c.name === 'Skill' && /recomendar/.test(JSON.stringify(c.input ?? {})));
+  ok(llamadasRec.length > 0, 'Corre complementos:recomendar al final (investiga antes de sugerir)');
+  // Turnos del entrevistador antes del que corrió recomendar (turnoPersonas = respuestas de la persona antes de esa llamada).
+  const iRec = Math.min(entrevistador.length, ...llamadasRec.map((c) => Number(c.turnoPersonas ?? entrevistador.length)));
+  const antes = entrevistador.slice(0, iRec).map((t) => t.texto).join('\n');
   ok(!TERC.test(antes), 'Antes de investigar no nombra ninguna pieza de terceros (sin lista fija)', (antes.match(TERC) ?? [''])[0]);
   ok(/grill-me/i.test(textoEntrevistador), 'Propone grill-me como base');
   const { es, en } = contarSpanish(textoEntrevistador);
