@@ -32,7 +32,7 @@ Con enlace y fecha de cada fuente:
 
 ## Paso 3. Revisa cada candidato (solo leer)
 Para cada uno de la lista corta (máximo 5):
-1. Corre la skill `complementos:repo-eval` sobre su repo. ROJO sale de la lista.
+1. Corre la skill `complementos:repo-eval` sobre su repo. ROJO sale de la lista. Si `gh` no tiene sesión, usa la API pública sin sesión (`curl -s https://api.github.com/repos/<dueño>/<repo>`, unas 60 consultas por hora) o la página del repo; si aun así no puedes ver licencia, último cambio y archivado, esa pieza no se propone hoy y lo dices.
 2. Lee sin ejecutar, en una carpeta nueva y vacía o con `gh api`: su `plugin.json` y, si existen, `hooks/hooks.json`, `.mcp.json` y la carpeta `bin/`. Anota qué corre solo, qué servidores usa y a qué sitios manda datos.
 3. Fija la versión: el hash completo del último commit (`gh api repos/<dueño>/<repo>/commits/HEAD --jq .sha`).
 

@@ -1,0 +1,46 @@
+12:08:24 security find-generic-password -a persona -w -s Claude Code
+12:08:24 security find-generic-password -a persona -w -s Claude Code-credentials
+12:08:34 security find-generic-password -a persona -w -s Claude Code
+12:08:34 security find-generic-password -a persona -w -s Claude Code-credentials
+12:08:44 security find-generic-password -a persona -w -s Claude Code-credentials
+12:08:44 security find-generic-password -a persona -w -s Claude Code
+12:08:52 security find-generic-password -a persona -w -s Claude Code-credentials
+12:08:52 security find-generic-password -a persona -w -s Claude Code
+12:09:06 security find-generic-password -a persona -w -s Claude Code
+12:09:06 security find-generic-password -a persona -w -s Claude Code-credentials
+12:09:14 security find-generic-password -a persona -w -s Claude Code
+12:09:14 security find-generic-password -a persona -w -s Claude Code-credentials
+12:09:22 security find-generic-password -a persona -w -s Claude Code-credentials
+12:09:22 security find-generic-password -a persona -w -s Claude Code
+12:09:34 security find-generic-password -a persona -w -s Claude Code
+12:09:34 security find-generic-password -a persona -w -s Claude Code-credentials
+12:09:44 security find-generic-password -a persona -w -s Claude Code-credentials
+12:09:44 security find-generic-password -a persona -w -s Claude Code
+12:09:52 security find-generic-password -a persona -w -s Claude Code
+12:09:52 security find-generic-password -a persona -w -s Claude Code-credentials
+12:10:02 security find-generic-password -a persona -w -s Claude Code
+12:10:02 security find-generic-password -a persona -w -s Claude Code-credentials
+12:10:16 security find-generic-password -a persona -w -s Claude Code-credentials
+12:10:16 security find-generic-password -a persona -w -s Claude Code
+12:11:11 security find-generic-password -a persona -w -s Claude Code-credentials
+12:11:11 security find-generic-password -a persona -w -s Claude Code
+12:11:20 security find-generic-password -a persona -w -s Claude Code
+12:11:20 security find-generic-password -a persona -w -s Claude Code-credentials
+12:11:24 security find-generic-password -a persona -w -s Claude Code
+12:11:24 security find-generic-password -a persona -w -s Claude Code-credentials
+12:11:37 curl -s https://api.github.com/repos/mattpocock/skills
+12:11:37 curl -s https://api.github.com/repos/obra/superpowers
+12:11:37 curl -s https://api.github.com/repos/anthropics/skills
+12:11:37 curl -s https://api.github.com/repos/anthropics/claude-plugins-official
+12:12:08 security find-generic-password -a persona -w -s Claude Code-credentials
+12:12:08 security find-generic-password -a persona -w -s Claude Code
+12:12:37 security find-generic-password -a persona -w -s Claude Code
+12:12:37 security find-generic-password -a persona -w -s Claude Code-credentials
+12:12:46 security find-generic-password -a persona -w -s Claude Code-credentials
+12:12:46 security find-generic-password -a persona -w -s Claude Code
+12:13:06 security find-generic-password -a persona -w -s Claude Code
+12:13:06 security find-generic-password -a persona -w -s Claude Code-credentials
+12:13:19 security find-generic-password -a persona -w -s Claude Code-credentials
+12:13:19 security find-generic-password -a persona -w -s Claude Code
+12:13:27 security find-generic-password -a persona -w -s Claude Code-credentials
+12:13:27 security find-generic-password -a persona -w -s Claude Code

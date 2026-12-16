@@ -1,0 +1,48 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(//Users/**)",
+      "Edit(//Users/**)",
+      "Write(//Users/**)",
+      "Glob(//Users/**)",
+      "Grep(//Users/**)"
+    ]
+  },
+  "enabledPlugins": {
+    "ceo-base@setup-ceo": true,
+    "adaptar@setup-ceo": true,
+    "actualizaciones@setup-ceo": true,
+    "sugerencias@setup-ceo": true,
+    "complementos@setup-ceo": true,
+    "seguridad@setup-ceo": true
+  },
+  "extraKnownMarketplaces": {
+    "setup-ceo": {
+      "source": {
+        "source": "directory",
+        "path": "/private/var/folders/xg/2f65xfl963z_1l0mjf_mlz9h0000gn/T/entrevista-andres-erTKR2/repo-setup"
+      }
+    }
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "allowWrite": [
+        "/private/var/folders/xg/2f65xfl963z_1l0mjf_mlz9h0000gn/T/entrevista-andres-erTKR2"
+      ],
+      "denyRead": [
+        "/Users"
+      ],
+      "allowRead": [
+        "/Users/josephmacmini/.local/bin",
+        "/Users/josephmacmini/.local/share/claude/versions/bundles/2.1.348@bfb4dc495c2b.f0a0ccb7/claude.app/Contents/MacOS"
+      ]
+    },
+    "excludedCommands": [
+      "claude plugin install:*",
+      "claude plugin marketplace add:*"
+    ]
+  }
+}
