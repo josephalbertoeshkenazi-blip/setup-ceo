@@ -192,9 +192,11 @@ rm -f ~/.claude/mi-perfil/.entrevista.md
    - **Plugins propios** (`tipo: plugin-propio`): los instalas tú, uno por uno, con `claude plugin install <plugin>@<mercado>`, donde `<mercado>` es el del paso 0 (nunca lo escribas de memoria). Compruébalo con `claude plugin list`.
    - Si dice que no, no insistas: "Listo, no instalé nada."
 6. Si instalaste algo, di el paso de `/reload-plugins` (tip 12: es un paso, no cuenta como tip). Al cierre va UN solo tip: el 8 si instalaste algo; si no, el 4. El otro espera a la próxima sesión. No digas que algo quedó instalado si no lo viste.
-7. **Lo de afuera, investigado.** Después del paquete, di "Ahora busco qué más te conviene hoy de afuera; tarda unos minutos." y corre la skill `complementos:recomendar` (pásale en una línea a qué se dedica y su sistema). Ella investiga lo nuevo, revisa cada repo y hace su propia pregunta, que no cuenta para el tope. Si `complementos` no está instalado, sáltalo y dilo en una línea.
+7. **Lo de afuera, investigado. Siempre**, aunque la instalación de arriba haya fallado, siga pendiente o la persona haya dicho que no al paquete. Después del paquete, di "Ahora busco qué más te conviene hoy de afuera; tarda unos minutos." y corre la skill `complementos:recomendar` (pásale en una línea a qué se dedica y su sistema). Ella investiga lo nuevo, revisa cada repo y hace su propia pregunta, que no cuenta para el tope. Si `complementos` no está instalado, sáltalo y dilo en una línea.
 
 ## Paso 10. Tus cabezas
+Antes de este paso, el 9.7 (correr `complementos:recomendar`) tiene que estar hecho. Si no lo hiciste, hazlo ahora.
+
 Una cabeza es un ayudante con memoria propia que lleva un área que se repite (por ejemplo cobros, clientes o estudios), para que la persona no tenga que acordarse de todo.
 
 Si el pedido nombra solo algunos agentes (por ejemplo, después de una actualización), salta este paso. Antes de proponer, mira cuáles ya existen con `ls ~/.claude/agents/gerente-*.md 2>/dev/null`; esas no se vuelven a proponer.

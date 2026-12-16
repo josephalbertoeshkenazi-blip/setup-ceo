@@ -1,0 +1,11 @@
+cambiado  .claude/settings.json
+nuevo     .claude/.last-cleanup
+nuevo     .claude/agents/gerente-cierres.md
+nuevo     .claude/agents/gerente-correos.md
+nuevo     .claude/ceo-estado/ultimos/ultimos-bbd8c6f4-4129-4469-9a4c-8347717946ae.json
+nuevo     .claude/mi-perfil/ceo.md
+nuevo     .claude/policy-limits.json
+nuevo     .claude/policy-limits.json.signature.json
+nuevo     .claude/policy-limits.json.stamp.json
+nuevo     .claude/remote-settings.json
+nuevo     .claude/remote-settings.json.synced-at

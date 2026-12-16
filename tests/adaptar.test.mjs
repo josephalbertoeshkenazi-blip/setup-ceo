@@ -486,7 +486,8 @@ describe('SKILL.md', () => {
   test('paso 9: plugins propios y conectores de la lista; lo de afuera solo investigado con recomendar', () => {
     const p9 = md.slice(pos('## Paso 9.'), pos('## Paso 10.'));
     assert.match(p9, /\*\*Solo piezas `plugin-propio` y `conector-guia`\.\*\* Nunca ofrezcas de memoria piezas de terceros/);
-    assert.match(p9, /\*\*Lo de afuera, investigado\.\*\*[^\n]*corre la skill `complementos:recomendar`/);
+    assert.match(p9, /\*\*Lo de afuera, investigado\. Siempre\*\*[^\n]*corre la skill `complementos:recomendar`/);
+    assert.match(md, /## Paso 10\. Tus cabezas\nAntes de este paso, el 9\.7 \(correr `complementos:recomendar`\) tiene que estar hecho/);
     assert.doesNotMatch(p9, /instalar-complementos|Pesadas|gstack|TU texto/);
     assert.doesNotMatch(md, TERCEROS_RE);
     assert.match(md, /`claude plugin install <plugin>@<mercado>`/);
