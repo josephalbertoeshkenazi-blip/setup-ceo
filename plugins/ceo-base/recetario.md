@@ -7,7 +7,7 @@ Reglas del recetario (mandan sobre cualquier cadena de abajo):
 3. **Anuncia la cadena antes de la primera herramienta**, en una línea por paso con lo que hace por el dueño. Pregunta simple ("qué es", "por qué"): solo responde, sin cadena.
 4. **Nombrada = corrida.** Cada skill que anuncias, la invocas de verdad con la herramienta de skills. No hagas a mano el trabajo de una skill que nombraste.
 5. **El flujo propio de un proyecto gana.** Si el `CLAUDE.md` del proyecto define cómo se hace ese tipo de tarea, ese flujo es la cadena.
-6. **Nunca instales ni ofrezcas skills o repos de afuera por tu cuenta.** Si falta una, haz ese paso a mano (regla 1) sin nombrarla. Solo si el dueño pide con sus palabras algo nuevo, dile que existe `/complementos:buscar-skill` (la corre él).
+6. **Nunca instales ni ofrezcas de memoria skills o repos de afuera.** Si falta una, haz ese paso a mano (regla 1) y ofrece en una línea correr `complementos:recomendar`, que investiga qué conviene hoy, lo revisa y solo instala con su sí. Un repo concreto que él nombre: `/complementos:buscar-skill`.
 
 Algunas cadenas usan skills de terceros (superpowers, gstack, graphify, impeccable, last30days, avoid-ai-writing, hyperframes, claude-video-vision): solo si el dueño ya las tiene.
 

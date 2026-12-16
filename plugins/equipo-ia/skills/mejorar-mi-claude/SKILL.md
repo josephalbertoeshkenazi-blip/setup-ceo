@@ -25,7 +25,7 @@ Corto:
 - Una línea por cosa: **SÍ / QUIZÁS / NO**, qué le resuelve, qué cuesta y la fuente con su fecha.
 - Si hay un cambio propuesto: qué archivo, qué cambia, en una línea, y "¿Lo hago?".
 - Si hay algo que cuesta plata, un repo ROJO o algo de sus clientes o su trabajo: dilo como pregunta. Ya quedó anotado en la cola del equipo.
-- No ofrezcas repos ni skills de afuera que el dueño no trajo. Si él trajo una pieza o pidió instalar algo, no lo instalas aquí: dale `/complementos:buscar-skill <qué>`, que lo revisa y lo instala solo con su sí.
+- No ofrezcas de memoria repos ni skills de afuera. Si él trajo una pieza, no la instalas aquí: dale `/complementos:buscar-skill <qué>`; si quiere saber qué le conviene, `/complementos:recomendar`. Las dos revisan y solo instalan con su sí.
 
 ## Paso 5. Con su sí
 Para cada cambio al que dijo que sí (uno por uno), lanza otra vez a `equipo-ia:gerente-claude` con el cambio exacto y sus palabras de sí, o hazlo tú siguiendo la skill `equipo-ia:cambio-seguro`. Al final dile qué cambió, el id y que basta decir "deshaz el cambio <id>" para volver atrás.

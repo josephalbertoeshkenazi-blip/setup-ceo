@@ -113,21 +113,28 @@ test('conector-guia: abre la página de conectores, no instala', () => {
   for (const c of cs) { assert.deepEqual(c.instalar, []); assert.match(c.abrir, /^https:\/\/claude\.ai\//); }
 });
 
-test('SKILL.md: sin sí no hay instalación, lee catalogo.json y no instala desde sus bloques', () => {
+test('instalar-complementos ya no muestra la lista fija: manda a recomendar (16-dic-2026)', () => {
   const sk = readFileSync(join(ruta, 'SKILL.md'), 'utf8');
   assert.match(sk.split('---')[1], /^disable-model-invocation: true$/m);
   assert.ok(existsSync(join(ruta, 'catalogo.json')) && !existsSync(join(ruta, 'catalogo.md')));
-  assert.match(sk, /catalogo\.json/);
-  assert.match(sk, /Nada se instala sin el sí del dueño/);
-  const [a, b, c] = ['## Paso 3: puerta 1', '## Paso 5: puerta 2', '## Paso 6: instala'].map((x) => sk.indexOf(x));
-  assert.ok(a > 0 && a < b && b < c);
-  assert.match(sk, /Sin un "sí" claro, no instalas/);
-  assert.match(sk, /no instalé nada/);
-  assert.match(sk, /No uses `sudo`/);
+  assert.match(sk, /`complementos:recomendar`/);
+  assert.match(sk, /`complementos:buscar-skill`/);
   assert.match(sk, /\$ARGUMENTS/);
-  assert.match(sk, /\/reload-plugins/);
-  for (const [, b2] of sk.matchAll(/```[a-z]*\n(.*?)```/gs))
-    assert.doesNotMatch(b2, /plugin (install|marketplace add)|git clone|pip install|pipx install|uv tool|npm |npx |curl|sudo|brew install|\.\/setup/);
+  assert.doesNotMatch(sk, /\b(superpowers|gstack|graphify|impeccable|last30days|avoid-ai-writing|hyperframes|claude-video-vision)\b/);
+  assert.doesNotMatch(sk, /```/);
+});
+
+test('recomendar: investiga antes de proponer, repo-eval, base grill-me y superpowers, sin sí no instala', () => {
+  const sk = readFileSync(join(raiz, 'plugins/complementos/skills/recomendar/SKILL.md'), 'utf8');
+  assert.doesNotMatch(sk.split('---')[1], /disable-model-invocation/);
+  for (const x of ['No hay lista fija', '**Nada se instala sin un sí claro**', '**ROJO no se propone.**', 'AMARILLO solo con su riesgo en una línea',
+    'complementos:repo-eval', 'mattpocock/skills', '`grill-me`', 'obra/superpowers', 'últimos 30 días', 'ingenieros de Anthropic', 'enlace y fecha',
+    'Windows', 'no una prueba', '.git#<hash>', 'mattpocock-skills@mattpocock', '/reload-plugins', 'no instalé nada'])
+    assert.ok(sk.includes(x), x);
+  const p4 = sk.indexOf('## Paso 4'), p5 = sk.indexOf('## Paso 5');
+  assert.ok(sk.indexOf('## Paso 2') < sk.indexOf('## Paso 3') && sk.indexOf('## Paso 3') < p4 && p4 < p5, 'investigar y revisar antes de proponer e instalar');
+  assert.doesNotMatch(sk.slice(0, p5), /claude plugin (install|marketplace add)/, 'ningún comando de instalar antes del Paso 5');
+  assert.doesNotMatch(sk.slice(p5), /sudo|\| *sh\b|brew |npx |\.\/setup|git clone/, 'el Paso 5 instala solo con claude plugin');
 });
 
 test('el plugin complementos no trae hooks ni scripts', () => {

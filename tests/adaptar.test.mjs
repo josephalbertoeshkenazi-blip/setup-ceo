@@ -483,9 +483,10 @@ describe('SKILL.md', () => {
       assert.doesNotMatch(b, /plugin (install|marketplace add)|git clone|pip install|pipx install|uv tool|npm |npx |curl|sudo|brew install|\.\/setup/);
   });
 
-  test('paso 9: solo plugins propios y conectores; nunca ofrece terceros ni el comando de complementos', () => {
+  test('paso 9: plugins propios y conectores de la lista; lo de afuera solo investigado con recomendar', () => {
     const p9 = md.slice(pos('## Paso 9.'), pos('## Paso 10.'));
-    assert.match(p9, /\*\*Solo piezas `plugin-propio` y `conector-guia`\.\*\* Nunca ofrezcas piezas de terceros/);
+    assert.match(p9, /\*\*Solo piezas `plugin-propio` y `conector-guia`\.\*\* Nunca ofrezcas de memoria piezas de terceros/);
+    assert.match(p9, /\*\*Lo de afuera, investigado\.\*\*[^\n]*corre la skill `complementos:recomendar`/);
     assert.doesNotMatch(p9, /instalar-complementos|Pesadas|gstack|TU texto/);
     assert.doesNotMatch(md, TERCEROS_RE);
     assert.match(md, /`claude plugin install <plugin>@<mercado>`/);

@@ -37,7 +37,7 @@ One hard rule: nothing important reaches another person until you say "send it" 
 
 ## Optional skills, and why
 
-These are other people's projects, installed from their own source at a pinned version. Nothing is copied here. See [catalogo.json](../plugins/complementos/skills/instalar-complementos/catalogo.json) for exact commands, licenses, commits and the review of each one. Nobody offers them to you: not the interview, not your CEO. They are here in case you ever want one and type `/complementos:instalar-complementos` yourself.
+These are other people's projects, installed from their own source at a pinned version. Nothing is copied here. See [catalogo.json](../plugins/complementos/skills/instalar-complementos/catalogo.json) for exact commands, licenses, commits and the review of each one. They are not a fixed list we offer you: at the end of the interview, `/complementos:recomendar` researches what is new and what fits you today, checks each repo and installs only with your yes. The baseline for everyone is `grill-me`, then `superpowers`, unless it finds something better for you.
 
 | Skill | Why you would want it |
 |---|---|
@@ -70,7 +70,7 @@ An illustration with invented names, not a capture of a real computer. The chara
 | `/actualizaciones:novedades` | See what is new |
 | `/sugerencias:sugerir-mejora` | Send an improvement idea |
 | `/ceo-base:nueva-cabeza` | Create a new helper for one of your areas |
-| `/complementos:instalar-complementos` | See the important skills and pick which to install |
+| `/complementos:recomendar` | Research which outside skills fit you today and pick which to install |
 | `/programar:bug-hunt` / `/programar:rules-migrate` | Hunt bugs across a project / split a long `CLAUDE.md` |
 | `/avisos:instalar` / `/avisos:desinstalar` | Install or remove Avisos |
 | `/equipo-ia:mejorar-mi-claude` | Ask your AI team whether something about Claude helps you (not the same as `/actualizaciones:novedades`, which is about the versions of this setup) |
@@ -81,6 +81,6 @@ A lead (`gerente-claude`) and a specialist (`experto-claude`) who follow what is
 
 - They change your `CLAUDE.md`, your skills or your agents only after your yes, one at a time. Before each change a copy and a log line are saved, and you undo it by saying "deshaz el cambio <id>" (undo change <id>). Everything stays in the `equipo-ia` folder inside your Claude folder (`~/.claude/equipo-ia/`).
 - They never touch your profile (`~/.claude/mi-perfil/`) or their own files.
-- Anything that costs money, a repo the review rates RED, or anything about your clients or your work comes back to you as a question. They install nothing and do not offer repos; if you bring one, they give you `/complementos:buscar-skill`.
+- Anything that costs money, a repo the review rates RED, or anything about your clients or your work comes back to you as a question. They install nothing: they give you `/complementos:buscar-skill` for a repo you bring, or `/complementos:recomendar` to learn what fits you.
 - **Left out of this version on purpose:** the automatic nightly watch, hooks, changes to `settings.json` and scheduled jobs. Something that runs on its own, without you watching, needs a safety floor on each computer (a spending cap, locked-down permissions, a log of what it did) that cannot yet be checked the same way on Mac and Windows. For now the team works when you ask.
 - Works on Mac and Windows (with Git for Windows, like the rest of the setup).

@@ -37,7 +37,7 @@ Una regla dura: nada importante le llega a otra persona hasta que dices "envíal
 
 ## Skills opcionales, y por qué
 
-Son proyectos de otras personas, instalados desde su fuente oficial en una versión fija. Aquí no se copia nada. Los comandos exactos, licencias, commits y la revisión de cada una están en [catalogo.json](../plugins/complementos/skills/instalar-complementos/catalogo.json). Nadie te las ofrece: ni la entrevista ni tu CEO. Están aquí por si un día quieres una y escribes tú `/complementos:instalar-complementos`.
+Son proyectos de otras personas, instalados desde su fuente oficial en una versión fija. Aquí no se copia nada. Los comandos exactos, licencias, commits y la revisión de cada una están en [catalogo.json](../plugins/complementos/skills/instalar-complementos/catalogo.json). No son una lista fija que te ofrecemos: al final de la entrevista, `/complementos:recomendar` investiga qué está saliendo y qué te sirve a ti hoy, revisa cada repo y solo instala con tu sí. La base para todos es `grill-me` y después `superpowers`, salvo que encuentre algo mejor para ti.
 
 | Skill | Para qué te sirve |
 |---|---|
@@ -70,7 +70,7 @@ Es una ilustración con nombres inventados ("app-gym", "web-tienda", "tareas"), 
 | `/actualizaciones:novedades` | Ver qué hay de nuevo |
 | `/sugerencias:sugerir-mejora` | Mandar una idea de mejora |
 | `/ceo-base:nueva-cabeza` | Crear un ayudante nuevo para un área tuya |
-| `/complementos:instalar-complementos` | Ver las skills importantes y elegir cuáles instalar |
+| `/complementos:recomendar` | Investigar qué skills de afuera te sirven hoy y elegir cuáles instalar |
 | `/programar:bug-hunt` / `/programar:rules-migrate` | Buscar bugs en un proyecto / partir un `CLAUDE.md` largo |
 | `/avisos:instalar` / `/avisos:desinstalar` | Poner o quitar Avisos |
 | `/equipo-ia:mejorar-mi-claude` | Preguntarle a tu equipo IA si algo de Claude te sirve (no es lo mismo que `/actualizaciones:novedades`, que es sobre las versiones de este setup) |
@@ -81,6 +81,6 @@ Un jefe (`gerente-claude`) y un experto (`experto-claude`) que siguen lo nuevo d
 
 - Cambian tu `CLAUDE.md`, tus skills o tus agentes solo con tu sí, uno por uno. Antes de cada cambio se guarda una copia y una línea en el registro, y lo deshaces diciendo "deshaz el cambio <id>". Todo queda en la carpeta `equipo-ia` dentro de tu carpeta de Claude (`~/.claude/equipo-ia/`).
 - Nunca tocan tu perfil (`~/.claude/mi-perfil/`) ni sus propios archivos.
-- Lo que cuesta plata, un repo que la revisión califica ROJO o algo de tus clientes o tu trabajo vuelve a ti como pregunta. No instalan nada ni te ofrecen repos; si tú traes uno, te dan `/complementos:buscar-skill`.
+- Lo que cuesta plata, un repo que la revisión califica ROJO o algo de tus clientes o tu trabajo vuelve a ti como pregunta. No instalan nada: te dan `/complementos:buscar-skill` para un repo que traes o `/complementos:recomendar` para saber qué te conviene.
 - **Lo que no trae esta versión, a propósito:** la vigilancia automática cada noche, los ganchos (hooks), cambios a `settings.json` y tareas programadas. Algo que corre solo, sin que lo mires, necesita en cada computadora un piso de seguridad (límite de gasto, permisos cerrados, registro de lo que hizo) que todavía no se puede revisar igual en Mac y en Windows. Por ahora el equipo trabaja cuando se lo pides.
 - Funciona en Mac y en Windows (con Git for Windows, como el resto del setup).

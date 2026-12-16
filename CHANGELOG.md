@@ -10,11 +10,12 @@ Agentes que cambiaron: <agentes, o "ninguno">
 ```
 
 ## 2.5.2 (2026-12-16)
-Cambió: adaptar, ceo-base, equipo-ia (los demás solo suben de número)
+Cambió: adaptar, complementos, ceo-base, equipo-ia (los demás solo suben de número)
 Agentes que cambiaron: ninguno
-- Ya nadie te ofrece repos de GitHub ni skills de terceros: ni la entrevista, ni tu CEO, ni el equipo IA. La entrevista solo te recomienda los plugins de este setup y los conectores.
-- Si un día quieres algo de afuera, lo pides tú: `/complementos:instalar-complementos` o `/complementos:buscar-skill`. `repo-eval` sigue igual cuando le pasas un repo.
-- Tu perfil no cambia y no hace falta repetir la entrevista.
+- Se acabó la lista fija de skills de terceros. Ahora, antes de recomendarte algo de afuera, Claude investiga como un ingeniero de IA: qué está saliendo y creciendo, qué recomienda gente que sabe (con fuente y fecha) y qué te sirve a ti. Revisa cada repo: lo ROJO nunca te lo ofrece y lo AMARILLO va con su riesgo.
+- La base para todos: `grill-me` (te hace preguntas hasta que tu idea queda clara) y después `superpowers`, salvo que encuentre algo mejor para ti.
+- Nada se instala sin tu sí, en Mac y en Windows. Comando nuevo: `/complementos:recomendar`. Al final de la entrevista corre solo.
+- Si quieres un repo concreto, sigue `/complementos:buscar-skill`; `repo-eval` sigue igual. Tu perfil no cambia.
 
 ## 2.5.1 (2026-12-08)
 Cambió: ningún plugin (solo el README, la documentación y la página de presentación)

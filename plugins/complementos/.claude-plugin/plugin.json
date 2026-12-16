@@ -1,7 +1,7 @@
 {
   "name": "complementos",
   "version": "2.5.2",
-  "description": "Las skills de terceros que más rinden, con su porqué: tú eliges cuáles, se revisa cada repo primero y nada se instala sin tu sí.",
+  "description": "Investiga qué skills de afuera te sirven hoy (lo nuevo que de verdad sirve), revisa cada repo primero y nada se instala sin tu sí.",
   "author": { "name": "Joseph Eshkenazi" },
   "license": "MIT",
   "keywords": ["setup-ceo"]
