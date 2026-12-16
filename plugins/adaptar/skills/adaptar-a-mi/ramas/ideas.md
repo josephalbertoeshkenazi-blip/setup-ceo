@@ -16,15 +16,7 @@ Tiene que salir de sus palabras. No preguntas "¿tienes alguna idea de negocio?"
 - En el reflejo de esa respuesta lo nombras, para que vea que lo oíste: "Y además tienes en la cabeza una app para reservar canchas."
 
 ## Qué se ofrece en el paso final
-**gstack**, aunque la persona no programe, por su `office-hours`. Va en el grupo de "pesadas, aparte", nunca dentro del paquete, y siempre con su **propio sí**. Solo se ofrece si está en el catálogo (en verde).
-
-Cómo se ofrece (en el idioma de la persona, con sus palabras):
-
-> "Me dijiste: «quiero montar una app para reservar canchas». Hay una herramienta, gstack, que trae `office-hours`: te ayuda a aterrizar una idea como lo haría un inversionista, con preguntas duras antes de que gastes tiempo o plata. Es pesada: abre un navegador, tarda varios minutos y necesita bun (un programa aparte que te ayudo a instalar). ¿La quieres? Si no, no pasa nada."
-
-- Si es principiante, se ofrece "para cuando quieras": hoy se queda con una sola pieza.
-- Si dice que sí, se instala como las demás piezas de terceros (el comando lleno que la persona escribe) y al final va el tip de `/reload-plugins`.
-- Si dice que no, se anota y no se vuelve a ofrecer en esta entrevista.
+Solo lo del setup: el plugin `negocios` (su etiqueta `ideas` lo prende), con su porqué en sus palabras ("Me dijiste: «quiero montar una app para reservar canchas». El asesor de negocios te ayuda a ver si vale la pena antes de gastar tiempo o plata."). Nada de herramientas de terceros ni repos de GitHub (paso 9). Si es principiante, se ofrece "para cuando quieras". Si dice que no, se anota y no se vuelve a ofrecer en esta entrevista.
 
 ## Otra señal que cruza ramas: programa
-Si en cualquier momento dice que programa (escribe código, hace páginas, apps o automatizaciones con código), se prende la etiqueta `programa`. Eso abre las piezas para quien programa en el paso final (el plugin `programar`, `superpowers`, `gitleaks`). No se pregunta a quien no lo mencionó.
+Si en cualquier momento dice que programa (escribe código, hace páginas, apps o automatizaciones con código), se prende la etiqueta `programa`. Eso abre las piezas para quien programa en el paso final (el plugin `programar`). No se pregunta a quien no lo mencionó.

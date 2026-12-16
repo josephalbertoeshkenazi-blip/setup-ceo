@@ -59,7 +59,7 @@ En Mac: abre la Terminal con Cmd + Espacio, escribe "Terminal" y Enter. En Windo
 
 4. En la Terminal escribe `claude` y Enter. Adentro, escribe `/adaptar:adaptar-a-mi`.
 
-La entrevista dura unos 10 minutos. Puedes hablar libre o por voz, pausar y seguir otro día, y traer lo que otra IA (ChatGPT, por ejemplo) ya sabe de ti. No pierde nada de lo anterior. Al final te recomienda lo que te sirve e instala el resto de los plugins (`negocios`, `diseno`, `programar`, `avisos`) solo con tu sí. Las skills de terceros nunca las instala la entrevista: te deja escrito un comando `/complementos:instalar-complementos ...` y lo escribes tú.
+La entrevista dura unos 10 minutos. Puedes hablar libre o por voz, pausar y seguir otro día, y traer lo que otra IA (ChatGPT, por ejemplo) ya sabe de ti. No pierde nada de lo anterior. Al final te recomienda lo que te sirve e instala el resto de los plugins (`negocios`, `diseno`, `programar`, `avisos`) solo con tu sí. La entrevista no te ofrece skills de terceros ni repos de GitHub; si un día quieres una, escribe tú `/complementos:instalar-complementos`.
 
 Lo primero que hace `/adaptar:adaptar-a-mi` es preguntarte si ya usaste Claude Code y si usas el chat de Claude o ChatGPT. Si es así, trae lo que ya saben de ti con un copiar y pegar (tú decides qué se lee y confirmas el resumen antes de guardarlo), y después te pregunta solo lo que falta. Si no usas nada de eso, la entrevista corre completa.
 

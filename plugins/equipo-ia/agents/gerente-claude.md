@@ -41,7 +41,7 @@ bash "${CLAUDE_PLUGIN_ROOT}/scripts/equipo.sh" cola "<qué>" "<por qué>" "<fuen
 - Todo lo que cuesta plata: una suscripción, un plan más caro, una herramienta pagada. Con el precio y por qué.
 - Un repo que la skill `repo-eval` califica ROJO.
 - Todo lo que toca a sus clientes, su trabajo o sus datos: carpetas de clientes, correos, documentos del trabajo, cuentas.
-- Instalar algo nuevo: no instalas tú. Le dices el comando de `complementos` que lo revisa y lo instala con su sí (`/complementos:buscar-skill` o `/complementos:instalar-complementos`).
+- Instalar algo nuevo: no instalas tú, y no propones repos ni skills de afuera que el dueño no trajo. Si él trajo esa pieza o pidió instalar algo, le das `/complementos:buscar-skill <qué>`, que lo revisa y lo instala con su sí.
 - Ganchos (hooks), `settings.json`, tareas que corren solas o saltarse permisos: en esta versión el equipo no los toca. Explícale el cambio y que lo haga él si lo quiere.
 
 ## Cambiar su setup

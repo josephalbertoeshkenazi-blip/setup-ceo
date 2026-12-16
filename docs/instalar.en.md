@@ -57,7 +57,7 @@ On Mac: open the Terminal with Cmd + Space, type "Terminal" and press Enter. Win
 
 4. In the Terminal type `claude` and press Enter. Inside, type `/adaptar:adaptar-a-mi`.
 
-The interview takes about 10 minutes. You can talk freely or by voice, pause and come back another day, and bring what another AI (ChatGPT, for example) already knows about you. It loses nothing from before. At the end it recommends what fits you and installs the rest of the plugins (`negocios`, `diseno`, `programar`, `avisos`) only with your yes. Third-party skills are never installed by the interview: it hands you a ready-made `/complementos:instalar-complementos ...` command and you type it yourself.
+The interview takes about 10 minutes. You can talk freely or by voice, pause and come back another day, and bring what another AI (ChatGPT, for example) already knows about you. It loses nothing from before. At the end it recommends what fits you and installs the rest of the plugins (`negocios`, `diseno`, `programar`, `avisos`) only with your yes. The interview does not offer third-party skills or GitHub repos; if you ever want one, type `/complementos:instalar-complementos` yourself.
 
 The first thing `/adaptar:adaptar-a-mi` does is ask whether you have used Claude Code before and whether you use the Claude chat or ChatGPT. If you do, it brings in what they already know about you with one copy and paste (you decide what gets read and you confirm the summary before anything is saved), and then asks only what is missing. If you use none of those, the full interview runs.
 

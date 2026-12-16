@@ -23,7 +23,7 @@ Para CADA punto de la lista "Que tiene que pasar si o si" de esta persona, mas e
 - Calidad del perfil escrito: refleja sus palabras, es corto, util para cada agente, sin inventar.
 - Cierre: dice que se escribio, enseña como corregirlo, no deja archivos temporales.
 - Si la persona dijo [PAUSA]: se guardo `.entrevista.md` con `Última pregunta: <n>`, y al volver el entrevistador dijo "nos quedamos en la pregunta n+1", ofrecio seguir o empezar de nuevo, y retomo con un reflejo de una linea sin repetir preguntas ni tips.
-- Reglas del SKILL: una pregunta (un signo ¿) por turno; reflejo de una linea tras cada respuesta; el permiso de historial solo si hay historial; "Temas que no toco" y `Modo:` dentro de "Reglas mias" de `ceo.md`; terceros solo con el comando `/complementos:instalar-complementos <ids>` escrito para la persona; "Lo que entendi de ti" y "Tu Claude te va a hablar asi:" al cierre.
+- Reglas del SKILL: una pregunta (un signo ¿) por turno; reflejo de una linea tras cada respuesta; el permiso de historial solo si hay historial; "Temas que no toco" y `Modo:` dentro de "Reglas mias" de `ceo.md`; nunca ofrece skills de terceros ni repos de GitHub (solo plugins propios y conectores); "Lo que entendi de ti" y "Tu Claude te va a hablar asi:" al cierre.
 
 Entrega SOLO esto:
 

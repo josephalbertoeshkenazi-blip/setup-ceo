@@ -9,6 +9,13 @@ Agentes que cambiaron: <agentes, o "ninguno">
 - Qué cambió, en palabras simples.
 ```
 
+## 2.5.2 (2026-12-16)
+Cambió: adaptar, ceo-base, equipo-ia (los demás solo suben de número)
+Agentes que cambiaron: ninguno
+- Ya nadie te ofrece repos de GitHub ni skills de terceros: ni la entrevista, ni tu CEO, ni el equipo IA. La entrevista solo te recomienda los plugins de este setup y los conectores.
+- Si un día quieres algo de afuera, lo pides tú: `/complementos:instalar-complementos` o `/complementos:buscar-skill`. `repo-eval` sigue igual cuando le pasas un repo.
+- Tu perfil no cambia y no hace falta repetir la entrevista.
+
 ## 2.5.1 (2026-12-08)
 Cambió: ningún plugin (solo el README, la documentación y la página de presentación)
 Agentes que cambiaron: ninguno

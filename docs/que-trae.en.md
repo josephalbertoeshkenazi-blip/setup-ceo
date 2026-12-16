@@ -37,7 +37,7 @@ One hard rule: nothing important reaches another person until you say "send it" 
 
 ## Optional skills, and why
 
-These are other people's projects, installed from their own source at a pinned version. Nothing is copied here. See [catalogo.json](../plugins/complementos/skills/instalar-complementos/catalogo.json) for exact commands, licenses, commits and the review of each one. The interview picks the few that fit you; nothing here is a must.
+These are other people's projects, installed from their own source at a pinned version. Nothing is copied here. See [catalogo.json](../plugins/complementos/skills/instalar-complementos/catalogo.json) for exact commands, licenses, commits and the review of each one. Nobody offers them to you: not the interview, not your CEO. They are here in case you ever want one and type `/complementos:instalar-complementos` yourself.
 
 | Skill | Why you would want it |
 |---|---|
@@ -81,6 +81,6 @@ A lead (`gerente-claude`) and a specialist (`experto-claude`) who follow what is
 
 - They change your `CLAUDE.md`, your skills or your agents only after your yes, one at a time. Before each change a copy and a log line are saved, and you undo it by saying "deshaz el cambio <id>" (undo change <id>). Everything stays in the `equipo-ia` folder inside your Claude folder (`~/.claude/equipo-ia/`).
 - They never touch your profile (`~/.claude/mi-perfil/`) or their own files.
-- Anything that costs money, a repo the review rates RED, or anything about your clients or your work comes back to you as a question. They install nothing: they give you the `complementos` command.
+- Anything that costs money, a repo the review rates RED, or anything about your clients or your work comes back to you as a question. They install nothing and do not offer repos; if you bring one, they give you `/complementos:buscar-skill`.
 - **Left out of this version on purpose:** the automatic nightly watch, hooks, changes to `settings.json` and scheduled jobs. Something that runs on its own, without you watching, needs a safety floor on each computer (a spending cap, locked-down permissions, a log of what it did) that cannot yet be checked the same way on Mac and Windows. For now the team works when you ask.
 - Works on Mac and Windows (with Git for Windows, like the rest of the setup).

@@ -11,6 +11,8 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { raiz, BASH, carpetaConHerramientas, baseWindows } from './ayuda.mjs';
 const skill = join(raiz, 'plugins/adaptar/skills/adaptar-a-mi');
 const leer = (rel) => readFileSync(join(skill, rel), 'utf8');
+// Piezas de terceros del catálogo (repos de GitHub): la entrevista no las ofrece (16-dic-2026).
+const TERCEROS_RE = /\b(superpowers|gstack|graphify|impeccable|last30days|avoid-ai-writing|hyperframes|claude-video-vision|animaciones|obsidian-markdown|gitleaks)\b/;
 const script = join(raiz, 'plugins/adaptar/scripts/leer-export.sh');
 
 // Cuenta oraciones: un punto, signo de pregunta o exclamación seguido de espacio o del final.
@@ -74,11 +76,15 @@ describe('ramas', () => {
     assert.match(fila('empleado', 'E5'), /suben? datos/);
   });
 
-  test('S3 y S4 escriben Modo: tutor|asistente y cambian cómo se presenta avoid-ai-writing', () => {
+  test('S3 y S4 escriben Modo: tutor|asistente y en modo tutor Claude revisa SU texto', () => {
     for (const id of ['S3', 'S4']) assert.match(fila('estudiante', id), /Modo/);
     assert.match(leer('ramas/estudiante.md'), /`Modo: tutor` o `Modo: asistente`/);
-    assert.match(fila('estudiante', 'S4'), /avoid-ai-writing/);
     assert.match(leer('ramas/estudiante.md'), /para revisar TU texto/);
+  });
+
+  test('ninguna rama prende piezas de terceros (la entrevista no ofrece repos de GitHub)', () => {
+    for (const rama of ['empleado', 'estudiante', 'fundador', 'creativo', 'personal', 'principiante', 'ideas'])
+      assert.doesNotMatch(leer(`ramas/${rama}.md`), TERCEROS_RE, rama);
   });
 
   test('fundador activa los campos de negocios y F7 activa diseno', () => {
@@ -107,14 +113,13 @@ describe('ramas', () => {
     for (const id of ['B4', 'B5']) assert.match(fila('principiante', id), /tips/);
   });
 
-  test('ideas.md: la señal vale en cualquier rama y gstack lleva su propio sí', () => {
+  test('ideas.md: la señal vale en cualquier rama y solo ofrece negocios, nada de terceros', () => {
     const md = leer('ramas/ideas.md');
     assert.match(md, /`ideas`/);
     assert.match(md, /cualquier rama/);
-    assert.match(md, /office-hours/);
-    assert.match(md, /como lo haría un inversionista/);
-    assert.match(md, /propio sí/);
-    assert.match(md, /bun/);
+    assert.match(md, /el plugin `negocios`/);
+    assert.match(md, /Nada de herramientas de terceros ni repos de GitHub/);
+    assert.doesNotMatch(md, /office-hours|bun\b/);
   });
 });
 
@@ -478,11 +483,13 @@ describe('SKILL.md', () => {
       assert.doesNotMatch(b, /plugin (install|marketplace add)|git clone|pip install|pipx install|uv tool|npm |npx |curl|sudo|brew install|\.\/setup/);
   });
 
-  test('terceros: solo el comando lleno; propios: con el mercado de listar-agentes, sin escribirlo fijo', () => {
-    assert.match(md, /`\/complementos:instalar-complementos [a-z0-9-]+ [a-z0-9-]+`/);
+  test('paso 9: solo plugins propios y conectores; nunca ofrece terceros ni el comando de complementos', () => {
+    const p9 = md.slice(pos('## Paso 9.'), pos('## Paso 10.'));
+    assert.match(p9, /\*\*Solo piezas `plugin-propio` y `conector-guia`\.\*\* Nunca ofrezcas piezas de terceros/);
+    assert.doesNotMatch(p9, /instalar-complementos|Pesadas|gstack|TU texto/);
+    assert.doesNotMatch(md, TERCEROS_RE);
     assert.match(md, /`claude plugin install <plugin>@<mercado>`/);
     assert.doesNotMatch(md, /@setup-(joseph|ceo)/);
-    assert.match(md, /propio sí/);
     assert.match(md, /\*\*una\*\* usar primero/);
   });
 
@@ -504,9 +511,9 @@ describe('SKILL.md', () => {
     for (const t of ['/seguridad:revisar-mi-seguridad', '/reload-plugins', '~/.claude/mi-perfil/']) assert.ok(cierre.includes(t), t);
   });
 
-  test('para la simulación: estudiante en modo tutor y gstack para quien tiene ideas', () => {
-    assert.match(md, /para revisar TU texto/);
-    assert.match(md, /gstack se ofrece a quien tiene la etiqueta `ideas`/);
+  test('para la simulación: quien tiene ideas recibe negocios, no gstack', () => {
+    assert.doesNotMatch(md, /gstack se ofrece/);
+    assert.match(leer('ramas/ideas.md'), /el plugin `negocios` \(su etiqueta `ideas` lo prende\)/);
   });
 });
 
