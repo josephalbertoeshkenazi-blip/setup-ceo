@@ -1,6 +1,6 @@
 {
   "name": "complementos",
-  "version": "2.5.2",
+  "version": "2.6.0",
   "description": "Investiga qué skills de afuera te sirven hoy (lo nuevo que de verdad sirve), revisa cada repo primero y nada se instala sin tu sí.",
   "author": { "name": "Joseph Eshkenazi" },
   "license": "MIT",

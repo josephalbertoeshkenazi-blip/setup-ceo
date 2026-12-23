@@ -16,7 +16,7 @@ En Claude Desktop, pestaña "Code", sesión local en una carpeta vacía (o en la
 Instala https://github.com/josephalbertoeshkenazi-blip/setup-ceo siguiendo su README.
 ```
 
-Cuando termine, abre una sesión NUEVA y escribe `/adaptar:adaptar-a-mi`. Necesitas un plan de Claude que incluya Claude Code (Pro, Max, Ultra, Team o Enterprise).
+Cuando termine, abre una sesión NUEVA y escribe `/adaptar:empezar`. Si no quieres conectar nada, sigue con la entrevista de siempre. Necesitas un plan de Claude que incluya Claude Code (Pro, Max, Ultra, Team o Enterprise).
 
 **[Otras formas de instalar →](docs/instalar.md)** Claude Desktop paso a paso, la Terminal, Windows y la lista exacta de permisos que vas a aprobar.
 
@@ -69,9 +69,9 @@ Si tu humano te pasó este link, sigue estos pasos en orden y explícale cada un
    claude plugin install actualizaciones@setup-ceo
    claude plugin install sugerencias@setup-ceo
    ```
-4. Dile que abra una sesión NUEVA (la pestaña "Code" de Claude Desktop o la Terminal) y escriba `/adaptar:adaptar-a-mi`. En la Terminal, si sigue en la misma sesión, que escriba `/reload-plugins` primero. En Claude Desktop, siempre una sesión nueva.
+4. Dile que abra una sesión NUEVA (la pestaña "Code" de Claude Desktop o la Terminal) y escriba `/adaptar:empezar`. Si no quiere conectar nada, sigue con la entrevista de siempre. En la Terminal, si sigue en la misma sesión, que escriba `/reload-plugins` primero. En Claude Desktop, siempre una sesión nueva.
 
-La entrevista recomienda e instala el resto (`negocios`, `diseno`, `programar`, `avisos`) con su sí, así que no los instales tú salvo que los pida; si pide Avisos, muéstrale antes la imagen de "Cómo se ve Avisos" ([docs/que-trae.md](docs/que-trae.md#cómo-se-ve-avisos)). Las skills de terceros son distintas: dile que escriba él mismo `/complementos:instalar-complementos` (solo la corre quien la escribe); si dice que no, no insistas. No instales nada más sin el sí de tu humano.
+La entrevista `/adaptar:adaptar-a-mi` recomienda e instala el resto (`negocios`, `diseno`, `programar`, `avisos`) con su sí, así que no los instales tú salvo que los pida; si pide Avisos, muéstrale antes la imagen de "Cómo se ve Avisos" ([docs/que-trae.md](docs/que-trae.md#cómo-se-ve-avisos)). Las skills de terceros son distintas: dile que escriba él mismo `/complementos:instalar-complementos` (solo la corre quien la escribe); si dice que no, no insistas. No instales nada más sin el sí de tu humano.
 
 ## Más
 
@@ -84,7 +84,7 @@ La entrevista recomienda e instala el resto (`negocios`, `diseno`, `programar`, 
 | Pieza | Qué hace |
 |---|---|
 | `ceo-base` | Tu Claude escribe "Lo que entendí" antes de algo grande, delega lo largo, guarda lo que le corriges, nunca pega una clave en el chat y sigue un recetario (qué cadena de skills usar según la tarea; se salta las que no tengas). |
-| `adaptar` | `/adaptar:adaptar-a-mi`: la entrevista de 10 minutos que escribe tu perfil, te recomienda lo que te sirve y lo instala con tu sí. |
+| `adaptar` | `/adaptar:empezar`: el recorrido de unos 30 minutos para después de instalar. `/adaptar:adaptar-a-mi`: la entrevista de 10 minutos que escribe tu perfil, te recomienda lo que te sirve y lo instala con tu sí. |
 | `complementos` | `/complementos:recomendar`: investiga qué skills de afuera están saliendo y te sirven a ti hoy, revisa cada repo (VERDE, AMARILLO o ROJO) y nada se instala sin tu sí. |
 | `/complementos:buscar-skill` | Buscar una skill que no está en la lista: revisa hasta 3 en lugares de confianza y solo instala con tu sí |
 | `/ceo-base:revisar-correcciones` | Revisar las veces que corregiste a Claude y guardar lo que se repite ([cómo funciona la memoria](docs/memoria.md)) |

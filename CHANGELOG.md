@@ -9,6 +9,17 @@ Agentes que cambiaron: <agentes, o "ninguno">
 - Qué cambió, en palabras simples.
 ```
 
+## 2.6.0 (2026-12-23)
+Cambió: adaptar
+Agentes que cambiaron: ninguno
+- Recorrido nuevo para después de instalar: escribe `/adaptar:empezar`. Son 6 paradas, unos 30 minutos. Te pregunta qué programas usas, te pide UN permiso para revisar (y le dices qué no quieres que vea), conecta de a uno, lee en solo mirar, te muestra "Lo que vi de tu negocio" y termina con 3 propuestas de qué construir primero. Si no quieres conectar nada, sigues con la entrevista de siempre. (en prueba en Windows)
+- Para leer tu correo, antes tienes que hacer unos clics en claude.ai que bloquean el envío. Si la comprobación no pasa, ese día no lo lee. El correo de una empresa todavía no lo conecta.
+- Solo mirar: mientras te conoce, un portero tranca enviar, responder, reenviar, borrar y cambiar en tus conectores (correo, calendario, archivos), y antes de leer tu correo lo comprueba. Se apaga solo si tú lo pides. (en prueba en Windows)
+- En una PC con Windows sin Git, el portero tranca las herramientas que escriben de tus conectores aunque solo mirar esté apagado. (en prueba en Windows)
+- Traer lo de ChatGPT ahora pregunta antes de abrir nada: "¿Quieres que te abra ChatGPT y te deje copiado el texto?". (en prueba en Windows)
+- Quitamos frases que prometían de más ("todo queda en tu computadora"): tu perfil queda en tu computadora; lo que Claude lee pasa por Anthropic como cualquier mensaje.
+- Los demás plugins no cambian; solo suben de número de versión.
+
 ## 2.5.2 (2026-12-16)
 Cambió: adaptar, complementos, ceo-base, equipo-ia (los demás solo suben de número)
 Agentes que cambiaron: ninguno

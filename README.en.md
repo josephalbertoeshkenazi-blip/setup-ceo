@@ -16,7 +16,7 @@ In Claude Desktop, the "Code" tab, a local session in an empty folder (or in the
 Install https://github.com/josephalbertoeshkenazi-blip/setup-ceo by following its README.
 ```
 
-When it finishes, start a NEW session and type `/adaptar:adaptar-a-mi`. You need a Claude plan that includes Claude Code (Pro, Max, Ultra, Team or Enterprise).
+When it finishes, start a NEW session and type `/adaptar:empezar`. If you do not want to connect anything, it runs the usual interview. You need a Claude plan that includes Claude Code (Pro, Max, Ultra, Team or Enterprise).
 
 **[Other ways to install →](docs/instalar.en.md)** Claude Desktop step by step, the Terminal, Windows and the exact list of permissions you will approve.
 
@@ -69,9 +69,9 @@ If your human gave you this link, follow these steps in order and explain each o
    claude plugin install actualizaciones@setup-ceo
    claude plugin install sugerencias@setup-ceo
    ```
-4. Tell them to open a NEW session (the "Code" tab in Claude Desktop, or the Terminal) and type `/adaptar:adaptar-a-mi`. In the Terminal, if they stay in the same session, they type `/reload-plugins` first. In Claude Desktop, always a new session.
+4. Tell them to open a NEW session (the "Code" tab in Claude Desktop, or the Terminal) and type `/adaptar:empezar`. If they do not want to connect anything, it runs the usual interview. In the Terminal, if they stay in the same session, they type `/reload-plugins` first. In Claude Desktop, always a new session.
 
-The interview recommends and installs the rest (`negocios`, `diseno`, `programar`, `avisos`) with their yes, so do not install those yourself unless they ask; if they ask for Avisos, show them the "How Avisos looks" image first ([docs/que-trae.en.md](docs/que-trae.en.md#how-avisos-looks)). Third-party skills are different: tell them to type `/complementos:instalar-complementos` themselves (only the person who types it can start it); if they say no, do not insist. Do not install anything else without your human's yes.
+The `/adaptar:adaptar-a-mi` interview recommends and installs the rest (`negocios`, `diseno`, `programar`, `avisos`) with their yes, so do not install those yourself unless they ask; if they ask for Avisos, show them the "How Avisos looks" image first ([docs/que-trae.en.md](docs/que-trae.en.md#how-avisos-looks)). Third-party skills are different: tell them to type `/complementos:instalar-complementos` themselves (only the person who types it can start it); if they say no, do not insist. Do not install anything else without your human's yes.
 
 ## More
 
@@ -84,7 +84,7 @@ The interview recommends and installs the rest (`negocios`, `diseno`, `programar
 | Piece | What it does |
 |---|---|
 | `ceo-base` | Your Claude writes "what I understood" before big tasks, delegates long work, keeps what you correct, never pastes a key in the chat, and follows a recipe book (which chain of skills for which task; skips skills you do not have). |
-| `adaptar` | `/adaptar:adaptar-a-mi`: the 10-minute interview that writes your profile, recommends what fits you and installs it with your yes. |
+| `adaptar` | `/adaptar:empezar`: the roughly 30-minute walkthrough for right after installing. `/adaptar:adaptar-a-mi`: the 10-minute interview that writes your profile, recommends what fits you and installs it with your yes. |
 | `complementos` | `/complementos:recomendar`: researches which outside skills are new and fit you today, checks each repo (GREEN, YELLOW or RED) and nothing installs without your yes. |
 | `/complementos:buscar-skill` | Find a skill that is not on the list: reviews up to 3 in trusted places and only installs with your yes |
 | `/ceo-base:revisar-correcciones` | Review the times you corrected Claude and keep what repeats ([how memory works](docs/memoria.en.md)) |
