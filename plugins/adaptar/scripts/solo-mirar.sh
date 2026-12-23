@@ -70,7 +70,7 @@ toca_la_marca() {
 # Lo que pasa sin preguntar aunque nombre el candado: cada forma sola en el comando, sin nada pegado.
 DONDE='"?[^[:space:]"'"'"'`;&|<>()*?[]*/\.claude/mi-perfil'
 PUROS=(
-  '^[[:space:]]*(bash[[:space:]]+)?("[^"$`;&|<>()]*solo-mirar\.sh"|'"'"'[^'"'"'$`;&|<>()]*solo-mirar\.sh'"'"'|[^[:space:]"'"'"'$`;&|<>()]*solo-mirar\.sh)[[:space:]]+--(estado|prender)[[:space:]]*$'
+  '^[[:space:]]*(bash[[:space:]]+)?("[^"$`;&|<>()]*solo-mirar\.sh"|"\$\{CLAUDE_PLUGIN_ROOT\}/scripts/solo-mirar\.sh"|'"'"'[^'"'"'$`;&|<>()]*solo-mirar\.sh'"'"'|[^[:space:]"'"'"'$`;&|<>()]*solo-mirar\.sh)[[:space:]]+--(estado|prender)[[:space:]]*$'
   "^[[:space:]]*rm[[:space:]]+-f[[:space:]]+$DONDE/\\.empezar\\.md\"?[[:space:]]*\$"
   "^[[:space:]]*remove-item[[:space:]]+-force[[:space:]]+-erroraction[[:space:]]+silentlycontinue[[:space:]]+$DONDE/\\.empezar\\.md\"?[[:space:]]*\$"
   "^[[:space:]]*mkdir[[:space:]]+-p[[:space:]]+$DONDE/?\"?[[:space:]]*\$"

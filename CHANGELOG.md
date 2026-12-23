@@ -18,6 +18,9 @@ Agentes que cambiaron: ninguno
 - En una PC con Windows sin Git, el portero tranca las herramientas que escriben de tus conectores aunque solo mirar esté apagado. (en prueba en Windows)
 - Traer lo de ChatGPT ahora pregunta antes de abrir nada: "¿Quieres que te abra ChatGPT y te deje copiado el texto?". (en prueba en Windows)
 - Quitamos frases que prometían de más ("todo queda en tu computadora"): tu perfil queda en tu computadora; lo que Claude lee pasa por Anthropic como cualquier mensaje.
+- `/adaptar:empezar` arranca solo cuando tú lo escribes; Claude no lo empieza por su cuenta mientras se prueba en Windows.
+- Si no hay forma de comprobar el candado (no se ve la versión de Claude, o la computadora no tiene Git), ese día no lee tu correo ni tu calendario y te lo dice. (en prueba en Windows)
+- Si algo intenta apagar o tocar solo mirar, Claude Code te pregunta antes, aunque tengas reglas que dejan pasar comandos. Dale Yes solo si tú lo pediste.
 - Los demás plugins no cambian; solo suben de número de versión.
 
 ## 2.5.2 (2026-12-16)
