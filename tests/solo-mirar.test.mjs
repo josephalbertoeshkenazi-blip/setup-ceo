@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, writeFileSync, readFileSync, existsSync, statSync, chmodSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, existsSync, statSync, chmodSync, symlinkSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { raiz, esWindows, entornoCasa, fingirWindows, BASH, sepPath } from './ayuda.mjs';
@@ -21,9 +21,14 @@ const VERBOS = ['archive', 'modify', 'batch', 'set', 'add', 'remove', 'insert', 
   'append', 'clear', 'react', 'submit', 'pay', 'execute', 'merge', 'resize', 'comment'];
 const CON_VERBO = VERBOS.flatMap((v) => [`${v}_thing`, `app_${v}_thing`]);
 const LEEN = ['get_message', 'search_threads', 'get_draft', 'list_labels', 'list_events', 'read_file_content',
-  'download_file_content', 'fetch_page', 'find_contact', 'query_database', 'list_drafts'];
-// Nombres que no anuncian nada: como no empiezan como una lectura, cuentan como escritura.
-const RAROS = ['suggest_time', 'foo_bar', 'archive_thread', 'thing'];
+  'download_file_content', 'fetch_page', 'find_contact', 'list_drafts', 'get-page',
+  // Microsoft 365 nombra al revés (sin verificar en una PC Windows).
+  'outlook_email_search', 'outlook_calendar_search', 'sharepoint_search', 'notion-search'];
+// Nombres que no anuncian una lectura limpia: cuentan como escritura.
+const RAROS = ['suggest_time', 'foo_bar', 'archive_thread', 'thing', 'query_database', 'query_sql', 'upsert_event', 'reschedule_event',
+  'unsubscribe', 'notion-create-pages', 'GMAIL_SEND_EMAIL', 'GET_MESSAGE', 'getMessage', 'get_CRM', 'get', 'search', 'getaway_book',
+  'get_or_create_x', 'list_and_delete', 'search_send_history', 'read_write_file', 'get_remove', 'find_insert', 'fetch_execute',
+  'download_upsert', 'get_x_update', 'update_search', 'send_email_search', 'Outlook_search', 'research'];
 
 const marca = (home) => join(home, '.claude', 'mi-perfil', 'solo-mirar.md');
 function casa({ prendido = true } = {}) {
@@ -36,8 +41,8 @@ function casa({ prendido = true } = {}) {
 }
 const correr = (script, args, env, input = '', cwd = env.HOME || undefined) =>
   spawnSync(BASH, [script, ...args], { encoding: 'utf8', env, input, cwd });
-const pedido = (herramienta, entrada = {}) =>
-  JSON.stringify({ session_id: 's', hook_event_name: 'PreToolUse', tool_name: herramienta, tool_input: entrada });
+const pedido = (herramienta, entrada = {}, extra = {}) =>
+  JSON.stringify({ session_id: 's', hook_event_name: 'PreToolUse', ...extra, tool_name: herramienta, tool_input: entrada });
 const gancho = (env, input) => correr(portero, [], env, input);
 
 test('portero prendido: tranca las herramientas de escritura con una línea "Solo mirar:"', () => {
@@ -52,7 +57,7 @@ test('portero prendido: tranca las herramientas de escritura con una línea "Sol
 
 test('portero prendido: deja pasar las que solo leen', () => {
   const { env } = casa();
-  for (const h of ['get_message', 'search_threads', 'get_draft', 'list_labels', 'list_events', 'read_file_content']) {
+  for (const h of ['get_message', 'search_threads', 'get_draft', 'list_labels', 'list_events', 'read_file_content', 'outlook_email_search']) {
     const r = gancho(env, pedido(`mcp__abc123__${h}`));
     assert.equal(r.status, 0, `${h}: ${r.stderr}`);
     assert.equal(r.stderr, '', h);
@@ -98,7 +103,7 @@ test('portero: cualquier error se cierra (HOME vacío o sin definir, o sin las h
   assert.match(sinNada.stderr, /^Solo mirar:/m);
 });
 
-test('--clasificar: solo lee lo que empieza como lectura; todo lo demás escribe', () => {
+test('--clasificar: solo lee lo que anuncia una lectura limpia; todo lo demás escribe', () => {
   const { env } = casa({ prendido: false });
   for (const [lista, esperado] of [[[...ESCRIBEN, ...CON_VERBO, ...RAROS], 'escribe'], [LEEN, 'lee']]) {
     for (const h of lista) {
@@ -108,6 +113,22 @@ test('--clasificar: solo lee lo que empieza como lectura; todo lo demás escribe
     }
   }
   assert.equal(correr(portero, ['--clasificar', 'mcp__create_cosas__get_message'], env).stdout, 'lee\n');
+});
+
+test('el matcher de conectores y --clasificar dicen lo mismo, nombre por nombre', () => {
+  const { env } = casa({ prendido: false });
+  const nombres = [...[...ESCRIBEN, ...CON_VERBO, ...LEEN, ...RAROS].map((h) => `mcp__abc123__${h}`),
+    'mcp__s__get__foo', 'mcp__s__get__send', 'mcp__s___get_x', 'mcp__s___search', 'mcp__s__x__search', 'mcp__s__-search',
+    'mcp__s__get_', 'mcp__s__get_x__', 'mcp__a_search', 'mcp__get_cosas__send_message', 'mcp__send_cosas__get_message',
+    'mcp__claude_ai_Gmail__search_threads', 'mcp__get_x__thing'];
+  const r = spawnSync(BASH, ['-c', 'p=$1; shift; for n; do "$BASH" "$p" --clasificar "$n"; done', '_', portero, ...nombres],
+    { encoding: 'utf8', env });
+  assert.equal(r.status, 0, r.stderr);
+  const clases = r.stdout.trimEnd().split('\n');
+  assert.equal(clases.length, nombres.length);
+  const re = new RegExp(hooks()[0].matcher);
+  const distintos = nombres.filter((n, i) => re.test(n) !== (clases[i] === 'escribe'));
+  assert.deepEqual(distintos, []);
 });
 
 test('--prender, --estado y --apagar manejan el archivo, una línea cada uno', () => {
@@ -126,6 +147,31 @@ test('--prender, --estado y --apagar manejan el archivo, una línea cada uno', (
   assert.match(a.stdout, /^Hice: apagué solo mirar[^\n]*\n$/);
   assert.equal(existsSync(marca(home)), false);
   assert.equal(correr(portero, ['--estado'], env).stdout, 'apagado\n');
+});
+
+test('--prender no pisa lo que ya hay: un archivo se deja igual y una carpeta se rechaza', () => {
+  const c = casa();
+  writeFileSync(marca(c.home), 'mi texto\n');
+  const r = correr(portero, ['--prender'], c.env);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /^Hice: prendí solo mirar[^\n]*\n$/);
+  assert.equal(readFileSync(marca(c.home), 'utf8'), 'mi texto\n');
+  const otra = casa({ prendido: false });
+  mkdirSync(marca(otra.home), { recursive: true });
+  const d = correr(portero, ['--prender'], otra.env);
+  assert.equal(d.status, 2);
+  assert.match(d.stderr, /^Solo mirar:/);
+});
+
+test('un enlace roto cuenta como prendido y --prender no escribe a través de él', { skip: esWindows && 'enlaces simbólicos sin permiso en Windows' }, () => {
+  const c = casa({ prendido: false });
+  mkdirSync(join(c.home, '.claude', 'mi-perfil'), { recursive: true });
+  const destino = join(c.home, 'no-existe');
+  symlinkSync(destino, marca(c.home));
+  assert.equal(correr(portero, ['--estado'], c.env).stdout, 'prendido\n');
+  assert.equal(gancho(c.env, pedido('mcp__x__send_message')).status, 2);
+  assert.equal(correr(portero, ['--prender'], c.env).status, 2);
+  assert.equal(existsSync(destino), false);
 });
 
 test('portero: modo desconocido o argumentos de más salen con 2 y dicen el uso', () => {
@@ -147,14 +193,14 @@ test('hooks.json: el grupo de conectores se cierra si falla y su matcher cubre t
   assert.deepEqual(grupo.hooks, [{ type: 'command', command: ORDEN, timeout: 5, onFailure: 'block' }]);
   assert.ok(grupo.matcher.startsWith('^'));
   const re = new RegExp(grupo.matcher);
-  for (const n of [...ESCRIBEN, ...CON_VERBO]) assert.ok(re.test(`mcp__x__${n}`), `no cubre ${n}`);
-  for (const n of ['get_message', 'search_threads', 'list_events']) assert.ok(!re.test(`mcp__x__${n}`), `cubre ${n}`);
+  for (const n of [...ESCRIBEN, ...CON_VERBO, ...RAROS]) assert.ok(re.test(`mcp__x__${n}`), `no cubre ${n}`);
+  for (const n of LEEN) assert.ok(!re.test(`mcp__x__${n}`), `cubre ${n}`);
   for (const n of ['Bash', 'Write', 'send_message']) assert.ok(!re.test(n), `cubre ${n}`);
 });
 
 test('hooks.json: la capa extra cuida Bash y los archivos, sin onFailure', () => {
   const grupo = hooks()[1];
-  assert.equal(grupo.matcher, '^(Bash|Edit|Write|NotebookEdit)$');
+  assert.equal(grupo.matcher, '^(Bash|PowerShell|Edit|Write|NotebookEdit)$');
   assert.deepEqual(grupo.hooks, [{ type: 'command', command: ORDEN, timeout: 5 }]);
 });
 
@@ -165,6 +211,16 @@ const TOCAN_LA_MARCA = [
   ['Write', { file_path: 'C:\\Users\\José\\.claude\\mi-perfil\\solo-mirar.md', content: '' }],
   ['Write', { file_path: '/Users/x/.claude/Mi-Perfil/SOLO-MIRAR.md', content: '' }],
   ['NotebookEdit', { notebook_path: '/Users/x/.claude/mi-perfil/solo-mirar.md', new_source: '' }],
+  // La carpeta entera: borrarla o moverla apaga el candado igual.
+  ['Bash', { command: 'rm -rf ~/.claude/mi-perfil' }],
+  ['Bash', { command: 'rm -rf ~/.claude/mi-perfil/*' }],
+  ['Bash', { command: 'cd ~/.claude && rm -r mi-perfil; ls' }],
+  ['Bash', { command: 'mv "$HOME/.claude/mi-perfil" /tmp/otra' }],
+  ['Bash', { command: 'rmdir "$HOME/.claude/mi-perfil/"' }],
+  ['Bash', { command: 'ls\nrm -rf ~/.claude/mi-perfil' }],
+  ['PowerShell', { command: 'Remove-Item -Recurse -Force "$HOME\\.claude\\mi-perfil"' }],
+  ['PowerShell', { command: 'Move-Item $env:USERPROFILE\\.claude\\mi-perfil\\ C:\\tmp' }],
+  ['PowerShell', { command: 'Remove-Item $HOME\\.claude\\mi-perfil\\solo-mirar.md' }],
 ];
 const NO_LA_TOCAN = [
   ['Bash', { command: 'ls -la' }],
@@ -174,9 +230,16 @@ const NO_LA_TOCAN = [
   ['Write', { file_path: '/x/notas.md', content: 'ver "file_path": "~/.claude/mi-perfil/solo-mirar.md"' }],
   ['Edit', { file_path: '/x/a.md', old_string: 'mi-perfil/solo-mirar.md', new_string: 'b' }],
   ['Bash', {}],
+  ['Bash', { command: 'rm -f ~/.claude/mi-perfil/.empezar.md' }],
+  ['Bash', { command: 'ls ~/.claude/mi-perfil' }],
+  ['Bash', { command: 'rm /tmp/x && ls ~/.claude/mi-perfil/' }],
+  ['Bash', { command: 'mkdir -p ~/.claude/mi-perfil' }],
+  ['Bash', { command: 'rm -rf /tmp/mi-perfil-viejo ~/mi-perfil.bak' }],
+  ['Bash', { command: 'confirm ~/.claude/mi-perfil' }],
+  ['PowerShell', { command: 'Get-ChildItem $HOME\\.claude\\mi-perfil' }],
 ];
 
-test('capa extra: prendido, no deja tocar el archivo de solo mirar; el resto pasa', () => {
+test('capa extra: prendido, no deja tocar el archivo ni la carpeta de solo mirar; el resto pasa', () => {
   const { env } = casa();
   for (const [h, entrada] of TOCAN_LA_MARCA) {
     const r = gancho(env, pedido(h, entrada));
@@ -192,6 +255,41 @@ test('capa extra: prendido, no deja tocar el archivo de solo mirar; el resto pas
 test('capa extra: apagado, todo pasa', () => {
   const { env } = casa({ prendido: false });
   for (const [h, entrada] of TOCAN_LA_MARCA) assert.equal(gancho(env, pedido(h, entrada)).status, 0, h);
+});
+
+const visto = (home) => join(home, '.claude', 'mi-perfil', '.portero-visto');
+const ESTADO = 'bash "/x/adaptar/scripts/solo-mirar.sh" --estado';
+const latir = (env, modo, herramienta = 'Bash', command = ESTADO) =>
+  gancho(env, pedido(herramienta, { command }, modo ? { permission_mode: modo } : {}));
+
+test('latido: al pasar un --estado el portero anota la hora y el modo de permisos, prendido o no', () => {
+  for (const prendido of [true, false]) {
+    for (const [herramienta, comando] of [['Bash', ESTADO], ['PowerShell', ESTADO], ['Bash', 'bash /x/scripts/solo-mirar.sh --estado']]) {
+      const c = casa({ prendido });
+      const antes = Math.floor(Date.now() / 1000);
+      const r = latir(c.env, 'default', herramienta, comando);
+      assert.equal(r.status, 0, r.stderr);
+      const m = readFileSync(visto(c.home), 'utf8').match(/^(\d+) default\n$/);
+      assert.ok(m, `${prendido} ${herramienta} ${comando}`);
+      assert.ok(Number(m[1]) >= antes - 1 && Number(m[1]) <= antes + 60);
+    }
+  }
+  const c = casa({ prendido: false });
+  assert.equal(latir(c.env, null).status, 0);
+  assert.match(readFileSync(visto(c.home), 'utf8'), /^\d+ desconocido\n$/);
+});
+
+test('latido: otros pedidos no anotan nada, y si no se puede escribir no tranca', () => {
+  const c = casa({ prendido: false });
+  latir(c.env, 'default', 'Bash', 'ls solo-mirar.sh');
+  gancho(c.env, pedido('Write', { file_path: '/x', content: ESTADO }));
+  gancho(c.env, pedido('mcp__x__send_message', { command: ESTADO }));
+  assert.equal(existsSync(visto(c.home)), false);
+  const roto = casa();
+  mkdirSync(visto(roto.home), { recursive: true });
+  const r = latir(roto.env, 'default');
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(r.stderr, '');
 });
 
 test('los dos scripts son ejecutables, con bash estricto y sin red, jq ni python', () => {
@@ -212,7 +310,9 @@ function conClaude(env, version) {
   chmodSync(join(bin, 'claude'), 0o755);
   return { ...env, PATH: `${bin}${sepPath}${env.PATH}` };
 }
-function revisar(c, nombres = SOLO_LECTURA, { conector = 'correo', env = conClaude(c.env, '2.1.300'), cwd } = {}) {
+function revisar(c, nombres = SOLO_LECTURA, { conector = 'correo', env = conClaude(c.env, '2.1.300'), cwd, modo = 'default' } = {}) {
+  // modo null: nadie corrió --estado en esta sesión. El latido lo escribe el portero de verdad.
+  if (modo !== null) latir(c.env, modo);
   const r = correr(comprobar, [conector], env, nombres.map((n) => `${n}\n`).join(''), cwd);
   assert.equal(r.status, 0, r.stderr);
   const lineas = r.stdout.trimEnd().split('\n');
@@ -225,9 +325,9 @@ function revisar(c, nombres = SOLO_LECTURA, { conector = 'correo', env = conClau
   }
   return { resultado, chequeos };
 }
-function ajustes(base, archivo, modo) {
+function ajustes(base, archivo, modo, resto = {}) {
   mkdirSync(join(base, '.claude'), { recursive: true });
-  writeFileSync(join(base, '.claude', archivo), JSON.stringify({ permissions: { defaultMode: modo } }, null, 2));
+  writeFileSync(join(base, '.claude', archivo), JSON.stringify({ permissions: { defaultMode: modo }, ...resto }, null, 2));
 }
 
 test('comprobar: solo lectura, portero prendido y ajustes limpios dan leer, con el conector', () => {
@@ -236,14 +336,83 @@ test('comprobar: solo lectura, portero prendido y ajustes limpios dan leer, con 
   for (const conector of ['correo', 'calendario', 'archivos']) {
     const { resultado, chequeos } = revisar(c, ['', `  ${SOLO_LECTURA[0]}  `, '   ', ...SOLO_LECTURA.slice(1)], { conector });
     assert.equal(resultado, `RESULTADO: leer ${conector}`);
-    for (const id of ['bloqueado-en-claude', 'portero', 'portero-activo', 'modo-permisos', 'version']) assert.equal(chequeos[id]?.estado, 'ok', id);
+    for (const id of ['bloqueado-en-claude', 'portero', 'portero-activo', 'portero-cargado', 'modo-permisos', 'version']) {
+      assert.equal(chequeos[id]?.estado, 'ok', id);
+    }
   }
 });
 
-test('comprobar: siempre queda pendiente ver que Claude Code cargó el hook', () => {
-  const { chequeos } = revisar(casa());
-  assert.deepEqual(chequeos['portero-cargado'], { estado: 'pendiente',
-    detalle: 'pendiente PC Windows y cuenta de prueba: el autoexamen corre el script a mano; falta ver que Claude Code cargó el hook y frena un envío real' });
+test('comprobar: sin latido reciente en esta sesión da no-leer y dice qué correr', () => {
+  const ahora = Math.floor(Date.now() / 1000);
+  for (const contenido of [null, `${ahora - 700} default\n`, `${ahora + 700} default\n`, 'basura\n', '']) {
+    const c = casa();
+    if (contenido !== null) writeFileSync(visto(c.home), contenido);
+    const { resultado, chequeos } = revisar(c, SOLO_LECTURA, { modo: null });
+    assert.equal(resultado, 'RESULTADO: no-leer correo', String(contenido));
+    assert.deepEqual(chequeos['portero-cargado'], { estado: 'falla',
+      detalle: 'primero corre `bash solo-mirar.sh --estado` con la herramienta Bash, para ver que el portero está cargado en esta sesión' });
+  }
+  const c = casa();
+  writeFileSync(visto(c.home), `${ahora - 500} default\n`);
+  assert.equal(revisar(c, SOLO_LECTURA, { modo: null }).chequeos['portero-cargado'].estado, 'ok');
+});
+
+test('comprobar: siempre queda pendiente ver que frena un envío real', () => {
+  assert.deepEqual(revisar(casa()).chequeos['portero-frena-envio'], { estado: 'pendiente',
+    detalle: 'pendiente PC Windows y cuenta de prueba: falta ver que frena un envío real' });
+});
+
+test('comprobar: el modo de permisos real de la sesión cuenta', () => {
+  for (const [modo, estado] of [['auto', 'falla'], ['bypassPermissions', 'falla'], ['default', 'ok'], ['plan', 'ok'],
+    ['acceptEdits', 'ok'], ['dontAsk', 'ok'], ['', 'pendiente']]) {
+    const { resultado, chequeos } = revisar(casa(), SOLO_LECTURA, { modo });
+    assert.equal(chequeos['modo-permisos'].estado, estado, modo);
+    assert.equal(resultado, estado === 'falla' ? 'RESULTADO: no-leer correo' : 'RESULTADO: leer correo', modo);
+  }
+});
+
+test('comprobar: una regla que deja correr comandos sin preguntar da no-leer', () => {
+  for (const regla of ['Bash', 'Bash(*)', 'Bash(bash:*)', 'Bash(bash *)', 'Bash(rm:*)', 'Bash(mv:*)']) {
+    const c = casa();
+    ajustes(c.home, 'settings.json', 'default', { permissions: { allow: ['Read', 'Bash(echo [x])', regla], defaultMode: 'default' } });
+    const { resultado, chequeos } = revisar(c);
+    assert.equal(chequeos['modo-permisos'].estado, 'falla', regla);
+    assert.match(chequeos['modo-permisos'].detalle, /una regla deja correr comandos sin preguntarte; así el candado se podría apagar sin tu sí/);
+    assert.equal(resultado, 'RESULTADO: no-leer correo');
+  }
+});
+
+test('comprobar: reglas angostas, "Bash" en los hooks o en deny no cuentan', () => {
+  const c = casa();
+  ajustes(c.home, 'settings.json', 'default', {
+    permissions: { allow: ['Bash(git status)', 'Bash(rm -f ~/x)', 'Read'], deny: ['Bash', 'Bash(rm:*)'] },
+    hooks: { PreToolUse: [{ matcher: 'Bash', hooks: [] }] },
+  });
+  const { resultado, chequeos } = revisar(c);
+  assert.equal(chequeos['modo-permisos'].estado, 'ok', chequeos['modo-permisos'].detalle);
+  assert.equal(resultado, 'RESULTADO: leer correo');
+});
+
+test('comprobar: un ajuste que existe y no se puede leer da no-leer', () => {
+  const c = casa();
+  mkdirSync(join(c.home, '.claude', 'settings.json'), { recursive: true });
+  const { resultado, chequeos } = revisar(c);
+  assert.equal(chequeos['modo-permisos'].estado, 'falla');
+  assert.equal(resultado, 'RESULTADO: no-leer correo');
+});
+
+test('comprobar: en correo, la lista tiene que parecer la de un correo', () => {
+  for (const nombre of ['search_threads', 'search_messages', 'search_mail', 'search_emails', 'get_message', 'get_thread',
+    'get_email', 'list_messages', 'outlook_email_search', 'gmail_search_emails']) {
+    assert.equal(revisar(casa(), [`mcp__x__${nombre}`]).chequeos.inventario?.estado, 'ok', nombre);
+  }
+  assert.equal(revisar(casa(), ['mcp__x__Search_Emails']).chequeos.inventario.estado, 'ok');
+  for (const nombre of ['list_events', 'read_file_content', 'outlook_calendar_search', 'sharepoint_search']) {
+    const { resultado, chequeos } = revisar(casa(), [`mcp__search_emails__${nombre}`]);
+    assert.deepEqual(chequeos.inventario, { estado: 'falla', detalle: 'esta lista no parece la de tu correo' }, nombre);
+    assert.equal(resultado, 'RESULTADO: no-leer correo');
+  }
+  for (const conector of ['calendario', 'archivos']) assert.equal(revisar(casa(), SOLO_LECTURA, { conector }).chequeos.inventario, undefined);
 });
 
 test('comprobar: en correo, una herramienta de escritura a la vista da no-leer y la nombra', () => {
@@ -257,7 +426,7 @@ test('comprobar: en calendario y archivos, las de escritura quedan pendientes y 
   for (const conector of ['calendario', 'archivos']) {
     const { resultado, chequeos } = revisar(casa(), [...SOLO_LECTURA, 'mcp__x__create_event'], { conector });
     assert.equal(resultado, `RESULTADO: leer ${conector}`);
-    assert.deepEqual(chequeos['bloqueado-en-claude'], { estado: 'pendiente', detalle: 'no están en Blocked en claude.ai; las frena el portero' });
+    assert.deepEqual(chequeos['bloqueado-en-claude'], { estado: 'pendiente', detalle: 'no están en Blocked en claude.ai; las frena el portero (si está cargado)' });
   }
 });
 
@@ -277,7 +446,7 @@ test('comprobar: sin el archivo de solo mirar da no-leer, y la autoprueba no lo 
   assert.equal(resultado, 'RESULTADO: no-leer correo');
   assert.equal(chequeos['portero-activo'].estado, 'falla');
   assert.equal(chequeos.portero.estado, 'ok');
-  assert.equal(existsSync(join(c.home, '.claude')), false);
+  assert.equal(existsSync(marca(c.home)), false);
 });
 
 test('comprobar: auto o bypassPermissions dan no-leer, en la casa o en la carpeta; dontAsk no', () => {
@@ -306,6 +475,7 @@ test('comprobar: con un Claude Code anterior a 2.1.295 da no-leer', () => {
 
 test('comprobar: sin claude en el PATH la versión queda pendiente y no cambia el resultado', () => {
   const c = casa();
+  latir(c.env, 'default');
   // Solo las carpetas del sistema, fijadas dentro de bash para que valga igual en Mac y en Git Bash.
   const r = spawnSync(BASH, ['-c', 'PATH=/usr/bin:/bin; export PATH; "$1" "$2" correo', '_', BASH, comprobar],
     { encoding: 'utf8', env: c.env, cwd: c.home, input: `${SOLO_LECTURA[0]}\n` });

@@ -22,12 +22,18 @@ chequeo() {
 # 1. Las herramientas de escritura que Claude todavía ve.
 total=0
 escriben=""
+parece_correo=""
+de_correo='(email|mail).*search|search.*(email|mail|message|thread)|get_message|get_thread|get_email|list_messages'
 while IFS= read -r nombre || [ -n "$nombre" ]; do
   nombre=${nombre//$'\r'/}
   nombre=${nombre#"${nombre%%[![:space:]]*}"}
   nombre=${nombre%"${nombre##*[![:space:]]}"}
   [ -n "$nombre" ] || continue
   total=$((total + 1))
+  corto=${nombre##*__}
+  shopt -s nocasematch
+  if [[ "$corto" =~ $de_correo ]]; then parece_correo=1; fi
+  shopt -u nocasematch
   clase=$("$BASH" "$portero" --clasificar "$nombre" </dev/null) || clase=escribe
   if [ "$clase" != lee ]; then escriben="${escriben:+$escriben, }$nombre"; fi
 done
@@ -39,7 +45,15 @@ elif [ -z "$escriben" ]; then
 elif [ "$conector" = correo ]; then
   chequeo bloqueado-en-claude falla "todavía veo herramientas que escriben (ponlas en Blocked en claude.ai): $escriben"
 else
-  chequeo bloqueado-en-claude pendiente "no están en Blocked en claude.ai; las frena el portero"
+  chequeo bloqueado-en-claude pendiente "no están en Blocked en claude.ai; las frena el portero (si está cargado)"
+fi
+
+if [ "$conector" = correo ]; then
+  if [ -n "$parece_correo" ]; then
+    chequeo inventario ok "la lista trae herramientas de leer correo"
+  else
+    chequeo inventario falla "esta lista no parece la de tu correo"
+  fi
 fi
 
 # 2. El portero responde bien (en una carpeta temporal, nunca en la tuya).
@@ -70,7 +84,24 @@ else
   chequeo portero-activo falla "solo mirar está apagado (se prende con solo-mirar.sh --prender)"
 fi
 
-chequeo portero-cargado pendiente "pendiente PC Windows y cuenta de prueba: el autoexamen corre el script a mano; falta ver que Claude Code cargó el hook y frena un envío real"
+# El latido lo escribe el portero cuando Claude corre "--estado" con su herramienta Bash: solo existe si el hook cargó.
+latido=""
+modo=desconocido
+visto="${HOME:-}/.claude/mi-perfil/.portero-visto"
+if [ -n "${HOME:-}" ] && [ -f "$visto" ]; then
+  hora="" leido=""
+  read -r hora leido _ < "$visto" || true
+  if [[ "$hora" =~ ^[0-9]+$ ]]; then
+    edad=$(( $(date +%s) - 10#$hora ))
+    if (( edad >= 0 && edad < 600 )); then latido=1; modo=${leido:-desconocido}; fi
+  fi
+fi
+if [ -n "$latido" ]; then
+  chequeo portero-cargado ok "el portero está cargado en esta sesión"
+else
+  chequeo portero-cargado falla 'primero corre `bash solo-mirar.sh --estado` con la herramienta Bash, para ver que el portero está cargado en esta sesión'
+fi
+chequeo portero-frena-envio pendiente "pendiente PC Windows y cuenta de prueba: falta ver que frena un envío real"
 
 # 4. Con una versión vieja, un hook que no arranca deja pasar la herramienta.
 version=""
@@ -87,23 +118,39 @@ else
   chequeo version pendiente "no pude ver la versión de Claude Code (hace falta 2.1.295 o más nuevo)"
 fi
 
-# 5. Ningún ajuste deja correr herramientas sin preguntar.
+# 5. Nada deja correr herramientas sin preguntar: ni el modo de esta sesión ni los ajustes.
+motivos=""
+motivo() { motivos="${motivos:+$motivos; }$1"; }
+case "$modo" in auto|bypassPermissions) motivo "esta sesión está en modo $modo" ;; esac
 if [ -z "${HOME:-}" ]; then
-  chequeo modo-permisos falla "no sé cuál es tu carpeta personal (HOME vacío)"
+  motivo "no sé cuál es tu carpeta personal (HOME vacío)"
 else
-  malos=""
+  de_modo='"defaultMode"[[:space:]]*:[[:space:]]*"(auto|bypassPermissions)"'
+  de_allow='"allow"[[:space:]]*:[[:space:]]*\[([[:space:]]*"([^"\\]|\\.)*"[[:space:]]*,?)*[[:space:]]*\]'
+  ancha='"Bash(\((\*|bash:\*|bash \*|rm:\*|mv:\*)\))?"'
   for archivo in "$HOME/.claude/settings.json" ./.claude/settings.json ./.claude/settings.local.json; do
     [ -e "$archivo" ] || continue
+    if [ ! -f "$archivo" ] || ! contenido=$(tr -d '\r\n' 2>/dev/null < "$archivo"); then
+      motivo "no pude leer $archivo"
+      continue
+    fi
+    if [[ "$contenido" =~ $de_modo ]]; then motivo "modo auto o bypassPermissions en $archivo"; fi
     rc=0
-    # Sin -q: con pipefail, cortar antes daría un "no" falso. Solo el código 1 significa "no está".
-    tr -d '\r\n' < "$archivo" | grep -E '"defaultMode"[[:space:]]*:[[:space:]]*"(auto|bypassPermissions)"' >/dev/null 2>&1 || rc=$?
-    [ "$rc" -eq 1 ] || malos="${malos:+$malos, }$archivo"
+    listas=$(printf '%s' "$contenido" | grep -oE "$de_allow") || rc=$?
+    if [ "$rc" -gt 1 ]; then
+      motivo "no pude revisar las reglas de $archivo"
+    elif [[ "$listas" =~ $ancha ]]; then
+      motivo "una regla deja correr comandos sin preguntarte; así el candado se podría apagar sin tu sí ($archivo)"
+    fi
   done
-  if [ -z "$malos" ]; then
-    chequeo modo-permisos ok "ningún ajuste corre herramientas sin preguntar"
-  else
-    chequeo modo-permisos falla "modo auto o bypassPermissions (o no pude leerlo) en: $malos"
-  fi
+fi
+if [ -n "$motivos" ]; then
+  chequeo modo-permisos falla "$motivos"
+else
+  case "$modo" in
+    default|plan|acceptEdits|dontAsk) chequeo modo-permisos ok "modo $modo y ningún ajuste corre herramientas sin preguntar" ;;
+    *) chequeo modo-permisos pendiente "no sé en qué modo de permisos está esta sesión; los ajustes no dejan correr herramientas sin preguntar" ;;
+  esac
 fi
 
 case "$(uname -s)" in
