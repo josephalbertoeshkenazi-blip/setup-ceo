@@ -2,7 +2,7 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "^(?!.*__(?:(?:get|list|search|read|download|fetch|find)(?:-|_(?!_))(?:(?!__|create|update|delete|insert|upsert|execute|send|write|remove|reply|forward|archive|trash|replace|mark|move|share(?!point))[^A-Z])*|(?:(?!__|create|update|delete|insert|upsert|execute|send|write|remove|reply|forward|archive|trash|replace|mark|move|share(?!point))[^A-Z])*(?:-|(?<!_)_)search)$)mcp__",
+        "matcher": "^(?!.*__(?:(?:get|list|search|read|download|fetch|find)(?:-|_(?!_))(?:(?!__|create|update|delete|insert|upsert|execute|send|write|remove|reply|forward|archive|trash|replace|mark|move|share(?!point)|upload|publish|invite|rename|restore|respond|grant|accept|decline|cancel|schedule|notify|approve|submit|comment|modify|import|merge|assign|apply|subscribe|duplicate|clone|transfer|revoke|(?<![a-z])(?:add|set|put|patch|post|pay|save|copy|edit|label|tag|star|flag|pin|book|order|clear|purge|reset|undo|snooze|mute|close|run|start|stop|sign)(?![a-z]))[^A-Z])*|(?:(?!__|create|update|delete|insert|upsert|execute|send|write|remove|reply|forward|archive|trash|replace|mark|move|share(?!point)|upload|publish|invite|rename|restore|respond|grant|accept|decline|cancel|schedule|notify|approve|submit|comment|modify|import|merge|assign|apply|subscribe|duplicate|clone|transfer|revoke|(?<![a-z])(?:add|set|put|patch|post|pay|save|copy|edit|label|tag|star|flag|pin|book|order|clear|purge|reset|undo|snooze|mute|close|run|start|stop|sign)(?![a-z]))[^A-Z])*(?:-|(?<!_)_)search)$)mcp__",
         "hooks": [
           {
             "type": "command",

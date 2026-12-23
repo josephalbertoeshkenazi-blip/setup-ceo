@@ -10,10 +10,15 @@ set -euo pipefail
 uso() { echo "Uso: solo-mirar.sh [--clasificar <nombre>|--prender|--apagar|--estado]" >&2; exit 2; }
 
 # El servidor del conector cambia de nombre según la pantalla: solo cuenta la parte después del último "__".
+CORTAS='add|set|put|patch|post|pay|save|copy|edit|label|tag|star|flag|pin|book|order|clear|purge|reset|undo|snooze|mute|close|run|start|stop|sign'
 clasificar() {
-  case "${1##*__}" in
+  local n=${1##*__} minusculas='abcdefghijklmnopqrstuvwxyz'
+  # Las palabras cortas solo cuentan enteras: "set" anula, "settings" no.
+  if [[ "$n" =~ (^|[^$minusculas])($CORTAS)([^$minusculas]|$) ]]; then echo escribe; return; fi
+  case "$n" in
     # Una mayúscula o una palabra de cambio anula cualquier "get_" o "_search".
     *[[:upper:]]*|*create*|*update*|*delete*|*insert*|*upsert*|*execute*|*send*|*write*|*remove*|*reply*|*forward*|*archive*|*trash*|*replace*|*mark*|*move*|*share|*share[_-]*) echo escribe ;;
+    *upload*|*publish*|*invite*|*rename*|*restore*|*respond*|*grant*|*accept*|*decline*|*cancel*|*schedule*|*notify*|*approve*|*submit*|*comment*|*modify*|*import*|*merge*|*assign*|*apply*|*subscribe*|*duplicate*|*clone*|*transfer*|*revoke*) echo escribe ;;
     # Microsoft 365 nombra al revés: outlook_email_search, sharepoint_search.
     get[_-]*|list[_-]*|search[_-]*|read[_-]*|download[_-]*|fetch[_-]*|find[_-]*|*[_-]search) echo lee ;;
     *) echo escribe ;;
@@ -40,18 +45,55 @@ trancar() { decidido=1; echo "Solo mirar: $1" >&2; exit 2; }
 ordenes() {
   local campos
   campos=$(printf '%s' "$1" | grep -oE '"(command|file_path|notebook_path)"[[:space:]]*:[[:space:]]*"([^"\\]|\\.)*"') || return 1
-  printf '%s\n' "$campos" | sed -e 's/\\\\/\//g' -e 's/\\n/;/g' -e 's/\\t/ /g' -e 's/\\"/"/g'
+  printf '%s\n' "$campos" | sed -e 's/^"[a-z_]*"[[:space:]]*:[[:space:]]*"//' -e 's/"$//' \
+    -e 's/\\\\/\//g' -e 's/\\n/;/g' -e 's/\\t/ /g' -e 's/\\"/"/g'
 }
 
-# Capa extra sobre Bash, PowerShell y los editores: nadie toca el archivo de solo mirar (ni borra o mueve su
-# carpeta) por fuera de este script.
-BORRA='(^|[^[:alnum:]_.-])(rm|mv|rmdir|remove-item|move-item)[[:space:]](.*[^[:alnum:]_.-])?mi-perfil(/+\*?)?($|[^[:alnum:]_./*-])'
+# Capa extra sobre Bash, PowerShell y los editores: nadie toca el archivo de solo mirar ni el latido, ni borra,
+# mueve o renombra su carpeta (o ~/.claude entera, o con comodines) por fuera de este script.
+VERBO='(^|[^[:alnum:]_.-])(rm|mv|rmdir|unlink|shred|trash|remove-item|move-item|rename-item|ri|rni|mi|del|erase|rd|ren|rename|move)[[:space:]]'
+BLANCO="(^|[^[:alnum:]_.-])mi-perfil(/+\*?)?(\$|[^[:alnum:]_./*-])|mi-perfil/[^[:space:]]*[]*?[]|solo-mirar(\\.md|[^.[:alnum:]_-]|\$)|\\.claude/*([[:space:]\"']|\$)|\\.claude/[^[:space:]]*[]*?[]"
+BUSCA_Y_BORRA='(^|[^[:alnum:]_.-])find[[:space:]].*\.claude.*[[:space:]]-(delete|exec|execdir|ok|okdir)([[:space:]]|$)'
+ENTRA='(^|[^[:alnum:]_.-])(cd|pushd|chdir|set-location|sl)[[:space:]].*(mi-perfil|\.claude)'
 toca_la_marca() {
-  local texto
+  local texto trozos
   texto=$(ordenes "$1") || return 1
   # Sin -q: con pipefail, cortar antes daría un "no" falso.
-  printf '%s\n' "$texto" | grep -iE 'mi-perfil/+solo-mirar\.md' >/dev/null && return 0
-  printf '%s\n' "$texto" | tr ';&|' '\n\n\n' | grep -iE "$BORRA" >/dev/null
+  printf '%s\n' "$texto" | grep -iE 'mi-perfil/+(solo-mirar\.md|\.portero-visto)' >/dev/null && return 0
+  trozos=$(printf '%s\n' "$texto" | tr ';&|' '\n\n\n')
+  printf '%s\n' "$trozos" | grep -iE "$BUSCA_Y_BORRA" >/dev/null && return 0
+  printf '%s\n' "$trozos" | grep -iE "$VERBO" | grep -iE "$BLANCO" >/dev/null && return 0
+  # "cd ~/.claude/mi-perfil && rm solo-*": entra a la carpeta y después borra o mueve.
+  printf '%s\n' "$trozos" | grep -iE "$ENTRA" >/dev/null && printf '%s\n' "$trozos" | grep -iE "$VERBO" >/dev/null
+}
+
+# Lo que pasa sin preguntar aunque nombre el candado: cada forma sola en el comando, sin nada pegado.
+DONDE='"?[^[:space:]"'"'"'`;&|<>()*?[]*/\.claude/mi-perfil'
+PUROS=(
+  '^[[:space:]]*(bash[[:space:]]+)?("[^"$`;&|<>()]*solo-mirar\.sh"|'"'"'[^'"'"'$`;&|<>()]*solo-mirar\.sh'"'"'|[^[:space:]"'"'"'$`;&|<>()]*solo-mirar\.sh)[[:space:]]+--(estado|prender)[[:space:]]*$'
+  "^[[:space:]]*rm[[:space:]]+-f[[:space:]]+$DONDE/\\.empezar\\.md\"?[[:space:]]*\$"
+  "^[[:space:]]*remove-item[[:space:]]+-force[[:space:]]+-erroraction[[:space:]]+silentlycontinue[[:space:]]+$DONDE/\\.empezar\\.md\"?[[:space:]]*\$"
+  "^[[:space:]]*mkdir[[:space:]]+-p[[:space:]]+$DONDE/?\"?[[:space:]]*\$"
+)
+puro() {
+  local texto p
+  texto=$(ordenes "$1") || return 1
+  [ "$(printf '%s\n' "$texto" | wc -l | tr -d ' ')" = 1 ] || return 1
+  for p in "${PUROS[@]}"; do
+    printf '%s\n' "$texto" | grep -iE "$p" >/dev/null && return 0
+  done
+  return 1
+}
+nombra_el_candado() {
+  local texto
+  texto=$(ordenes "$1") || return 1
+  printf '%s\n' "$texto" | grep -iE 'mi-perfil|solo-mirar|portero-visto' >/dev/null
+}
+# "ask" saca la pregunta de permiso aunque una regla de "allow" la deje pasar.
+preguntar() {
+  decidido=1
+  printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"Esto apaga o toca el candado de solo mirar. Dale Yes solo si tú lo pediste."}}'
+  exit 0
 }
 
 # Latido: cuando corre "solo-mirar.sh --estado" con la herramienta Bash, el portero anota que está cargado en esta
@@ -59,7 +101,8 @@ toca_la_marca() {
 latido() {
   local modo carpeta=${2%/*}
   printf '%s' "$1" | grep -E '"tool_name"[[:space:]]*:[[:space:]]*"(Bash|PowerShell)"' >/dev/null 2>&1 || return 0
-  ordenes "$1" 2>/dev/null | grep -E "solo-mirar\.sh[\"']?[[:space:]]+--estado" >/dev/null 2>&1 || return 0
+  puro "$1" 2>/dev/null || return 0
+  ordenes "$1" 2>/dev/null | grep -E -- "--estado" >/dev/null 2>&1 || return 0
   modo=$(printf '%s' "$1" | grep -oE '"permission_mode"[[:space:]]*:[[:space:]]*"[A-Za-z]+"' 2>/dev/null) || modo=""
   modo=${modo%%$'\n'*}
   modo=${modo%\"}
@@ -69,7 +112,7 @@ latido() {
 
 gancho() {
   trap al_salir EXIT
-  local archivo entrada nombres linea nombre extra=""
+  local archivo entrada nombres linea nombre extra="" consola=""
   archivo=$(marca) || trancar "no sé cuál es tu carpeta personal, así que no dejo pasar nada."
   entrada=$(cat 2>/dev/null) || entrada=""
   if ! prendido "$archivo"; then
@@ -83,13 +126,17 @@ gancho() {
     nombre=${linea%\"}
     nombre=${nombre##*\"}
     case "$nombre" in
-      Bash|PowerShell|Edit|Write|NotebookEdit) extra=1 ;;
+      Bash|PowerShell) extra=1; consola=1 ;;
+      Edit|Write|NotebookEdit) extra=1 ;;
       *) [ "$(clasificar "$nombre")" = lee ] ||
            trancar "$nombre está trancado mientras te conozco (no envío, no respondo, no borro ni cambio nada). Si la persona quiere cambiarlo, que lo pida y se apaga con su sí." ;;
     esac
   done <<< "$nombres"
   if [ -n "$extra" ] && toca_la_marca "$entrada"; then
     trancar "ese archivo solo lo cambia solo-mirar.sh con el sí de la persona."
+  fi
+  if [ -n "$consola" ] && nombra_el_candado "$entrada" && ! puro "$entrada"; then
+    preguntar
   fi
   latido "$entrada" "$archivo" || true
   pasar

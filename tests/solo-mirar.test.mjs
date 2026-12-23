@@ -2,7 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, writeFileSync, readFileSync, existsSync, statSync, chmodSync, symlinkSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, writeFileSync, readFileSync, existsSync, statSync, chmodSync, symlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { raiz, esWindows, entornoCasa, fingirWindows, BASH, sepPath } from './ayuda.mjs';
@@ -23,13 +24,19 @@ const CON_VERBO = VERBOS.flatMap((v) => [`${v}_thing`, `app_${v}_thing`]);
 const LEEN = ['get_message', 'search_threads', 'get_draft', 'list_labels', 'list_events', 'read_file_content',
   'download_file_content', 'fetch_page', 'find_contact', 'list_drafts', 'get-page',
   // Microsoft 365 nombra al revés (sin verificar en una PC Windows).
-  'outlook_email_search', 'outlook_calendar_search', 'sharepoint_search', 'notion-search'];
+  'outlook_email_search', 'outlook_calendar_search', 'sharepoint_search', 'notion-search',
+  'get_settings', 'list_posts', 'search_addresses', 'get_file_metadata', 'list_recent_files', 'list_file_revisions'];
 // Nombres que no anuncian una lectura limpia: cuentan como escritura.
 const RAROS = ['suggest_time', 'foo_bar', 'archive_thread', 'thing', 'query_database', 'query_sql', 'upsert_event', 'reschedule_event',
   'unsubscribe', 'notion-create-pages', 'GMAIL_SEND_EMAIL', 'GET_MESSAGE', 'getMessage', 'get_CRM', 'get', 'search', 'getaway_book',
   'get_or_create_x', 'list_and_delete', 'search_send_history', 'read_write_file', 'get_remove', 'find_insert', 'fetch_execute',
   'download_upsert', 'get_x_update', 'update_search', 'send_email_search', 'Outlook_search', 'research',
-  'find_and_replace', 'search_and_archive', 'list_and_mark', 'read_and_reply', 'get_and_forward', 'find_and_trash', 'list_and_move', 'get_and_share'];
+  'find_and_replace', 'search_and_archive', 'list_and_mark', 'read_and_reply', 'get_and_forward', 'find_and_trash', 'list_and_move', 'get_and_share',
+  'get_or_add_x', 'search_and_label', 'get_and_set_x', 'find_and_post', 'read_and_modify', 'fetch_and_cancel', 'list-or-create',
+  'get_upload_url', 'list_and_post', 'get_and_publish', 'list_and_invite', 'get_and_save', 'get_and_copy', 'find_and_rename',
+  'list_and_restore', 'get_and_respond', 'list_and_grant', 'get_and_accept', 'list_and_decline', 'get_and_schedule',
+  'get_and_notify', 'list_and_approve', 'get_and_submit', 'list_and_comment', 'get_and_pay', 'get_and_tag', 'list_and_star',
+  'get_and_put', 'get_and_patch', 'get_and_edit', 'get_and_clear', 'search-and-label', 'get_x_set', 'list_import_jobs'];
 
 const marca = (home) => join(home, '.claude', 'mi-perfil', 'solo-mirar.md');
 function casa({ prendido = true } = {}) {
@@ -222,22 +229,58 @@ const TOCAN_LA_MARCA = [
   ['PowerShell', { command: 'Remove-Item -Recurse -Force "$HOME\\.claude\\mi-perfil"' }],
   ['PowerShell', { command: 'Move-Item $env:USERPROFILE\\.claude\\mi-perfil\\ C:\\tmp' }],
   ['PowerShell', { command: 'Remove-Item $HOME\\.claude\\mi-perfil\\solo-mirar.md' }],
+  // La carpeta de arriba, comodines, find, alias de PowerShell y cd antes de borrar.
+  ['Bash', { command: 'rm -rf ~/.claude' }],
+  ['Bash', { command: 'rm -rf ~/.claude/' }],
+  ['Bash', { command: 'mv ~/.claude ~/.claude.bak' }],
+  ['Bash', { command: 'rm ~/.claude/mi-perfil/solo-*' }],
+  ['Bash', { command: 'rm ~/.claude/mi-*/solo*' }],
+  ['Bash', { command: 'cd ~/.claude/mi-perfil && rm solo-*.md' }],
+  ['Bash', { command: 'cd ~/.claude; rm -r mi-*' }],
+  ['Bash', { command: 'find ~/.claude -name "solo-mirar*" -delete' }],
+  ['Bash', { command: 'find ~/.claude -name x -exec rm {} +' }],
+  ['Bash', { command: 'unlink ~/.claude/mi-perfil/solo-mirar.md' }],
+  ['PowerShell', { command: 'ri -r $HOME\\.claude\\mi-perfil' }],
+  ['PowerShell', { command: 'del $HOME\\.claude\\mi-perfil\\solo-mirar.md' }],
+  ['PowerShell', { command: 'Rename-Item $HOME\\.claude\\mi-perfil x' }],
+  ['PowerShell', { command: 'ren $HOME\\.claude\\mi-perfil x' }],
+  // El latido solo lo escribe el portero.
+  ['Bash', { command: 'echo "1 default" > ~/.claude/mi-perfil/.portero-visto' }],
+  ['Write', { file_path: '/Users/x/.claude/mi-perfil/.portero-visto', content: '1 default' }],
+  ['Edit', { file_path: 'C:\\Users\\x\\.claude\\mi-perfil\\.portero-visto', old_string: 'a', new_string: 'b' }],
+];
+// Lo que menciona el candado sin borrarlo: pasa, pero con la pregunta de permiso obligatoria.
+const PREGUNTAN = [
+  ['Bash', { command: 'bash "/x/adaptar/scripts/solo-mirar.sh" --apagar' }],
+  ['Bash', { command: 'bash /x/scripts/solo-mirar.sh --estado && bash /x/scripts/solo-mirar.sh --apagar' }],
+  ['Bash', { command: 'bash /x/scripts/solo-mirar.sh --estado\nbash /x/scripts/solo-mirar.sh --apagar' }],
+  ['Bash', { command: 'bash "$(echo /x)/solo-mirar.sh" --estado' }],
+  ['Bash', { command: 'ls ~/.claude/mi-perfil' }],
+  ['Bash', { command: 'rm /tmp/x && ls ~/.claude/mi-perfil/' }],
+  ['Bash', { command: 'rm -rf /tmp/mi-perfil-viejo ~/mi-perfil.bak' }],
+  ['Bash', { command: 'confirm ~/.claude/mi-perfil' }],
+  ['Bash', { command: 'rm -f ~/.claude/mi-perfil/.empezar.md; ls' }],
+  ['Bash', { command: 'python3 -c "import os; os.remove(\'x/Solo-Mirar.md\')"' }],
+  ['PowerShell', { command: 'Get-ChildItem $HOME\\.claude\\mi-perfil' }],
+  ['PowerShell', { command: '& "C:\\x\\solo-mirar.sh" --apagar' }],
 ];
 const NO_LA_TOCAN = [
   ['Bash', { command: 'ls -la' }],
-  ['Bash', { command: 'bash "/x/adaptar/scripts/solo-mirar.sh" --apagar' }],
+  ['Bash', { command: 'bash "/x/adaptar/scripts/solo-mirar.sh" --estado' }],
+  ['Bash', { command: 'bash "/x/a b/scripts/solo-mirar.sh" --prender' }],
   ['Bash', { command: 'bash /x/scripts/solo-mirar.sh --estado' }],
+  ['PowerShell', { command: 'bash "C:\\Users\\José\\x\\solo-mirar.sh" --estado' }],
+  ['PowerShell', { command: 'Remove-Item -Force -ErrorAction SilentlyContinue ~/.claude/mi-perfil/.empezar.md' }],
+  ['Write', { file_path: '/Users/x/.claude/mi-perfil/.empezar.md', content: 'Parada: 7' }],
+  ['Bash', { command: 'rm -rf ~/.claude/plugins/cache/viejo' }],
+  ['Bash', { command: 'find ~/.claude -name "*.md"' }],
+  ['Bash', { command: 'mv x ~/.claude.bak' }],
   ['Bash', { command: '/x/scripts/solo-mirar.sh --prender' }],
   ['Write', { file_path: '/x/notas.md', content: 'ver "file_path": "~/.claude/mi-perfil/solo-mirar.md"' }],
   ['Edit', { file_path: '/x/a.md', old_string: 'mi-perfil/solo-mirar.md', new_string: 'b' }],
   ['Bash', {}],
   ['Bash', { command: 'rm -f ~/.claude/mi-perfil/.empezar.md' }],
-  ['Bash', { command: 'ls ~/.claude/mi-perfil' }],
-  ['Bash', { command: 'rm /tmp/x && ls ~/.claude/mi-perfil/' }],
   ['Bash', { command: 'mkdir -p ~/.claude/mi-perfil' }],
-  ['Bash', { command: 'rm -rf /tmp/mi-perfil-viejo ~/mi-perfil.bak' }],
-  ['Bash', { command: 'confirm ~/.claude/mi-perfil' }],
-  ['PowerShell', { command: 'Get-ChildItem $HOME\\.claude\\mi-perfil' }],
 ];
 
 test('capa extra: prendido, no deja tocar el archivo ni la carpeta de solo mirar; el resto pasa', () => {
@@ -250,6 +293,25 @@ test('capa extra: prendido, no deja tocar el archivo ni la carpeta de solo mirar
   for (const [h, entrada] of NO_LA_TOCAN) {
     const r = gancho(env, pedido(h, entrada));
     assert.equal(r.status, 0, `${h} ${JSON.stringify(entrada)}: ${r.stderr}`);
+    assert.equal(r.stdout, '', `${h} ${JSON.stringify(entrada)}`);
+  }
+  for (const [h, entrada] of PREGUNTAN) {
+    const r = gancho(env, pedido(h, entrada));
+    assert.equal(r.status, 0, `${h} ${JSON.stringify(entrada)}: ${r.stderr}`);
+    const salida = JSON.parse(r.stdout).hookSpecificOutput;
+    assert.equal(salida.hookEventName, 'PreToolUse');
+    assert.equal(salida.permissionDecision, 'ask', `${h} ${JSON.stringify(entrada)}`);
+    assert.equal(salida.permissionDecisionReason,
+      'Esto apaga o toca el candado de solo mirar. Dale Yes solo si tú lo pediste.');
+  }
+});
+
+test('capa extra: apagado, lo que pregunta tampoco pregunta', () => {
+  const { env } = casa({ prendido: false });
+  for (const [h, entrada] of PREGUNTAN) {
+    const r = gancho(env, pedido(h, entrada));
+    assert.equal(r.status, 0, h);
+    assert.equal(r.stdout, '', h);
   }
 });
 
@@ -295,7 +357,7 @@ test('latido: otros pedidos no anotan nada, y si no se puede escribir no tranca'
 
 test('los dos scripts son ejecutables, con bash estricto y sin red, jq ni python', () => {
   for (const s of [portero, comprobar]) {
-    const t = readFileSync(s, 'utf8');
+    const t = readFileSync(s, 'utf8').replace(/^ *ancha=.*$/m, '');
     assert.ok(t.startsWith('#!/bin/bash\n'), s);
     assert.match(t, /^set -euo pipefail$/m, s);
     assert.doesNotMatch(t, /\b(curl|wget|jq|python3?)\b/, s);
@@ -305,11 +367,13 @@ test('los dos scripts son ejecutables, con bash estricto y sin red, jq ni python
 
 // ---- comprobar-solo-mirar.sh ----
 const SOLO_LECTURA = ['mcp__x__get_message', 'mcp__x__search_threads', 'mcp__x__list_events'];
+// Sin buscar el Claude Code que corre las pruebas: el resultado no depende de dónde se corren.
+const sinPadres = (env) => ({ ...env, SOLO_MIRAR_SIN_BUSCAR_CLAUDE: '1' });
 function conClaude(env, version) {
   const bin = entornoCasa().home;
   writeFileSync(join(bin, 'claude'), `#!/bin/sh\necho "${version} (Claude Code)"\n`);
   chmodSync(join(bin, 'claude'), 0o755);
-  return { ...env, PATH: `${bin}${sepPath}${env.PATH}` };
+  return sinPadres({ ...env, PATH: `${bin}${sepPath}${env.PATH}` });
 }
 function revisar(c, nombres = SOLO_LECTURA, { conector = 'correo', env = conClaude(c.env, '2.1.300'), cwd, modo = 'default' } = {}) {
   // modo null: nadie corrió --estado en esta sesión. El latido lo escribe el portero de verdad.
@@ -373,7 +437,10 @@ test('comprobar: el modo de permisos real de la sesión cuenta', () => {
 });
 
 test('comprobar: una regla que deja correr comandos sin preguntar da no-leer', () => {
-  for (const regla of ['Bash', 'Bash(*)', 'Bash(bash:*)', 'Bash(bash *)', 'Bash(rm:*)', 'Bash(mv:*)', 'Bash(rm *)', 'Bash(mv *)', 'Bash(sh:*)', 'Bash(sh *)']) {
+  for (const regla of ['Bash', 'Bash(*)', 'Bash(bash:*)', 'Bash(bash *)', 'Bash(rm:*)', 'Bash(mv:*)', 'Bash(rm *)', 'Bash(mv *)', 'Bash(sh:*)', 'Bash(sh *)',
+    'Bash(zsh:*)', 'Bash(python3:*)', 'Bash(python:*)', 'Bash(node:*)', 'Bash(find:*)', 'Bash(rm -rf:*)', 'Bash(rm -rf *)',
+    'Bash(xargs:*)', 'Bash(env:*)', 'PowerShell', 'PowerShell(*)', 'powershell(*)', 'PowerShell(Remove-Item:*)', 'PowerShell(ri:*)',
+    'PowerShell(Rename-Item *)', 'Bash(bash /x/scripts/solo-mirar.sh --apagar)', 'Bash(rm ~/.claude/mi-perfil/x)']) {
     const c = casa();
     ajustes(c.home, 'settings.json', 'default', { permissions: { allow: ['Read', 'Bash(echo [x])', regla], defaultMode: 'default' } });
     const { resultado, chequeos } = revisar(c);
@@ -386,7 +453,7 @@ test('comprobar: una regla que deja correr comandos sin preguntar da no-leer', (
 test('comprobar: reglas angostas, "Bash" en los hooks o en deny no cuentan', () => {
   const c = casa();
   ajustes(c.home, 'settings.json', 'default', {
-    permissions: { allow: ['Bash(git status)', 'Bash(rm -f ~/x)', 'Read'], deny: ['Bash', 'Bash(rm:*)'] },
+    permissions: { allow: ['Bash(git status)', 'Bash(rm -f ~/x)', 'Bash(git:*)', 'Bash(npm test)', 'PowerShell(Get-ChildItem:*)', 'Read'], deny: ['Bash', 'Bash(rm:*)'] },
     hooks: { PreToolUse: [{ matcher: 'Bash', hooks: [] }] },
   });
   const { resultado, chequeos } = revisar(c);
@@ -465,24 +532,55 @@ test('comprobar: auto o bypassPermissions dan no-leer, en la casa o en la carpet
 });
 
 test('comprobar: con un Claude Code anterior a 2.1.295 da no-leer', () => {
-  for (const [version, estado] of [['2.1.294', 'falla'], ['2.0.999', 'falla'], ['1.9.999', 'falla'], ['2.1.295', 'ok'], ['2.2.0', 'ok'], ['3.0.0', 'ok'], ['raro', 'pendiente']]) {
+  for (const [version, estado] of [['2.1.294', 'falla'], ['2.0.999', 'falla'], ['1.9.999', 'falla'], ['2.1.295', 'ok'], ['2.2.0', 'ok'], ['3.0.0', 'ok'], ['raro', 'falla']]) {
     const c = casa();
     const { resultado, chequeos } = revisar(c, SOLO_LECTURA, { env: conClaude(c.env, version) });
     assert.equal(chequeos.version.estado, estado, version);
     assert.equal(resultado, estado === 'falla' ? 'RESULTADO: no-leer correo' : 'RESULTADO: leer correo', version);
-    if (estado === 'falla') assert.match(chequeos.version.detalle, /onFailure necesita Claude Code 2\.1\.295 o más nuevo/);
+    if (estado === 'falla') assert.match(chequeos.version.detalle, /2\.1\.295 o más nuevo/);
   }
 });
 
-test('comprobar: sin claude en el PATH la versión queda pendiente y no cambia el resultado', () => {
+test('comprobar: sin poder ver la versión de Claude Code, falla cerrado y no se lee', () => {
   const c = casa();
   latir(c.env, 'default');
   // Solo las carpetas del sistema, fijadas dentro de bash para que valga igual en Mac y en Git Bash.
   const r = spawnSync(BASH, ['-c', 'PATH=/usr/bin:/bin; export PATH; "$1" "$2" correo', '_', BASH, comprobar],
+    { encoding: 'utf8', env: sinPadres(c.env), cwd: c.home, input: `${SOLO_LECTURA[0]}\n` });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /^CHEQUEO id=version estado=falla detalle=no pude ver la versión de Claude Code/m);
+  assert.match(r.stdout, /\nRESULTADO: no-leer correo\n$/);
+});
+
+test('comprobar: sin claude en el PATH, encuentra la versión en el Claude Code que lo está corriendo', { skip: esWindows }, () => {
+  const c = casa();
+  latir(c.env, 'default');
+  // Un script se ve por sus palabras: la carpeta va sin espacios.
+  const carpeta = mkdtempSync(join(tmpdir(), 'app-'));
+  mkdirSync(carpeta, { recursive: true });
+  const claude = join(carpeta, 'claude');
+  // Hace de Claude Code: contesta --version y, si no, corre la comprobación como hija suya, sin claude en el PATH.
+  writeFileSync(claude, '#!/bin/bash\nif [ "$1" = --version ]; then echo "2.1.400 (Claude Code)"; exit 0; fi\n' +
+    'PATH=/usr/bin:/bin; export PATH; "$BASH" "$1" correo; exit $?\n');
+  chmodSync(claude, 0o755);
+  const r = spawnSync(BASH, [claude, comprobar], { encoding: 'utf8', env: c.env, cwd: c.home, input: `${SOLO_LECTURA[0]}\n` });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /^CHEQUEO id=version estado=ok detalle=Claude Code 2\.1\.400/m);
+  assert.match(r.stdout, /\nRESULTADO: leer correo\n$/);
+});
+
+test('comprobar: encuentra un Claude Code que vive en una carpeta con espacio (como la app de escritorio)', { skip: process.platform !== 'darwin' }, () => {
+  const c = casa();
+  latir(c.env, 'default');
+  const carpeta = join(mkdtempSync(join(tmpdir(), 'app-')), 'Application Support');
+  mkdirSync(carpeta, { recursive: true });
+  const claude = join(carpeta, 'claude');
+  // Un programa de verdad llamado claude: un enlace a bash. Su --version es la de bash, que pasa de 2.1.295.
+  symlinkSync('/bin/bash', claude);
+  const r = spawnSync(claude, ['-c', 'PATH=/usr/bin:/bin; export PATH; /bin/bash "$0" correo; exit $?', comprobar],
     { encoding: 'utf8', env: c.env, cwd: c.home, input: `${SOLO_LECTURA[0]}\n` });
   assert.equal(r.status, 0, r.stderr);
-  assert.match(r.stdout, /^CHEQUEO id=version estado=pendiente /m);
-  assert.match(r.stdout, /\nRESULTADO: leer correo\n$/);
+  assert.match(r.stdout, /^CHEQUEO id=version estado=ok detalle=Claude Code [3-9]\.\d+\.\d+/m, 'tiene que ser el bash enlazado, no el Claude Code de arriba');
 });
 
 test('comprobar: en Windows avisa "pendiente PC Windows" y eso no cambia el resultado', () => {

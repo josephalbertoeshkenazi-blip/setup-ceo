@@ -104,8 +104,35 @@ fi
 chequeo portero-frena-envio pendiente "pendiente PC Windows y cuenta de prueba: falta ver que frena un envío real"
 
 # 4. Con una versión vieja, un hook que no arranca deja pasar la herramienta.
+# En la pestaña Code de la app de escritorio "claude" no suele estar en el PATH: se busca el Claude Code que está
+# corriendo esta comprobación, subiendo por los procesos padre.
+claude_que_corre() {
+  local pid=$$ vueltas=0 args uno dos comando exe programa
+  while [ "$vueltas" -lt 12 ]; do
+    pid=$(ps -o ppid= -p "$pid" 2>/dev/null | tr -d ' ') || return 1
+    case "$pid" in ''|0|1) return 1 ;; esac
+    # El programa entero (la app de escritorio vive en "Application Support", con espacio) y, para un script, sus
+    # dos primeras palabras.
+    comando=$(ps -o comm= -p "$pid" 2>/dev/null) || comando=""
+    exe=$(readlink "/proc/$pid/exe" 2>/dev/null) || exe=""
+    args=$(ps -o args= -p "$pid" 2>/dev/null) || args=""
+    uno="" dos=""
+    read -r uno dos _ <<< "$args" || true
+    for programa in "$comando" "$exe" "$uno" "$dos"; do
+      case "${programa##*/}" in
+        claude|claude.exe) [ -f "$programa" ] && [ -x "$programa" ] && { printf '%s\n' "$programa"; return 0; } ;;
+      esac
+    done
+    vueltas=$((vueltas + 1))
+  done
+  return 1
+}
 version=""
 if command -v claude >/dev/null 2>&1; then version=$(claude --version 2>/dev/null </dev/null) || version=""; fi
+# SOLO_MIRAR_SIN_BUSCAR_CLAUDE (para las pruebas) solo quita una forma de encontrar la versión: nunca afloja nada.
+if ! [[ "$version" =~ [0-9]+\.[0-9]+\.[0-9]+ ]] && [ -z "${SOLO_MIRAR_SIN_BUSCAR_CLAUDE:-}" ] && programa=$(claude_que_corre); then
+  version=$("$programa" --version 2>/dev/null </dev/null) || version=""
+fi
 if [[ "$version" =~ ([0-9]+)\.([0-9]+)\.([0-9]+) ]]; then
   numero="${BASH_REMATCH[0]}"
   a=$((10#${BASH_REMATCH[1]})); b=$((10#${BASH_REMATCH[2]})); c=$((10#${BASH_REMATCH[3]}))
@@ -115,7 +142,8 @@ if [[ "$version" =~ ([0-9]+)\.([0-9]+)\.([0-9]+) ]]; then
     chequeo version falla "onFailure necesita Claude Code 2.1.295 o más nuevo y aquí hay $numero"
   fi
 else
-  chequeo version pendiente "no pude ver la versión de Claude Code (hace falta 2.1.295 o más nuevo)"
+  # Sin la versión no se sabe si un portero que no arranca tranca o deja pasar: no se lee.
+  chequeo version falla "no pude ver la versión de Claude Code (hace falta 2.1.295 o más nuevo para que, si el portero se daña, tranque)"
 fi
 
 # 5. Nada deja correr herramientas sin preguntar: ni el modo de esta sesión ni los ajustes.
@@ -127,7 +155,8 @@ if [ -z "${HOME:-}" ]; then
 else
   de_modo='"defaultMode"[[:space:]]*:[[:space:]]*"(auto|bypassPermissions)"'
   de_allow='"allow"[[:space:]]*:[[:space:]]*\[([[:space:]]*"([^"\\]|\\.)*"[[:space:]]*,?)*[[:space:]]*\]'
-  ancha='"Bash(\((\*|(bash|sh|rm|mv)(:| )\*)\))?"'
+  # Shells, intérpretes y lo que borra o mueve, con o sin opciones; PowerShell entero; o cualquier regla que nombre el candado.
+  ancha='"(bash|powershell)(\((\*|(bash|sh|zsh|fish|dash|ksh|pwsh|powershell|cmd|python3?|node|perl|ruby|env|xargs|find|rm|mv|cp|rmdir|unlink|del|ri|rni|ren|eval|exec|sudo|osascript|bun|deno|npx|remove-item|move-item|rename-item|invoke-expression|iex|start-process)( -[a-z]+)*(:| )\*)\))?"|"(bash|powershell)\([^"]*(solo-mirar|mi-perfil)'
   for archivo in "$HOME/.claude/settings.json" "$HOME/.claude/settings.local.json" ./.claude/settings.json ./.claude/settings.local.json; do
     [ -e "$archivo" ] || continue
     if [ ! -f "$archivo" ] || ! contenido=$(tr -d '\r\n' 2>/dev/null < "$archivo"); then
@@ -139,8 +168,14 @@ else
     listas=$(printf '%s' "$contenido" | grep -oE "$de_allow") || rc=$?
     if [ "$rc" -gt 1 ]; then
       motivo "no pude revisar las reglas de $archivo"
-    elif [[ "$listas" =~ $ancha ]]; then
-      motivo "una regla deja correr comandos sin preguntarte; así el candado se podría apagar sin tu sí ($archivo)"
+    else
+      shopt -s nocasematch
+      es_ancha=""
+      if [[ "$listas" =~ $ancha ]]; then es_ancha=1; fi
+      shopt -u nocasematch
+      if [ -n "$es_ancha" ]; then
+        motivo "una regla deja correr comandos sin preguntarte; así el candado se podría apagar sin tu sí ($archivo)"
+      fi
     fi
   done
 fi
