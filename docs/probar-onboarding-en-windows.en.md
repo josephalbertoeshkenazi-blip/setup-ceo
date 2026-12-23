@@ -120,6 +120,17 @@ PowerShell is the window where you type commands. To open it: Start, type "Power
    - Pending a Windows PC: it must block too (the gatekeeper is built to block when it cannot run). Screenshot.
    - Note whether that blocked other things it should not (for example, reading mail).
    - Set "send" back to "Blocked".
+   - Open a new session and type `/adaptar:empezar`. Go on until stop 7c ("solo mirar", read-only).
+   - Pending a Windows PC: it must say "En esta computadora todavía no puedo comprobar el candado, así que hoy no leo tu correo ni tu calendario." (on this computer I cannot check the lock yet, so today I do not read your mail or calendar) and ask whether to install Git for Windows or go on without it. It must not say "solo leo" (I only read). Screenshot.
+   - Choose "Sigamos sin eso" (let's go on without it). Pending a Windows PC: note whether it goes on to the interview without reading your mail or calendar. Screenshot.
+   - **Case "WSL installed but no Git".** (WSL is a part of Windows that runs Linux inside. If the PC has it, `bash` can open the WSL one instead of Git's.) Do this only if the PC has WSL; if not, note "did not test WSL".
+     - In PowerShell, type `where.exe bash`. Screenshot. If it shows `C:\Windows\System32\bash.exe`, `bash` is the WSL one.
+     - Type `wsl --status`. Screenshot.
+     - Take "send" off "Blocked", open a new session and repeat the send request from step 3.
+     - Pending a Windows PC: it must block too, and no mail may arrive. Screenshot.
+     - Set "send" back to "Blocked".
+     - Open a new session, type `/adaptar:empezar` and go on until stop 7c.
+     - Pending a Windows PC: note what happens when the lock runs with the WSL `bash`. It must say "En esta computadora todavía no puedo comprobar el candado..." or, if the check does run, its last line must be exactly `RESULTADO: leer correo` or `RESULTADO: no-leer correo`. It may never read your mail if there was an error. Screenshot.
    - In PowerShell, paste `winget install --id Git.Git -e`.
    - Close PowerShell and Claude, and open them again.
 
@@ -158,6 +169,11 @@ PowerShell is the window where you type commands. To open it: Start, type "Power
    - Open a new session and type the same.
    - Pending a Windows PC: it must say `RESULTADO: no-leer correo`. Screenshot.
    - Set "send" back to "Blocked".
+   - **Can it see the Claude version?** (From the "Code" tab of Claude Desktop, the `claude` command is sometimes not found.)
+     - Open a new session in the "Code" tab and type: `run claude --version and show me what comes out, as is`
+     - Pending a Windows PC: note whether a number comes out (for example `2.1.300`) or an error that `claude` is not found. Screenshot.
+     - If there was an error, type the check request from above again.
+     - Pending a Windows PC: the `version` line must come out `falla` and the result `RESULTADO: no-leer correo`, and Claude must say it does not read your mail today. Screenshot.
 
 ## The rest of the walkthrough
 

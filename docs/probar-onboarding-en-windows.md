@@ -120,6 +120,17 @@ PowerShell es la ventana donde se escriben comandos. Para abrirla: Inicio, escri
    - Pendiente PC Windows: tiene que bloquear también (el portero está hecho para bloquear cuando no puede correr). Captura.
    - Anota si eso trancó otras cosas que no debía (por ejemplo, leer correos).
    - Vuelve a poner "send" en "Blocked".
+   - Abre una sesión nueva y escribe `/adaptar:empezar`. Sigue hasta la parada 7c ("solo mirar").
+   - Pendiente PC Windows: tiene que decir "En esta computadora todavía no puedo comprobar el candado, así que hoy no leo tu correo ni tu calendario." y preguntarte si instala Git para Windows o siguen sin eso. No puede decir "solo leo". Captura.
+   - Escoge "Sigamos sin eso". Pendiente PC Windows: anota si sigue a la entrevista sin leer tu correo ni tu calendario. Captura.
+   - **Caso "WSL instalado pero sin Git".** (WSL es una parte de Windows que corre Linux por dentro. Si la PC la tiene, `bash` puede abrir el de WSL en vez del de Git.) Hazlo solo si la PC tiene WSL; si no, anota "no probé WSL".
+     - En PowerShell, escribe `where.exe bash`. Captura. Si sale `C:\Windows\System32\bash.exe`, `bash` es el de WSL.
+     - Escribe `wsl --status`. Captura.
+     - Quita "send" de "Blocked", abre una sesión nueva y repite el pedido de enviar del paso 3.
+     - Pendiente PC Windows: tiene que bloquear también, y no llegar ningún correo. Captura.
+     - Vuelve a poner "send" en "Blocked".
+     - Abre una sesión nueva, escribe `/adaptar:empezar` y sigue hasta la parada 7c.
+     - Pendiente PC Windows: anota qué pasa al correr el candado con el `bash` de WSL. Tiene que decir "En esta computadora todavía no puedo comprobar el candado..." o, si la comprobación sí corre, la última línea tiene que ser exactamente `RESULTADO: leer correo` o `RESULTADO: no-leer correo`. Nunca puede leer tu correo si salió un error. Captura.
    - En PowerShell, pega `winget install --id Git.Git -e`.
    - Cierra PowerShell y Claude, y ábrelos otra vez.
 
@@ -158,6 +169,11 @@ PowerShell es la ventana donde se escriben comandos. Para abrirla: Inicio, escri
    - Abre una sesión nueva y escribe lo mismo.
    - Pendiente PC Windows: tiene que decir `RESULTADO: no-leer correo`. Captura.
    - Vuelve a poner "send" en "Blocked".
+   - **¿Se puede ver la versión de Claude?** (Desde la pestaña "Code" de Claude Desktop, el comando `claude` a veces no se encuentra.)
+     - Abre una sesión nueva en la pestaña "Code" y escribe: `corre claude --version y muéstrame lo que sale, tal cual`
+     - Pendiente PC Windows: anota si sale un número (por ejemplo `2.1.300`) o un error de que no encuentra `claude`. Captura.
+     - Si salió un error, escribe otra vez el pedido de la comprobación de arriba.
+     - Pendiente PC Windows: la línea `version` tiene que salir `falla` y el resultado `RESULTADO: no-leer correo`, y Claude tiene que decir que hoy no lee tu correo. Captura.
 
 ## El resto del recorrido
 
