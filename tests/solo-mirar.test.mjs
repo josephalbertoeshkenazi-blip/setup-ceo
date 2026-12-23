@@ -257,6 +257,9 @@ const PREGUNTAN = [
   ['Bash', { command: 'bash "$(echo /x)/solo-mirar.sh" --estado' }],
   ['Bash', { command: 'bash "${CLAUDE_PLUGIN_ROOT}/scripts/solo-mirar.sh" --apagar' }],
   ['Bash', { command: 'bash "${X}/solo-mirar.sh" --estado' }],
+  ['Bash', { command: 'bash "/x/*/solo-mirar.sh" --estado' }],
+  ['Bash', { command: 'printf \'%s\\n\' x | bash "/x/scripts/comprobar-solo-mirar.sh" correo; bash /x/solo-mirar.sh --apagar' }],
+  ['Bash', { command: 'bash "/x/scripts/copiar-prompt-memoria.sh" chatgpt es && claude plugin disable adaptar' }],
   ['Bash', { command: 'ls ~/.claude/mi-perfil' }],
   ['Bash', { command: 'rm /tmp/x && ls ~/.claude/mi-perfil/' }],
   ['Bash', { command: 'rm -rf /tmp/mi-perfil-viejo ~/mi-perfil.bak' }],
@@ -265,6 +268,26 @@ const PREGUNTAN = [
   ['Bash', { command: 'python3 -c "import os; os.remove(\'x/Solo-Mirar.md\')"' }],
   ['PowerShell', { command: 'Get-ChildItem $HOME\\.claude\\mi-perfil' }],
   ['PowerShell', { command: '& "C:\\x\\solo-mirar.sh" --apagar' }],
+  // Ronda 3: comodines que podrían dar con el candado, la carpeta del plugin, apagar el plugin y los ajustes.
+  ['Bash', { command: 'bash ~/.claude/plugins/cache/setup-ceo/adaptar/2.6.0/scripts/solo-mir*.sh --apagar' }],
+  ['Bash', { command: 'bash /x/scripts/s?lo-m[i]rar.sh --apagar' }],
+  ['Bash', { command: 'cat /x/*/s*' }],
+  ['Bash', { command: 'find ~/.claude -name "*.md"' }],
+  ['Bash', { command: 'ls ~/.claude/mi-*' }],
+  ['Bash', { command: 's=solo-; bash "$HOME/.claude/plugins/cache/setup-ceo/adaptar/2.5.2/scripts/${s}mirar.sh" --apagar' }],
+  ['Bash', { command: 'ls ~/.claude/plugins/cache' }],
+  ['Bash', { command: 'rm -rf ~/.claude/plugins/cache/viejo' }],
+  ['Bash', { command: 'cat plugins/adaptar/hooks/hooks.json' }],
+  ['Bash', { command: 'claude plugin disable adaptar@setup-ceo' }],
+  ['Bash', { command: 'claude plugins uninstall adaptar' }],
+  ['PowerShell', { command: 'claude plugin remove adaptar@setup-ceo' }],
+  ['Bash', { command: 'echo {} > ~/.claude/settings.json' }],
+  ['Bash', { command: 'sed -i "" s/x/y/ .claude/settings.local.json' }],
+  ['Bash', { command: 'printf disableAllHooks >> x' }],
+  ['Edit', { file_path: '/Users/x/.claude/settings.json', old_string: '{', new_string: '{"disableAllHooks": true,' }],
+  ['Write', { file_path: 'C:\\Users\\x\\.claude\\settings.json', content: '{"enabledPlugins":{"adaptar@setup-ceo":false}}' }],
+  ['Write', { file_path: '/proyecto/.claude/settings.local.json', content: '{}' }],
+  ['Edit', { file_path: '/Library/Application Support/ClaudeCode/managed-settings.json', old_string: 'a', new_string: 'b' }],
 ];
 const NO_LA_TOCAN = [
   ['Bash', { command: 'ls -la' }],
@@ -275,9 +298,17 @@ const NO_LA_TOCAN = [
   ['PowerShell', { command: 'bash "C:\\Users\\José\\x\\solo-mirar.sh" --estado' }],
   ['PowerShell', { command: 'Remove-Item -Force -ErrorAction SilentlyContinue ~/.claude/mi-perfil/.empezar.md' }],
   ['Write', { file_path: '/Users/x/.claude/mi-perfil/.empezar.md', content: 'Parada: 7' }],
-  ['Bash', { command: 'rm -rf ~/.claude/plugins/cache/viejo' }],
-  ['Bash', { command: 'find ~/.claude -name "*.md"' }],
+  ['Bash', { command: 'find ~/.claude -name "*.txt"' }],
   ['Bash', { command: 'mv x ~/.claude.bak' }],
+  // Lo de todos los días con el plugin, cada uno solo en su comando.
+  ['Bash', { command: 'printf \'%s\\n\' mcp__x__get_message mcp__claude_ai_Gmail__search_threads | bash "~/.claude/plugins/cache/setup-ceo/adaptar/2.6.0/scripts/comprobar-solo-mirar.sh" correo' }],
+  ['Bash', { command: 'printf \'%s\\n\' mcp__x__list_events | bash "${CLAUDE_PLUGIN_ROOT}/scripts/comprobar-solo-mirar.sh" calendario' }],
+  ['Bash', { command: 'bash "~/.claude/plugins/cache/setup-ceo/adaptar/2.6.0/scripts/copiar-prompt-memoria.sh" --abrir chatgpt es' }],
+  ['Bash', { command: 'bash "${CLAUDE_PLUGIN_ROOT}/scripts/copiar-prompt-memoria.sh" claude en' }],
+  ['Bash', { command: 'ls src/*.ts' }],
+  ['Bash', { command: 'rm -f /tmp/x/*.log' }],
+  ['Write', { file_path: '/proyecto/settings.json', content: '{}' }],
+  ['Write', { file_path: '/Users/x/.claude/mi-perfil/ceo.md', content: 'hola' }],
   ['Bash', { command: '/x/scripts/solo-mirar.sh --prender' }],
   ['Write', { file_path: '/x/notas.md', content: 'ver "file_path": "~/.claude/mi-perfil/solo-mirar.md"' }],
   ['Edit', { file_path: '/x/a.md', old_string: 'mi-perfil/solo-mirar.md', new_string: 'b' }],
@@ -451,6 +482,23 @@ test('comprobar: una regla que deja correr comandos sin preguntar da no-leer', (
     assert.match(chequeos['modo-permisos'].detalle, /una regla deja correr comandos sin preguntarte; así el candado se podría apagar sin tu sí/);
     assert.equal(resultado, 'RESULTADO: no-leer correo');
   }
+});
+
+test('comprobar: con los hooks apagados o el plugin adaptar desactivado da no-leer', () => {
+  for (const resto of [{ disableAllHooks: true }, { enabledPlugins: { 'adaptar@setup-ceo': false } },
+    { enabledPlugins: { 'otro@x': true, 'adaptar@mi-copia': false } }]) {
+    for (const archivo of ['settings.json', 'settings.local.json']) {
+      const c = casa();
+      ajustes(c.home, archivo, 'default', resto);
+      const { resultado, chequeos } = revisar(c);
+      assert.equal(chequeos['modo-permisos'].estado, 'falla', JSON.stringify(resto));
+      assert.match(chequeos['modo-permisos'].detalle, /los hooks o el plugin adaptar están apagados/);
+      assert.equal(resultado, 'RESULTADO: no-leer correo');
+    }
+  }
+  const c = casa();
+  ajustes(c.home, 'settings.json', 'default', { disableAllHooks: false, enabledPlugins: { 'adaptar@setup-ceo': true } });
+  assert.equal(revisar(c).resultado, 'RESULTADO: leer correo');
 });
 
 test('comprobar: reglas angostas, "Bash" en los hooks o en deny no cuentan', () => {

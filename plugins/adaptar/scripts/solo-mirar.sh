@@ -67,10 +67,16 @@ toca_la_marca() {
   printf '%s\n' "$trozos" | grep -iE "$ENTRA" >/dev/null && printf '%s\n' "$trozos" | grep -iE "$VERBO" >/dev/null
 }
 
-# Lo que pasa sin preguntar aunque nombre el candado: cada forma sola en el comando, sin nada pegado.
+# Lo que pasa sin preguntar aunque nombre el candado o la carpeta del plugin: cada forma sola en el comando, sin
+# comodines ni nada pegado. La ruta de un script va tal cual o con "${CLAUDE_PLUGIN_ROOT}" delante.
 DONDE='"?[^[:space:]"'"'"'`;&|<>()*?[]*/\.claude/mi-perfil'
+ruta() {
+  printf '%s' '("(\$\{CLAUDE_PLUGIN_ROOT\})?[^"$`;&|<>()*?[]*'"$1"'"|'"'"'[^'"'"'$`;&|<>()*?[]*'"$1"''"'"'|[^[:space:]"'"'"'$`;&|<>()*?[]*'"$1"')'
+}
 PUROS=(
-  '^[[:space:]]*(bash[[:space:]]+)?("[^"$`;&|<>()]*solo-mirar\.sh"|"\$\{CLAUDE_PLUGIN_ROOT\}/scripts/solo-mirar\.sh"|'"'"'[^'"'"'$`;&|<>()]*solo-mirar\.sh'"'"'|[^[:space:]"'"'"'$`;&|<>()]*solo-mirar\.sh)[[:space:]]+--(estado|prender)[[:space:]]*$'
+  "^[[:space:]]*(bash[[:space:]]+)?$(ruta 'solo-mirar\.sh')[[:space:]]+--(estado|prender)[[:space:]]*\$"
+  "^[[:space:]]*(bash[[:space:]]+)?$(ruta 'copiar-prompt-memoria\.sh')([[:space:]]+--abrir)?[[:space:]]+(chatgpt|claude|gemini|otra)[[:space:]]+(es|en)[[:space:]]*\$"
+  "^[[:space:]]*printf[[:space:]]+('%s/n'|\"%s/n\")([[:space:]]+[[:alnum:]_-]+)+[[:space:]]*[|][[:space:]]*(bash[[:space:]]+)?$(ruta 'comprobar-solo-mirar\.sh')[[:space:]]+(correo|calendario|archivos)[[:space:]]*\$"
   "^[[:space:]]*rm[[:space:]]+-f[[:space:]]+$DONDE/\\.empezar\\.md\"?[[:space:]]*\$"
   "^[[:space:]]*remove-item[[:space:]]+-force[[:space:]]+-erroraction[[:space:]]+silentlycontinue[[:space:]]+$DONDE/\\.empezar\\.md\"?[[:space:]]*\$"
   "^[[:space:]]*mkdir[[:space:]]+-p[[:space:]]+$DONDE/?\"?[[:space:]]*\$"
@@ -84,10 +90,39 @@ puro() {
   done
   return 1
 }
+# Lo que pide la pregunta: el candado, su latido, la carpeta de los plugins o de adaptar, apagar o quitar un plugin,
+# y los ajustes de Claude Code (ahí se apagan los hooks o el plugin).
+AJUSTES='\.claude/+settings|settings(\.local)?\.json|managed-settings|disableallhooks|enabledplugins'
+SENSIBLE="mi-perfil|solo-mirar|portero-visto|\\.claude/+plugins|plugins/+(cache|marketplaces)|(^|[/[:space:]\"'])adaptar([/[:space:]\"'@]|\$)|(^|[^[:alnum:]_-])claude[[:space:]]+plugins?[[:space:]]+(disable|uninstall|remove|rm|marketplace)|$AJUSTES"
 nombra_el_candado() {
   local texto
   texto=$(ordenes "$1") || return 1
-  printf '%s\n' "$texto" | grep -iE 'mi-perfil|solo-mirar|portero-visto' >/dev/null
+  printf '%s\n' "$texto" | grep -iE "$SENSIBLE" >/dev/null
+}
+toca_ajustes() {
+  local texto
+  texto=$(ordenes "$1") || return 1
+  printf '%s\n' "$texto" | grep -iE '\.claude/+settings|managed-settings' >/dev/null
+}
+# Un comodín que podría dar con el candado ("solo-mir*.sh", "mi-*", "s*"): cada trozo de ruta con * ? o [ se prueba
+# contra esos nombres. Si el patrón ni se entiende, cuenta como que sí.
+comodin_al_candado() {
+  local texto palabra trozo re nombre rc
+  texto=$(ordenes "$1") || return 1
+  while IFS= read -r palabra; do
+    [ -n "$palabra" ] || continue
+    while IFS= read -r trozo; do
+      case "$trozo" in *[*?[]*) ;; *) continue ;; esac
+      re=$(printf '%s' "$trozo" | tr '[:upper:]' '[:lower:]' | sed -e 's/[.^$+(){}|\\]/\\&/g' -e 's/\*/.*/g' -e 's/?/./g')
+      for nombre in solo-mirar.sh solo-mirar.md comprobar-solo-mirar.sh mi-perfil .portero-visto adaptar plugins \
+        settings.json settings.local.json; do
+        rc=0
+        [[ "$nombre" =~ ^($re)$ ]] || rc=$?
+        [ "$rc" -eq 1 ] || return 0
+      done
+    done < <(printf '%s\n' "$palabra" | tr '/' '\n')
+  done < <(printf '%s\n' "$texto" | grep -oE "[^[:space:]\"';&|<>()=]*[*?[][^[:space:]\"';&|<>()]*" || true)
+  return 1
 }
 # "ask" saca la pregunta de permiso aunque una regla de "allow" la deje pasar.
 preguntar() {
@@ -112,7 +147,7 @@ latido() {
 
 gancho() {
   trap al_salir EXIT
-  local archivo entrada nombres linea nombre extra="" consola=""
+  local archivo entrada nombres linea nombre extra="" consola="" editor=""
   archivo=$(marca) || trancar "no sé cuál es tu carpeta personal, así que no dejo pasar nada."
   entrada=$(cat 2>/dev/null) || entrada=""
   if ! prendido "$archivo"; then
@@ -127,7 +162,7 @@ gancho() {
     nombre=${nombre##*\"}
     case "$nombre" in
       Bash|PowerShell) extra=1; consola=1 ;;
-      Edit|Write|NotebookEdit) extra=1 ;;
+      Edit|Write|NotebookEdit) extra=1; editor=1 ;;
       *) [ "$(clasificar "$nombre")" = lee ] ||
            trancar "$nombre está trancado mientras te conozco (no envío, no respondo, no borro ni cambio nada). Si la persona quiere cambiarlo, que lo pida y se apaga con su sí." ;;
     esac
@@ -135,7 +170,10 @@ gancho() {
   if [ -n "$extra" ] && toca_la_marca "$entrada"; then
     trancar "ese archivo solo lo cambia solo-mirar.sh con el sí de la persona."
   fi
-  if [ -n "$consola" ] && nombra_el_candado "$entrada" && ! puro "$entrada"; then
+  if [ -n "$consola" ] && { nombra_el_candado "$entrada" || comodin_al_candado "$entrada"; } && ! puro "$entrada"; then
+    preguntar
+  fi
+  if [ -n "$editor" ] && toca_ajustes "$entrada"; then
     preguntar
   fi
   latido "$entrada" "$archivo" || true

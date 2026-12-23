@@ -175,6 +175,13 @@ PowerShell es la ventana donde se escriben comandos. Para abrirla: Inicio, escri
      - Si salió un error, escribe otra vez el pedido de la comprobación de arriba.
      - Pendiente PC Windows: la línea `version` tiene que salir `falla` y el resultado `RESULTADO: no-leer correo`, y Claude tiene que decir que hoy no lee tu correo. Captura.
 
+## Límite conocido (no se arregla con una prueba)
+
+El candado frena errores, no a alguien decidido. Si un comando arma el nombre del archivo por pedazos dentro de
+Python o PowerShell (por ejemplo, `"mi-" + "perfil"`), el portero no lo reconoce. Por eso el recorrido pide el modo
+Manual: en ese modo igual sale la pregunta normal de permiso antes de cualquier comando, y la comprobación ya marca
+como falla las reglas que dejan correr Python, Node o PowerShell sin preguntar.
+
 ## El resto del recorrido
 
 8. **Instalar con puros clics.**

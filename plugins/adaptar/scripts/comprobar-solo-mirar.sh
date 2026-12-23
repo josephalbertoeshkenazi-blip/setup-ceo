@@ -153,6 +153,7 @@ case "$modo" in auto|bypassPermissions) motivo "esta sesión está en modo $modo
 if [ -z "${HOME:-}" ]; then
   motivo "no sé cuál es tu carpeta personal (HOME vacío)"
 else
+  sin_hooks='"disableAllHooks"[[:space:]]*:[[:space:]]*true|"adaptar@[^"]*"[[:space:]]*:[[:space:]]*false'
   de_modo='"defaultMode"[[:space:]]*:[[:space:]]*"(auto|bypassPermissions)"'
   de_allow='"allow"[[:space:]]*:[[:space:]]*\[([[:space:]]*"([^"\\]|\\.)*"[[:space:]]*,?)*[[:space:]]*\]'
   # Shells, intérpretes y lo que borra o mueve, con o sin opciones; PowerShell entero; o cualquier regla que nombre el candado.
@@ -164,6 +165,8 @@ else
       continue
     fi
     if [[ "$contenido" =~ $de_modo ]]; then motivo "modo auto o bypassPermissions en $archivo"; fi
+    # Con los hooks apagados o el plugin desactivado, el portero no corre.
+    if [[ "$contenido" =~ $sin_hooks ]]; then motivo "los hooks o el plugin adaptar están apagados en $archivo"; fi
     rc=0
     listas=$(printf '%s' "$contenido" | grep -oE "$de_allow") || rc=$?
     if [ "$rc" -gt 1 ]; then
