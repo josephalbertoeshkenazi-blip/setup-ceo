@@ -17,7 +17,8 @@ const ESCRIBEN = ['send_message', 'reply', 'forward', 'create_draft', 'trash_thr
   'label_message', 'unlabel_thread', 'respond_to_event', 'slack_send_message', 'gmail_reply', 'chat_forward',
   'save_draft', 'bulk_delete', 'move_to_trash', 'report_spam', 'set_sensitive', 'page_share'];
 const VERBOS = ['archive', 'modify', 'batch', 'set', 'add', 'remove', 'insert', 'patch', 'edit', 'write', 'cancel', 'accept',
-  'decline', 'invite', 'star', 'mute', 'snooze', 'import', 'restore', 'rename', 'publish', 'post', 'schedule', 'approve'];
+  'decline', 'invite', 'star', 'mute', 'snooze', 'import', 'restore', 'rename', 'publish', 'post', 'schedule', 'approve',
+  'append', 'clear', 'react', 'submit', 'pay', 'execute', 'merge', 'resize', 'comment'];
 const CON_VERBO = VERBOS.flatMap((v) => [`${v}_thing`, `app_${v}_thing`]);
 const LEEN = ['get_message', 'search_threads', 'get_draft', 'list_labels', 'list_events', 'read_file_content',
   'download_file_content', 'fetch_page', 'find_contact', 'query_database', 'list_drafts'];

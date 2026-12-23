@@ -2,7 +2,7 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "^mcp__.*__(?:.*_)?(?:create|update|copy|request|move|upload|delete|send|reply|forward|trash|untrash|mark|unmark|apply|label|unlabel|respond|share|draft|spam|sensitive|archive|modify|batch|set|add|remove|insert|patch|edit|write|cancel|accept|decline|invite|star|mute|snooze|import|restore|rename|publish|post|schedule|approve)",
+        "matcher": "^mcp__.*__(?:.*_)?(?:create|update|copy|request|move|upload|delete|send|reply|forward|trash|untrash|mark|unmark|apply|label|unlabel|respond|share|draft|spam|sensitive|archive|modify|batch|set|add|remove|insert|patch|edit|write|cancel|accept|decline|invite|star|mute|snooze|import|restore|rename|publish|post|schedule|approve|append|clear|react|submit|pay|execute|merge|resize|comment)",
         "hooks": [
           {
             "type": "command",
