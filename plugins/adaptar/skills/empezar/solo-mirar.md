@@ -36,7 +36,15 @@ Pregunta clicable: "Junto a la caja donde me escribes hay un selector de permiso
 El Blocked de claude.ai se ve en una sesión nueva. Guarda `Parada: 7c-comprobar` en `.empezar.md` y dile: "Falta un clic tuyo: abre una sesión nueva en esta misma carpeta y escribe `/adaptar:empezar`. Ahí sigo y te enseño la comprobación."
 
 ## Paso 6. Comprobar, por conector
-En la sesión nueva, para cada conector que va a leer (`correo`, `calendario`, `archivos`):
+En la sesión nueva, primero corre con la herramienta Bash (en Windows sin Git, PowerShell):
+
+```bash
+bash "${CLAUDE_PLUGIN_ROOT}/scripts/solo-mirar.sh" --estado
+```
+
+Tiene que decir `prendido`. Al correrlo, el portero deja una marca de que está cargado en esta sesión y con qué modo de permisos; la comprobación la lee.
+
+Después, para cada conector que va a leer (`correo`, `calendario`, `archivos`):
 1. Busca en tus herramientas la que busca correos (o eventos, o archivos). Su nombre empieza con `mcp__<algo>__`. Junta **todas** tus herramientas que empiezan con ese mismo `mcp__<algo>__`.
 2. Pásale esa lista, un nombre por línea, a la comprobación:
 
@@ -47,7 +55,8 @@ printf '%s\n' <nombre1> <nombre2> ... | bash "${CLAUDE_PLUGIN_ROOT}/scripts/comp
 3. Lee las líneas `CHEQUEO` y la última, `RESULTADO`:
    - **`RESULTADO: leer correo`:** dilo en voz alta, con las palabras de la persona: "Comprobado: no puedo enviar, responder ni reenviar. Solo puedo leer." Y la frase honesta obligatoria: "Google igual te va a mostrar que Claude puede enviar. Lo que me lo impide son estos candados que acabamos de comprobar." Anota `Solo mirar: comprobado <AAAA-MM-DD>`.
    - **`RESULTADO: no-leer correo`:** di en una línea qué falló, sin jerga ("todavía veo la herramienta de enviar; falta ponerla en Blocked"), ofrece arreglarlo una vez (vuelve al paso 3) y, si no se arregla, **el correo no se lee hoy**: sigues con calendario y archivos. Anota `Solo mirar: falló: <qué>`.
-   - Para `calendario` y `archivos`, `leer` sale si el portero está prendido y funciona.
+   - Para `calendario` y `archivos`, `leer` sale si el portero está prendido, cargado y funciona.
+   - Si `portero-cargado` sale `falla`, corre otra vez el `--estado` de arriba con la herramienta Bash y repite la comprobación una vez.
    - Las líneas `estado=pendiente` (por ejemplo `pendiente PC Windows`) no cambian el resultado y no se le leen a la persona: son para quien prueba el setup.
 4. **Nunca compruebes mandando un correo**, ni a la propia persona.
 

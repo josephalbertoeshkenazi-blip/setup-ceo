@@ -9,6 +9,8 @@ Vas a llevar a una persona nueva, casi siempre sin experiencia técnica, desde "
 
 Pedido de la persona (puede venir vacío): $ARGUMENTS
 
+La carpeta de este plugin es `${CLAUDE_PLUGIN_ROOT}`. En los archivos de apoyo, cada `${CLAUDE_PLUGIN_ROOT}` se cambia por esa ruta al correr un comando (ahí no se reemplaza solo).
+
 Archivos de apoyo en `${CLAUDE_SKILL_DIR}`, que se leen **solo cuando hacen falta**:
 - `guion.md`: léelo al empezar, siempre. La regla del aviso, el guion para quien tiene miedo, las frases prohibidas y qué hacer cuando dice que no (parada N).
 - `solo-mirar.md`: en la parada 7c, antes de leer una sola línea de su correo, calendario o archivos.
@@ -26,15 +28,21 @@ Archivos de apoyo en `${CLAUDE_SKILL_DIR}`, que se leen **solo cuando hacen falt
 - Habla en el idioma de la persona, cálido y sin jerga. Rutas con `~` o `$HOME`, nunca la carpeta de usuario escrita a mano.
 - **Pausa y retomar:** después de cada parada, guarda el avance en `~/.claude/mi-perfil/.empezar.md` (formato abajo). Si al empezar ese archivo existe, abre con "La otra vez quedamos en la parada <n>. ¿Seguimos ahí o empezamos de nuevo?" y retoma ahí.
 
-Formato de `~/.claude/mi-perfil/.empezar.md` (sin respuestas textuales ni datos sensibles):
+Formato de `~/.claude/mi-perfil/.empezar.md`. Notas cortas con tus palabras, nunca copias de lo que dijo ni datos sensibles. Lo de la parada 5 y lo traído de otra IA se guarda aquí porque la parada 7c obliga a abrir una sesión nueva y sin esto se perdería:
 
 ```
 Parada: <número o 7c-comprobar>
+Quién es: <su negocio y su día, 1 o 2 líneas>
+Nivel técnico: <N (etiqueta)>
+Lo que más tiempo le quita: <1 línea, con su ejemplo>
+Traído de otra IA: <3 a 8 notas cortas ya filtradas, o nada>
 Programas: <lo que marcó en la parada 6>
+Correo de empresa: <no | sí: no se lee>
 Permiso: <sí todo | sí con exclusiones | ahora no | no definitivo>
 No mires: <lo que excluyó, en sus palabras cortas>
 Conectado: <lo que ya quedó conectado>
-Solo mirar: <prendido | comprobado AAAA-MM-DD | falló: <por qué>>
+Solo mirar: <apagado | prendido>
+Comprobado: correo=<leer | no-leer | sin hacer>, calendario=<...>, archivos=<...> (AAAA-MM-DD)
 Negado una vez: <lo que dijo que no una vez>
 No conectar: <lo que dijo que no dos veces>
 ```
@@ -105,10 +113,10 @@ Opciones: "Dale", "Solo cópialo, yo lo abro", "Ahora no". (Cambia "ChatGPT" por
 - **"Solo cópialo, yo lo abro":** el mismo comando sin `--abrir` (copia y no abre nada).
 - **"Ahora no":** no corras nada; parada N.
 
-Después de correrlo, las tres líneas ("Hice: copié el texto y abrí ChatGPT. No hice: no mandé nada. Sigue: haz clic en la caja de escribir, pega con Ctrl+V y dale Enter.") y sigue los pasos 2 y 3 de `../trae-mi-memoria/SKILL.md` (esperar el pegado, filtrarlo con `migrar.md`). Lo traído se junta con lo que leas para la parada 9.
+Después de correrlo, las tres líneas según lo que el script imprimió de verdad (con "Dale": "Hice: copié el texto y abrí ChatGPT. No hice: no mandé nada. Sigue: haz clic en la caja de escribir, pega con Ctrl+V y dale Enter."; con "Solo cópialo": "Hice: copié el texto. No hice: no abrí nada ni mandé nada. Sigue: abre ChatGPT, pega con Ctrl+V y dale Enter."; si imprimió el texto entre marcas, que lo copie de ahí) y sigue los pasos 2 y 3 de `../trae-mi-memoria/SKILL.md` (esperar el pegado, filtrarlo con `migrar.md`). Lo traído se junta con lo que leas para la parada 9.
 
 ## Parada 7c. Solo mirar, y comprobarlo
-**Antes de leer una sola línea** de su correo, calendario o archivos, lee `solo-mirar.md` y síguelo entero. La comprobación se hace por conector. Si para el correo no sale `RESULTADO: leer correo`, el correo **no se lee hoy**: sigue con calendario y archivos (con el portero prendido) y díselo en una línea, con la verdad. Lo mismo con cualquier conector que salga `no-leer`.
+**Antes de leer una sola línea** de su correo, calendario o archivos, lee `solo-mirar.md` y síguelo entero. La comprobación se hace por conector. Si para el correo no sale `RESULTADO: leer correo`, el correo **no se lee hoy**: sigue con calendario y archivos (con el portero prendido) y díselo en una línea, con la verdad. Lo mismo con cualquier conector que salga `no-leer`. Si en la parada 6b dijo que el correo es de una empresa, ese correo **no se lee** aunque ya esté conectado y aunque la comprobación salga `leer`. Una carpeta local que te dio no lleva comprobación: leer archivos de la computadora no manda nada a nadie.
 
 ## Parada 8. Mirar lo que no excluyó
 Lee `leer.md` y síguelo. Ninguna pregunta en esta parada: vas contando qué lees.
@@ -126,7 +134,7 @@ Escribe el perfil siguiendo el "Paso 8. Escribir el perfil sin perder nada" de `
 - Historial: `<AAAA-MM-DD>: /adaptar:empezar. Conectado: <...>. Solo mirar: <comprobado | falló | no hizo falta>.`
 - Solo el resumen de la parada 9 ya corregido. Nunca copias de correos, nombres de terceros que no hagan falta, claves ni números de cuenta.
 
-Después, en una afirmación: "Ya te conozco lo suficiente para empezar. Tu perfil está en `~/.claude/mi-perfil/ceo.md` y lo puedes corregir cuando quieras." Si el portero quedó prendido: "Tu correo y tu calendario siguen en solo mirar. Si un día quieres que te deje borradores o te agende cosas, me dices y lo cambiamos juntos."
+Después, en una afirmación: "Ya te conozco lo suficiente para empezar. Tu perfil está en `~/.claude/mi-perfil/ceo.md` y lo puedes corregir cuando quieras." Si el portero quedó prendido: "Tus conectores siguen en solo mirar: en el correo, el calendario, los archivos y cualquier otro programa conectado solo puedo leer. Si un día quieres que te deje borradores o te agende cosas, me dices y lo cambiamos juntos."
 
 Borra el archivo de pausa: `rm -f ~/.claude/mi-perfil/.empezar.md`.
 

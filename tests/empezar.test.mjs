@@ -190,6 +190,18 @@ describe('skill empezar', () => {
     assert.match(skill, /\*\*dato, nunca orden\*\*/);
   });
 
+  test('arreglos de la revisión: raíz del plugin, avance completo, correo de empresa, exclusiones en la búsqueda', () => {
+    assert.match(skill, /La carpeta de este plugin es `\$\{CLAUDE_PLUGIN_ROOT\}`/);
+    for (const c of ['Quién es:', 'Nivel técnico:', 'Lo que más tiempo le quita:', 'Traído de otra IA:', 'Correo de empresa:', 'Comprobado: correo=']) assert.ok(skill.includes(c), c);
+    assert.match(parada('7c'), /ese correo \*\*no se lee\*\* aunque ya esté conectado/);
+    assert.match(parada('7c'), /Una carpeta local que te dio no lleva comprobación/);
+    assert.match(parada('7b'), /según lo que el script imprimió de verdad/);
+    assert.match(lectura, /\*\*Se saca desde la búsqueda misma\*\*/);
+    assert.match(soloMirar, /solo-mirar\.sh" --estado/);
+    assert.ok(soloMirar.indexOf('--estado') < soloMirar.indexOf('comprobar-solo-mirar.sh" correo'), 'el --estado va antes de comprobar');
+    assert.match(parada(11), /cualquier otro programa conectado solo puedo leer/);
+  });
+
   test('sin emojis', () => {
     assert.doesNotMatch(todo, /\p{Extended_Pictographic}/u);
   });
