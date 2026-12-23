@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__.*__(?:.*_)?(?:create|update|copy|request|move|upload|delete|send|reply|forward|trash|untrash|mark|unmark|apply|label|unlabel|respond|share|draft|spam|sensitive|archive|modify|batch|set|add|remove|insert|patch|edit|write|cancel|accept|decline|invite|star|mute|snooze|import|restore|rename|publish|post|schedule|approve)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/solo-mirar.sh\"",
+            "timeout": 5,
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "^(Bash|Edit|Write|NotebookEdit)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/solo-mirar.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
