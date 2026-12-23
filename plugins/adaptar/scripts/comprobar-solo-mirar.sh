@@ -127,8 +127,8 @@ if [ -z "${HOME:-}" ]; then
 else
   de_modo='"defaultMode"[[:space:]]*:[[:space:]]*"(auto|bypassPermissions)"'
   de_allow='"allow"[[:space:]]*:[[:space:]]*\[([[:space:]]*"([^"\\]|\\.)*"[[:space:]]*,?)*[[:space:]]*\]'
-  ancha='"Bash(\((\*|bash:\*|bash \*|rm:\*|mv:\*)\))?"'
-  for archivo in "$HOME/.claude/settings.json" ./.claude/settings.json ./.claude/settings.local.json; do
+  ancha='"Bash(\((\*|(bash|sh|rm|mv)(:| )\*)\))?"'
+  for archivo in "$HOME/.claude/settings.json" "$HOME/.claude/settings.local.json" ./.claude/settings.json ./.claude/settings.local.json; do
     [ -e "$archivo" ] || continue
     if [ ! -f "$archivo" ] || ! contenido=$(tr -d '\r\n' 2>/dev/null < "$archivo"); then
       motivo "no pude leer $archivo"

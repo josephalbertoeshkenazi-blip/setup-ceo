@@ -2,7 +2,7 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "^(?!.*__(?:(?:get|list|search|read|download|fetch|find)(?:-|_(?!_))(?:(?!__|create|update|delete|insert|upsert|execute|send|write|remove)[^A-Z])*|(?:(?!__|create|update|delete|insert|upsert|execute|send|write|remove)[^A-Z])*(?:-|(?<!_)_)search)$)mcp__",
+        "matcher": "^(?!.*__(?:(?:get|list|search|read|download|fetch|find)(?:-|_(?!_))(?:(?!__|create|update|delete|insert|upsert|execute|send|write|remove|reply|forward|archive|trash|replace|mark|move|share(?!point))[^A-Z])*|(?:(?!__|create|update|delete|insert|upsert|execute|send|write|remove|reply|forward|archive|trash|replace|mark|move|share(?!point))[^A-Z])*(?:-|(?<!_)_)search)$)mcp__",
         "hooks": [
           {
             "type": "command",

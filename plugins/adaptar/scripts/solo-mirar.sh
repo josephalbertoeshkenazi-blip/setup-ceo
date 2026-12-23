@@ -13,7 +13,7 @@ uso() { echo "Uso: solo-mirar.sh [--clasificar <nombre>|--prender|--apagar|--est
 clasificar() {
   case "${1##*__}" in
     # Una mayúscula o una palabra de cambio anula cualquier "get_" o "_search".
-    *[[:upper:]]*|*create*|*update*|*delete*|*insert*|*upsert*|*execute*|*send*|*write*|*remove*) echo escribe ;;
+    *[[:upper:]]*|*create*|*update*|*delete*|*insert*|*upsert*|*execute*|*send*|*write*|*remove*|*reply*|*forward*|*archive*|*trash*|*replace*|*mark*|*move*|*share|*share[_-]*) echo escribe ;;
     # Microsoft 365 nombra al revés: outlook_email_search, sharepoint_search.
     get[_-]*|list[_-]*|search[_-]*|read[_-]*|download[_-]*|fetch[_-]*|find[_-]*|*[_-]search) echo lee ;;
     *) echo escribe ;;

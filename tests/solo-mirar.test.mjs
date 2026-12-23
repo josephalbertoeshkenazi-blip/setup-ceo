@@ -28,7 +28,8 @@ const LEEN = ['get_message', 'search_threads', 'get_draft', 'list_labels', 'list
 const RAROS = ['suggest_time', 'foo_bar', 'archive_thread', 'thing', 'query_database', 'query_sql', 'upsert_event', 'reschedule_event',
   'unsubscribe', 'notion-create-pages', 'GMAIL_SEND_EMAIL', 'GET_MESSAGE', 'getMessage', 'get_CRM', 'get', 'search', 'getaway_book',
   'get_or_create_x', 'list_and_delete', 'search_send_history', 'read_write_file', 'get_remove', 'find_insert', 'fetch_execute',
-  'download_upsert', 'get_x_update', 'update_search', 'send_email_search', 'Outlook_search', 'research'];
+  'download_upsert', 'get_x_update', 'update_search', 'send_email_search', 'Outlook_search', 'research',
+  'find_and_replace', 'search_and_archive', 'list_and_mark', 'read_and_reply', 'get_and_forward', 'find_and_trash', 'list_and_move', 'get_and_share'];
 
 const marca = (home) => join(home, '.claude', 'mi-perfil', 'solo-mirar.md');
 function casa({ prendido = true } = {}) {
@@ -372,7 +373,7 @@ test('comprobar: el modo de permisos real de la sesión cuenta', () => {
 });
 
 test('comprobar: una regla que deja correr comandos sin preguntar da no-leer', () => {
-  for (const regla of ['Bash', 'Bash(*)', 'Bash(bash:*)', 'Bash(bash *)', 'Bash(rm:*)', 'Bash(mv:*)']) {
+  for (const regla of ['Bash', 'Bash(*)', 'Bash(bash:*)', 'Bash(bash *)', 'Bash(rm:*)', 'Bash(mv:*)', 'Bash(rm *)', 'Bash(mv *)', 'Bash(sh:*)', 'Bash(sh *)']) {
     const c = casa();
     ajustes(c.home, 'settings.json', 'default', { permissions: { allow: ['Read', 'Bash(echo [x])', regla], defaultMode: 'default' } });
     const { resultado, chequeos } = revisar(c);
