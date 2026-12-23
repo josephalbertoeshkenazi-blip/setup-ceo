@@ -236,7 +236,7 @@ test('copiar-prompt-memoria en Windows usa powershell', () => {
   const { env } = entornoCasa();
   const { bin, reg, copia } = FONT();
   const e = conPath(fingirWindows(env), bin);
-  const r = bash([join(ada, 'copiar-prompt-memoria.sh'), 'chatgpt', 'es'], e);
+  const r = bash([join(ada, 'copiar-prompt-memoria.sh'), '--abrir', 'chatgpt', 'es'], e);
   assert.equal(r.status, 0, r.stderr);
   const llamadas = readFileSync(reg, 'utf8');
   assert.ok(llamadas.includes('-NoProfile -Command'), llamadas);
@@ -273,10 +273,10 @@ const prompt = (idioma) => readFileSync(join(raiz, `plugins/adaptar/prompts/memo
 const URLS = [['chatgpt', 'https://chatgpt.com/'], ['claude', 'https://claude.ai/new'], ['gemini', 'https://gemini.google.com/']];
 for (const [ia, url] of URLS) {
   for (const idioma of ['es', 'en']) {
-    test(`copiar-prompt-memoria en Windows: ${ia} ${idioma} copia el texto exacto y abre ${url}`, () => {
+    test(`copiar-prompt-memoria en Windows: ${ia} ${idioma} con --abrir copia el texto exacto y abre ${url}`, () => {
       const { env } = entornoCasa();
       const { bin, reg, copia } = FONT();
-      const r = bash([join(ada, 'copiar-prompt-memoria.sh'), ia, idioma], conPath(fingirWindows(env), bin));
+      const r = bash([join(ada, 'copiar-prompt-memoria.sh'), '--abrir', ia, idioma], conPath(fingirWindows(env), bin));
       assert.equal(r.status, 0, r.stderr);
       assert.equal(readFileSync(copia, 'utf8'), prompt(idioma));
       assert.ok(readFileSync(reg, 'utf8').includes(`Start-Process '${url}'`));
@@ -284,6 +284,33 @@ for (const [ia, url] of URLS) {
     });
   }
 }
+
+for (const [ia, url] of URLS) {
+  test(`copiar-prompt-memoria en Windows: ${ia} sin --abrir copia y no abre`, () => {
+    const { env } = entornoCasa();
+    const { bin, reg, copia } = FONT();
+    const r = bash([join(ada, 'copiar-prompt-memoria.sh'), ia, 'es'], conPath(fingirWindows(env), bin));
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(readFileSync(copia, 'utf8'), prompt('es'));
+    assert.ok(!readFileSync(reg, 'utf8').includes('Start-Process'), readFileSync(reg, 'utf8'));
+    assert.equal(r.stdout.trim().split('\n').length, 1, 'imprime una sola línea');
+    assert.match(r.stdout, /No abrí nada/);
+    assert.ok(r.stdout.includes(url), r.stdout);
+    assert.match(r.stdout, /Ctrl\+V/);
+  });
+}
+
+test('copiar-prompt-memoria en Windows: --abrir fuera del primer lugar o flag desconocido no copia ni abre', () => {
+  const { env } = entornoCasa();
+  const { bin, reg } = FONT();
+  const e = conPath(fingirWindows(env), bin);
+  for (const args of [['chatgpt', 'es', '--abrir'], ['--abre', 'chatgpt', 'es']]) {
+    const r = bash([join(ada, 'copiar-prompt-memoria.sh'), ...args], e);
+    assert.equal(r.status, 2, args.join(' '));
+    assert.match(r.stderr, /Uso: copiar-prompt-memoria\.sh \[--abrir\]/);
+  }
+  assert.ok(!existsSync(reg), 'no debe llamar a powershell');
+});
 
 test('copiar-prompt-memoria en Windows: otra copia pero no abre nada', () => {
   const { env } = entornoCasa();
@@ -297,7 +324,7 @@ test('copiar-prompt-memoria en Windows: otra copia pero no abre nada', () => {
 test('copiar-prompt-memoria en Windows: si no abre el navegador, da el enlace y avisa que ya está copiado', () => {
   const { env } = entornoCasa();
   const { bin, copia } = FONT(true);
-  const r = bash([join(ada, 'copiar-prompt-memoria.sh'), 'chatgpt', 'es'], conPath(fingirWindows(env), bin));
+  const r = bash([join(ada, 'copiar-prompt-memoria.sh'), '--abrir', 'chatgpt', 'es'], conPath(fingirWindows(env), bin));
   assert.equal(r.status, 0, r.stderr);
   assert.equal(readFileSync(copia, 'utf8'), prompt('es'));
   assert.match(r.stdout, /No pude abrir el navegador/);

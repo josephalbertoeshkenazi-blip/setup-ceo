@@ -1,11 +1,15 @@
 #!/bin/bash
-# Copia al portapapeles el texto que se pega en otra IA para sacar lo que ya sabe de la persona,
-# y abre esa IA en el navegador por defecto. Uso: copiar-prompt-memoria.sh <chatgpt|claude|gemini|otra> <es|en>
-# Sin pbcopy o sin open (no es una Mac), imprime el texto entre marcas para copiarlo a mano.
+# Copia al portapapeles el texto que se pega en otra IA para sacar lo que ya sabe de la persona.
+# Uso: copiar-prompt-memoria.sh [--abrir] <chatgpt|claude|gemini|otra> <es|en>
+# Sin --abrir solo copia: no abre nada y dice la dirección. Con --abrir (solo como primer argumento) además
+# abre esa IA en el navegador por defecto; Claude solo pasa --abrir después de que la persona dijo que sí.
+# Si no puede copiar (o, con --abrir en Mac, no tiene open), imprime el texto entre marcas para copiarlo a mano.
 set -euo pipefail
 
-uso() { echo "Uso: copiar-prompt-memoria.sh <chatgpt|claude|gemini|otra> <es|en>" >&2; }
+uso() { echo "Uso: copiar-prompt-memoria.sh [--abrir] <chatgpt|claude|gemini|otra> <es|en>" >&2; }
 
+abrir=""
+if [ "${1:-}" = "--abrir" ]; then abrir=1; shift; fi
 if [ "$#" -ne 2 ]; then uso; exit 2; fi
 ia="$1"; idioma="$2"
 
@@ -54,6 +58,8 @@ if es_windows; then
   fi
   if [ -z "$url" ]; then
     echo "Listo: copié el texto. Abre $nombre tú, pégalo en un chat nuevo (Ctrl+V) y envíalo."
+  elif [ -z "$abrir" ]; then
+    echo "Listo: copié el texto. No abrí nada: abre $nombre ($url), pégalo en un chat nuevo (Ctrl+V) y envíalo."
   else
     u=${url//\'/\'\'}
     if powershell.exe -NoProfile -Command "Start-Process '$u'" >/dev/null 2>&1; then
@@ -75,6 +81,8 @@ pbcopy < "$archivo"
 
 if [ -z "$url" ]; then
   echo "Listo: copié el texto. Abre $nombre tú, pégalo en un chat nuevo (Cmd+V) y envíalo."
+elif [ -z "$abrir" ]; then
+  echo "Listo: copié el texto. No abrí nada: abre $nombre ($url), pégalo en un chat nuevo (Cmd+V) y envíalo."
 elif command -v open >/dev/null 2>&1; then
   if open "$url" 2>/dev/null; then
     echo "Listo: copié el texto y abrí $nombre en tu navegador. Pégalo en un chat nuevo (Cmd+V) y envíalo."

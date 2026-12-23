@@ -133,9 +133,9 @@ describe('copiar-prompt-memoria.sh', () => {
   const casos = [['chatgpt', 'https://chatgpt.com/'], ['claude', 'https://claude.ai/new'], ['gemini', 'https://gemini.google.com/']];
   for (const [ia, url] of casos) {
     for (const idioma of ['es', 'en']) {
-      test(`${ia} ${idioma}: copia el texto exacto y abre ${url}`, soloMac, () => {
+      test(`${ia} ${idioma} con --abrir: copia el texto exacto y abre ${url}`, soloMac, () => {
         limpiar();
-        const r = correr([ia, idioma]);
+        const r = correr(['--abrir', ia, idioma]);
         assert.equal(r.status, 0, r.stderr);
         assert.equal(readFileSync(join(base, 'portapapeles'), 'utf8'), leer(`plugins/adaptar/prompts/memoria-${idioma}.txt`));
         assert.equal(readFileSync(join(base, 'abierto'), 'utf8').trim(), url);
@@ -144,7 +144,38 @@ describe('copiar-prompt-memoria.sh', () => {
     }
   }
 
-  test('otra: copia pero no abre nada', soloMac, () => {
+  for (const [ia, url] of casos) {
+    test(`${ia} sin --abrir: copia, no abre y dice la dirección en una línea`, soloMac, () => {
+      limpiar();
+      const r = correr([ia, 'es']);
+      assert.equal(r.status, 0, r.stderr);
+      assert.equal(readFileSync(join(base, 'portapapeles'), 'utf8'), leer('plugins/adaptar/prompts/memoria-es.txt'));
+      assert.ok(!existsSync(join(base, 'abierto')), 'no debe abrir el navegador');
+      assert.equal(r.stdout.trim().split('\n').length, 1, 'imprime una sola línea');
+      assert.match(r.stdout, /No abrí nada/);
+      assert.ok(r.stdout.includes(url), r.stdout);
+      assert.match(r.stdout, /Cmd\+V/);
+    });
+  }
+
+  test('flag desconocido o --abrir fuera del primer lugar: salida 2 con el uso, sin copiar ni abrir', () => {
+    limpiar();
+    for (const args of [['chatgpt', '--abrir', 'es'], ['chatgpt', 'es', '--abrir'], ['--abre', 'chatgpt', 'es'],
+      ['-a', 'chatgpt', 'es'], ['--abrir', '--abrir', 'chatgpt', 'es'], ['--abrir'], ['--abrir', 'chatgpt'], ['--otro', 'es']]) {
+      const r = correr(args);
+      assert.equal(r.status, 2, args.join(' '));
+      assert.match(r.stderr, /Uso: copiar-prompt-memoria\.sh \[--abrir\]/, args.join(' '));
+      assert.equal(r.stdout, '', args.join(' '));
+    }
+    assert.ok(!existsSync(join(base, 'portapapeles')));
+    assert.ok(!existsSync(join(base, 'abierto')));
+  });
+
+  test('otra: copia pero no abre nada, ni con --abrir', soloMac, () => {
+    limpiar();
+    assert.equal(correr(['--abrir', 'otra', 'es']).status, 0);
+    assert.ok(!existsSync(join(base, 'abierto')));
+
     limpiar();
     const r = correr(['otra', 'es']);
     assert.equal(r.status, 0, r.stderr);
@@ -162,12 +193,14 @@ describe('copiar-prompt-memoria.sh', () => {
     assert.ok(!existsSync(join(base, 'portapapeles')));
   });
 
-  test('sin pbcopy ni open: imprime el texto entre marcas y sale 0', () => {
-    const r = correr(['chatgpt', 'es'], { path: binSinMac });
-    assert.equal(r.status, 0, r.stderr);
-    assert.match(r.stdout, /----- COPIA DESDE AQUI -----/);
-    assert.ok(r.stdout.includes(leer('plugins/adaptar/prompts/memoria-es.txt')));
-    assert.match(r.stdout, /----- COPIA HASTA AQUI -----/);
+  test('sin pbcopy ni open: imprime el texto entre marcas y sale 0, con o sin --abrir', () => {
+    for (const args of [['chatgpt', 'es'], ['--abrir', 'chatgpt', 'es']]) {
+      const r = correr(args, { path: binSinMac });
+      assert.equal(r.status, 0, r.stderr);
+      assert.match(r.stdout, /----- COPIA DESDE AQUI -----/);
+      assert.ok(r.stdout.includes(leer('plugins/adaptar/prompts/memoria-es.txt')));
+      assert.match(r.stdout, /----- COPIA HASTA AQUI -----/);
+    }
   });
 
   test('open falla: dice que no pudo abrir el navegador, da el enlace y avisa que ya está copiado', soloMac, () => {
@@ -176,7 +209,7 @@ describe('copiar-prompt-memoria.sh', () => {
     carpetaConHerramientas(['cat', 'dirname'], d);
     stub(d, 'pbcopy', `cat > "${base}/portapapeles"`);
     stub(d, 'open', 'exit 1');
-    const r = correr(['chatgpt', 'es'], { path: d });
+    const r = correr(['--abrir', 'chatgpt', 'es'], { path: d });
     assert.equal(r.status, 0, r.stderr);
     assert.equal(readFileSync(join(base, 'portapapeles'), 'utf8'), leer('plugins/adaptar/prompts/memoria-es.txt'));
     assert.match(r.stdout, /No pude abrir el navegador/);
@@ -200,7 +233,7 @@ describe('copiar-prompt-memoria.sh', () => {
     const d = join(base, 'bin-sin-open'); mkdirSync(d, { recursive: true });
     carpetaConHerramientas(['cat', 'dirname'], d);
     stub(d, 'pbcopy', `cat > "${base}/portapapeles"`);
-    const r = correr(['claude', 'en'], { path: d });
+    const r = correr(['--abrir', 'claude', 'en'], { path: d });
     assert.equal(r.status, 0, r.stderr);
     assert.equal(readFileSync(join(base, 'portapapeles'), 'utf8'), leer('plugins/adaptar/prompts/memoria-en.txt'));
     assert.match(r.stdout, /COPIA DESDE AQUI/);
