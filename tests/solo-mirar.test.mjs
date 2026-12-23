@@ -608,7 +608,9 @@ test('comprobar: sin poder ver la versión de Claude Code, falla cerrado y no se
   assert.match(r.stdout, /\nRESULTADO: no-leer correo\n$/);
 });
 
-test('comprobar: sin claude en el PATH, encuentra la versión en el Claude Code que lo está corriendo', { skip: esWindows }, () => {
+// Buscar al Claude Code de arriba necesita ver los procesos padre; donde ps no deja (un usuario encerrado), no se prueba.
+const psSirve = !esWindows && spawnSync('ps', ['-o', 'ppid=', '-p', String(process.pid)], { encoding: 'utf8' }).status === 0;
+test('comprobar: sin claude en el PATH, encuentra la versión en el Claude Code que lo está corriendo', { skip: !psSirve }, () => {
   const c = casa();
   latir(c.env, 'default');
   // Un script se ve por sus palabras: la carpeta va sin espacios.
@@ -625,7 +627,7 @@ test('comprobar: sin claude en el PATH, encuentra la versión en el Claude Code 
   assert.match(r.stdout, /\nRESULTADO: leer correo\n$/);
 });
 
-test('comprobar: encuentra un Claude Code que vive en una carpeta con espacio (como la app de escritorio)', { skip: process.platform !== 'darwin' }, () => {
+test('comprobar: encuentra un Claude Code que vive en una carpeta con espacio (como la app de escritorio)', { skip: !psSirve || process.platform !== 'darwin' }, () => {
   const c = casa();
   latir(c.env, 'default');
   const carpeta = join(mkdtempSync(join(tmpdir(), 'app-')), 'Application Support');
