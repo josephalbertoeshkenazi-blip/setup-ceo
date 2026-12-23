@@ -1,6 +1,6 @@
 # Memoria y hooks de ceo-base
 
-Qué hace `ceo-base` por su cuenta para que no se pierda el hilo. Todo se guarda solo en tu computadora, con las claves tapadas como "[secreto omitido]". Necesita Python 3 (viene con las herramientas de línea de comandos de la Mac); si no está, estas piezas no corren y nada se rompe.
+Qué hace `ceo-base` por su cuenta para que no se pierda el hilo. Estos archivos se guardan solo en tu computadora (la conversación en sí pasa por Anthropic, como cualquier mensaje a Claude), con las claves tapadas como "[secreto omitido]". Necesita Python 3 (viene con las herramientas de línea de comandos de la Mac); si no está, estas piezas no corren y nada se rompe.
 
 | Qué | Cuándo | Dónde queda | Cómo apagarlo |
 |---|---|---|---|

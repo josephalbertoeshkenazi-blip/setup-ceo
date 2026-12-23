@@ -23,17 +23,23 @@ Con "Ninguno", dile en una línea que no hay nada que traer y que, si quiere, `/
 Espera la respuesta. Para el idioma del texto usa `es` si la persona habla español y `en` si habla inglés.
 
 ## Paso 2. Copiar y abrir, una IA a la vez
-Si eligió más de una, **de una en una: primero el chat de Claude, después ChatGPT** (y al final la otra IA). No empieces la siguiente hasta terminar con la anterior (pegado, filtro). Para cada una corre (cambia `<ia>` por `claude`, `chatgpt`, `gemini` u `otra`, y `<idioma>` por `es` o `en`):
+Si eligió más de una, **de una en una: primero el chat de Claude, después ChatGPT** (y al final la otra IA). No empieces la siguiente hasta terminar con la anterior (pegado, filtro).
+
+Abrir otro programa se pregunta siempre antes, para que nada se abra por sorpresa. Para cada una, primero esta pregunta clicable (cambia ChatGPT por la IA que toca):
+
+> "¿Quieres que te abra ChatGPT y te deje copiado el texto que hay que pegar?"
+
+Opciones: "Dale", "Solo cópialo, yo lo abro", "Ahora no". Con "Ahora no", no corras nada: esa IA queda para otro día y sigues con la siguiente (o terminas). Con las otras dos corre (cambia `<ia>` por `claude`, `chatgpt`, `gemini` u `otra`, y `<idioma>` por `es` o `en`):
 
 ```bash
 bash "${CLAUDE_PLUGIN_ROOT}/scripts/copiar-prompt-memoria.sh" <ia> <idioma>
 ```
 
-El script copia el texto al portapapeles y abre esa IA en el navegador que la persona ya usa. Dile en una línea lo que imprimió. Si en vez de eso imprimió el texto entre marcas ("COPIA DESDE AQUI"), dile que lo copie de ahí a mano. Si dice que no tiene recuerdos guardados en esa IA, díselo tal cual y sugiere revisar la memoria en los ajustes de esa IA; no inventes otro camino.
+Así copia el texto al portapapeles y no abre nada. Solo con "Dale" agrega `--abrir` como primer argumento (`copiar-prompt-memoria.sh --abrir <ia> <idioma>`): copia y además abre esa IA en el navegador que la persona ya usa. Dile lo que imprimió en tres líneas cortas: "Hice: ...", "No hice: ..." (por ejemplo "no mandé nada") y "Sigue: ...". Si en vez de eso imprimió el texto entre marcas ("COPIA DESDE AQUI"), dile que lo copie de ahí a mano. Si dice que no tiene recuerdos guardados en esa IA, díselo tal cual y sugiere revisar la memoria en los ajustes de esa IA; no inventes otro camino.
 
 Después dile, en tres líneas cortas y numeradas:
 
-1. Pégalo en un chat nuevo (Cmd+V) y envíalo.
+1. Pégalo en un chat nuevo (Cmd+V en Mac, Ctrl+V en Windows) y envíalo.
 2. Cuando conteste, haz clic en "Copiar" en el bloque de código de la respuesta.
 3. Vuelve aquí y pégalo.
 

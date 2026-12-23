@@ -26,7 +26,7 @@ El texto que se le pega a la otra IA vive en un solo lugar, `${CLAUDE_PLUGIN_ROO
 bash "${CLAUDE_PLUGIN_ROOT}/scripts/copiar-prompt-memoria.sh" <chatgpt|claude|gemini|otra> <es|en>
 ```
 
-El script copia el texto al portapapeles y abre esa IA en el navegador que la persona ya usa. Dile: "Pégalo en un chat nuevo (Cmd+V), copia el bloque de código que te conteste y pégamelo aquí." Si el script imprimió el texto entre marcas ("COPIA DESDE AQUI") porque no pudo copiarlo solo, la persona lo copia de ahí a mano. Si habla otro idioma que no sea español ni inglés, traduce el texto tú.
+El script copia el texto al portapapeles y no abre nada. Abrir la IA en el navegador se pregunta antes ("¿Quieres que te abra ChatGPT y te deje copiado el texto que hay que pegar?"); solo con el sí se agrega `--abrir` como primer argumento. Dile: "Pégalo en un chat nuevo (Cmd+V), copia el bloque de código que te conteste y pégamelo aquí." Si el script imprimió el texto entre marcas ("COPIA DESDE AQUI") porque no pudo copiarlo solo, la persona lo copia de ahí a mano. Si habla otro idioma que no sea español ni inglés, traduce el texto tú.
 
 `/adaptar:trae-mi-memoria` hace este mismo camino como skill aparte, con la misma pregunta del arranque.
 

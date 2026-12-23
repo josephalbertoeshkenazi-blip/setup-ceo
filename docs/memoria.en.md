@@ -1,6 +1,6 @@
 # Memory and hooks in ceo-base
 
-What `ceo-base` does on its own so the thread is not lost. Everything stays on your computer only, with secrets masked as "[secreto omitido]". It needs Python 3 (it comes with the Mac command line tools); if it is missing these pieces do not run and nothing breaks.
+What `ceo-base` does on its own so the thread is not lost. These files are kept only on your computer (the conversation itself goes through Anthropic, like any message to Claude), with secrets masked as "[secreto omitido]". It needs Python 3 (it comes with the Mac command line tools); if it is missing these pieces do not run and nothing breaks.
 
 | What | When | Where it lives | How to turn it off |
 |---|---|---|---|
