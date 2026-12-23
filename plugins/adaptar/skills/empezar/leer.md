@@ -3,7 +3,7 @@
 Esto es para Claude. Solo se lee lo que la comprobación de la parada 7c dejó en `leer` (por conector) y nada de lo que está en `No mires:`.
 
 ## Antes de empezar
-Una línea, sin pregunta: "Ya quedó en solo mirar y lo comprobé. Empiezo a leer: primero tus correos enviados y tu calendario, después lo demás. Te voy contando." (Si el correo quedó en `no-leer`, cámbialo por: "Tu correo hoy no lo leo porque no pude comprobar el candado. Empiezo por tu calendario y tus archivos.")
+Una línea, sin pregunta: "Ya quedó en solo mirar y lo comprobé. Empiezo a leer: primero tus correos enviados y tu calendario, después lo demás. Te voy contando." (Si el correo quedó en `no-leer`, cámbialo por: "Tu correo hoy no lo leo porque no pude comprobar el candado. Empiezo por tu calendario y tus archivos.", nombrando solo lo que sí dio `leer`. Si `Comprobado:` dice `sin bash` y solo vas a leer la carpeta que te dio, di en cambio: "Hoy leo solo la carpeta que me diste, en tu computadora. Tu correo y tu calendario no los leo.")
 
 Mientras lees, una línea de avance cada tanto ("Leyendo tus enviados de noviembre...", "Ahora tu calendario de las últimas 4 semanas"). Ninguna pregunta en esta parada.
 

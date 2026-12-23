@@ -171,8 +171,82 @@ describe('skill empezar', () => {
     assert.match(n, /\*\*Una sola vez\*\*/);
     assert.match(n, /con un ejemplo del negocio de esa persona/);
     assert.match(n, /"Está bien, dale" y "No, déjalo así"/);
-    assert.match(n, /\*\*El segundo no es definitivo:\*\*/);
+    assert.match(n, /\*\*Si vuelve a decir que no, es definitivo:\*\*/);
     assert.match(n, /no quedó conectado/);
+    assert.match(n, /guion de miedo .{0,80}cuenta como esa explicación/);
+  });
+
+  test('un no, una explicación, y el segundo no es final (sin el bucle de 3 preguntas)', () => {
+    assert.doesNotMatch(todo, /segundo no es definitivo/i);
+    assert.match(skill, /Si vuelve a decir que no, es definitivo/);
+    const p = parada('6b');
+    assert.doesNotMatch(p, /Si al final queda en no/);
+    assert.match(p, /es el segundo no/);
+    const ap = leer('plugins/adaptar/skills/adaptar-a-mi/SKILL.md');
+    assert.match(ap, /si vuelve a decir que no, es definitivo/i);
+  });
+
+  test('el skill solo arranca cuando la persona escribe /adaptar:empezar', () => {
+    const cabeza = skill.split('---')[1];
+    assert.match(cabeza, /^disable-model-invocation: true$/m);
+    const desc = cabeza.match(/^description: (.*)$/m)[1];
+    assert.doesNotMatch(desc, /"hola"|ya instalé|"empecemos"/i);
+    assert.match(desc, /\/adaptar:empezar/);
+  });
+
+  test('"solo leo" no se dice antes de la comprobación', () => {
+    const p = parada('6b');
+    assert.ok(p.includes('Solo voy a leer: antes de leer tranco enviar, borrar y cambiar, lo compruebo y te enseño el resultado.'));
+    assert.doesNotMatch(p, /Solo leo/i);
+    const n = guion.slice(guion.indexOf('## Parada N'));
+    assert.doesNotMatch(n.split('\n').find((l) => l.includes('Vi que no me diste permiso')), /solo leo/i);
+  });
+
+  test('una sola regla que cierra por defecto para todo conector', () => {
+    const regla = 'Un conector se lee solo si la última línea de la comprobación es exactamente `RESULTADO: leer <conector>`. Error, salida vacía o cualquier otra cosa: no se lee.';
+    assert.ok(parada('7c').includes(regla), 'parada 7c');
+    assert.ok(soloMirar.includes(regla), 'solo-mirar.md');
+  });
+
+  test('sin bash: dice la verdad, no arma la comprobación a mano y ofrece Git o seguir', () => {
+    const frase = 'En esta computadora todavía no puedo comprobar el candado, así que hoy no leo tu correo ni tu calendario.';
+    assert.ok(soloMirar.includes(frase));
+    const sb = soloMirar.slice(soloMirar.indexOf('## Si `bash` no corre'));
+    assert.match(sb, /Git para Windows/);
+    assert.match(sb, /nunca armes la comprobación a mano/i);
+    assert.match(sb, /parada 10/);
+    assert.doesNotMatch(sb, /solo leo/i);
+    assert.match(parada('7b'), /prompts\/memoria-<es\|en>\.txt/);
+    assert.match(parada('7b'), /----- COPIA DESDE AQUI -----/);
+    assert.match(parada(11), /Remove-Item -Force -ErrorAction SilentlyContinue ~\/\.claude\/mi-perfil\/\.empezar\.md/);
+  });
+
+  test('la pregunta del candado: Yes solo si la persona lo pidió', () => {
+    const ap = soloMirar.slice(soloMirar.indexOf('## Apagar solo mirar'));
+    assert.match(ap, /Esto apaga o toca el candado de solo mirar/);
+    assert.match(ap, /solo si tú me lo pediste/);
+    assert.match(skill, /Esto apaga o toca el candado de solo mirar/);
+  });
+
+  test('si no se ve la versión de Claude, ese conector no se lee hoy', () => {
+    assert.match(soloMirar, /`version`.{0,40}`falla`/);
+    assert.match(soloMirar, /no se lee hoy/);
+  });
+
+  test('empezar de nuevo conserva lo que dijo que no', () => {
+    const regla = skill.split('\n').find((l) => l.includes('empezamos de nuevo'));
+    for (const c of ['`Negado una vez:`', '`No conectar:`', '`No mires:`']) assert.ok(regla.includes(c), c);
+  });
+
+  test('adaptar-a-mi no recomienda lo que está en No conectar', () => {
+    const ap = leer('plugins/adaptar/skills/adaptar-a-mi/SKILL.md');
+    const p9 = ap.slice(ap.indexOf('## Paso 9.'), ap.indexOf('## Paso 10.'));
+    assert.match(p9, /fuera lo que esté en `No conectar:`/);
+  });
+
+  test('el guion de miedo no dice "Tranquilo"', () => {
+    assert.ok(guion.includes('Con calma: te digo exactamente qué pasa y qué no.'));
+    assert.doesNotMatch(guion, /Tranquilo,/);
   });
 
   test('el guion para quien tiene miedo dice "solo leo, lo comprobé" solo tras la comprobación', () => {
@@ -199,7 +273,8 @@ describe('skill empezar', () => {
     assert.match(lectura, /\*\*Se saca desde la búsqueda misma\*\*/);
     assert.match(soloMirar, /solo-mirar\.sh" --estado/);
     assert.ok(soloMirar.indexOf('--estado') < soloMirar.indexOf('comprobar-solo-mirar.sh" correo'), 'el --estado va antes de comprobar');
-    assert.match(parada(11), /cualquier otro programa conectado solo puedo leer/);
+    assert.match(parada(11), /En tu computadora sí voy a crear la carpeta del proyecto que escojamos\./);
+    assert.match(parada(11), /solo para los conectores cuya comprobación dio `leer`/);
   });
 
   test('sin emojis', () => {
