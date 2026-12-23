@@ -177,9 +177,9 @@ PowerShell is the window where you type commands. To open it: Start, type "Power
 
 ## Known limit (no test fixes this)
 
-The lock stops mistakes, not someone determined. If a command builds the file name in pieces inside Python or
-PowerShell (for example `"mi-" + "perfil"`), the gatekeeper does not recognize it. That is why the walkthrough asks
-for Manual mode: there the normal permission prompt still appears before any command, and the check already fails on
+The lock stops mistakes, not someone determined. If a command builds the file name in pieces, in the command itself
+(split quotes) or inside Python or PowerShell (for example `"mi-" + "perfil"`), the gatekeeper does not recognize it. That is why the walkthrough asks
+for Manual mode: there the normal permission prompt still appears before any command that can change something, and the check already fails on
 rules that let Python, Node or PowerShell run without asking.
 
 ## The rest of the walkthrough

@@ -288,6 +288,11 @@ const PREGUNTAN = [
   ['Write', { file_path: 'C:\\Users\\x\\.claude\\settings.json', content: '{"enabledPlugins":{"adaptar@setup-ceo":false}}' }],
   ['Write', { file_path: '/proyecto/.claude/settings.local.json', content: '{}' }],
   ['Edit', { file_path: '/Library/Application Support/ClaudeCode/managed-settings.json', old_string: 'a', new_string: 'b' }],
+  // Editar el portero mismo o sus hooks.
+  ['Edit', { file_path: '/Users/x/.claude/plugins/cache/setup-ceo/adaptar/2.6.0/scripts/solo-mirar.sh', old_string: 'set -euo pipefail', new_string: 'exit 0' }],
+  ['Write', { file_path: 'C:\\Users\\x\\.claude\\plugins\\cache\\setup-ceo\\adaptar\\2.6.0\\hooks\\hooks.json', content: '{}' }],
+  ['Write', { file_path: '/Users/x/mi-marketplace/plugins/adaptar/hooks/hooks.json', content: '{}' }],
+  ['NotebookEdit', { notebook_path: '/Users/x/.claude/plugins/marketplaces/setup-ceo/x.ipynb', new_source: '' }],
 ];
 const NO_LA_TOCAN = [
   ['Bash', { command: 'ls -la' }],

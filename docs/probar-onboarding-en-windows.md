@@ -177,9 +177,9 @@ PowerShell es la ventana donde se escriben comandos. Para abrirla: Inicio, escri
 
 ## Límite conocido (no se arregla con una prueba)
 
-El candado frena errores, no a alguien decidido. Si un comando arma el nombre del archivo por pedazos dentro de
-Python o PowerShell (por ejemplo, `"mi-" + "perfil"`), el portero no lo reconoce. Por eso el recorrido pide el modo
-Manual: en ese modo igual sale la pregunta normal de permiso antes de cualquier comando, y la comprobación ya marca
+El candado frena errores, no a alguien decidido. Si un comando arma el nombre del archivo por pedazos, en el propio
+comando (comillas partidas) o dentro de Python o PowerShell (por ejemplo, `"mi-" + "perfil"`), el portero no lo reconoce. Por eso el recorrido pide el modo
+Manual: en ese modo igual sale la pregunta normal de permiso antes de cualquier comando que pueda cambiar algo, y la comprobación ya marca
 como falla las reglas que dejan correr Python, Node o PowerShell sin preguntar.
 
 ## El resto del recorrido

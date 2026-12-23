@@ -102,7 +102,8 @@ nombra_el_candado() {
 toca_ajustes() {
   local texto
   texto=$(ordenes "$1") || return 1
-  printf '%s\n' "$texto" | grep -iE '\.claude/+settings|managed-settings' >/dev/null
+  # Los ajustes de Claude Code y el propio portero (sus scripts y hooks, en la caché o en un marketplace local).
+  printf '%s\n' "$texto" | grep -iE '\.claude/+settings|managed-settings|\.claude/+plugins|plugins/+(cache|marketplaces)|/adaptar/+(scripts|hooks)/' >/dev/null
 }
 # Un comodín que podría dar con el candado ("solo-mir*.sh", "mi-*", "s*"): cada trozo de ruta con * ? o [ se prueba
 # contra esos nombres. Si el patrón ni se entiende, cuenta como que sí.
